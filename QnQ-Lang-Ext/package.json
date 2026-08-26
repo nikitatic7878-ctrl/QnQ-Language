@@ -1,0 +1,23 @@
+{
+    "name": "qnq",
+    "version": "1.0.0",
+    "publisher": "vscode",
+    "engines": { "vscode": "*" },
+    "contributes": {
+        "languages": [{
+            "id": "qnq",
+            "aliases": ["QnQ", "qnq"],
+            "extensions": [".qnq"],
+            "configuration": "./language-configuration.json",
+            "icon": {
+                "light": "./icon.png",
+                "dark": "./icon.png"
+            }
+        }],
+        "grammars": [{
+            "language": "qnq",
+            "scopeName": "source.qnq",
+            "path": "./qnq.tmLanguage.json"
+        }]
+    }
+}
