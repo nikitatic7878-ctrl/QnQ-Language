@@ -1,0 +1,54 @@
+# Интерактивный калькулятор на языке QnQ v1.0
+
+Tell; "=========================================="
+Tell; "         КАЛЬКУЛЯТОР НА ЯЗЫКЕ QnQ         "
+Tell; "=========================================="
+Tell; "Добро пожаловать в вычислительный модуль."
+Tell; " "
+
+# 1. Ввод первого числа
+Tell; "Введите первое число:"
+Local 0 for Script; Num1
+Listen; Num1
+
+# 2. Ввод второго числа
+Tell; "Введите второе число:"
+Local 0 for Script; Num2
+Listen; Num2
+
+Tell; "------------------------------------------"
+Tell; "Выберите математическую операцию:"
+Tell; "1 - Сложить (+)"
+Tell; "2 - Вычесть (-)"
+Tell; "3 - Умножить (*)"
+Tell; "4 - Разделить (/)"
+Tell; " "
+
+# 3. Ввод выбора операции
+Local 0 for Script; Operation
+Listen; Operation
+
+Tell; "------------------------------------------"
+Tell; "РЕЗУЛЬТАТ ВЫЧИСЛЕНИЯ:"
+
+# 4. Логическое ветвление и расчёты
+If Operation == 1; do
+    Local Num1 + Num2 for Script; ResPlus
+    Tell; ResPlus
+OrIf Operation == 2; do
+    Local Num1 - Num2 for Script; ResMinus
+    Tell; ResMinus
+OrIf Operation == 3; do
+    Local Num1 * Num2 for Script; ResMul
+    Tell; ResMul
+OrIf Operation == 4; do
+    If Num2 == 0; do
+        Tell; "Ошибка: Деление на ноль невозможно!"
+    Or; do
+        Local Num1 / Num2 for Script; ResDiv
+        Tell; ResDiv
+Or; do
+    Tell; "Ошибка: Неверный номер операции!"
+
+Tell; "=========================================="
+Tell; "Расчёт успешно завершён на движке QnQ!"
