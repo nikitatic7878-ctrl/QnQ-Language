@@ -1,0 +1,28 @@
+Set "abc"; A
+Set "abb"; B
+
+If A > B; do
+    Tell; "gt"
+Or; do
+    Tell; "le"
+
+If A < B; do
+    Tell; "lt"
+OrIf A == B; do
+    Tell; "eq"
+Or; do
+    Tell; "gt2"
+
+If A != B; do
+    Tell; "ne"
+
+If A >= B; do
+    Tell; "ge"
+
+If A <= B; do
+    Tell; "le2"
+Or; do
+    Tell; "not-le"
+
+If "abc" > "abb"; do
+    Tell; "lit-gt"

@@ -1,0 +1,65 @@
+[
+ {
+  "id": "Q1_run_quiet",
+  "point": "-q тихий: --run",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\Q1_run_quiet && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nok\n\nstderr:\n"
+ },
+ {
+  "id": "Q2_compile_quiet",
+  "point": "-q тихий: --compile",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\Q2_compile_quiet && python qnq_compiler.py main.qnq --compile -q (stdin='')\nrc=0\nstdout:\n\nstderr:\n"
+ },
+ {
+  "id": "Q3_verbose_compile",
+  "point": "без -q: [gcc]/[ok] в stderr",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\Q3_verbose_compile && python qnq_compiler.py main.qnq --compile (stdin='')\nrc=0\nstdout:\n/* Сгенерировано компилятором QnQ 1.1 — не редактируйте вручную. */\n#include <stdio.h>\n#include <string.h>\n#include <stdlib.h>\n#include <errno.h>\n#include <limits.h>\n#include <stdarg.h>\n\n#ifdef _WIN32\n#  include <windows.h>\n#endif\n\n#if defined(__GNUC__) || defined(__clang__)\n#  define QNQ_UNUSED __attribute__((unused))\n#else\n#  define QNQ_UNUSED\n#endif\n\n/* Фатальная ошибка времени выполнения: сообщение в stderr и exit(1). */\nstatic QNQ_UNUSED void qnq_error(const char *message)\n{\n    fprintf(stderr, \"ошибка: %s\\n\", message);\n    exit(1);\n}\n\n/* Чтение одной строки ввода и разбор её как int (строка вычитывается целиком). */\nstatic QNQ_UNUSED void qnq_read_int(int *value)\n{\n    char line[256];\n    char *end = NULL;\n    long long parsed = 0;\n\n    if (fgets(line, (int)sizeof(line), stdin) == NULL) {\n        qnq_error(\"не удалось прочитать целое число (конец ввода)\");\n    }\n    errno = 0;\n    parsed = strtoll(line, &end, 10);\n    if (end == line) {\n        qnq_error(\"некорректный ввод: ожидалось целое число\");\n    }\n    if (errno == ERANGE || parsed < (long long)INT_MIN || parsed > (long long)INT_MAX) {\n        qnq_error(\"целое число вне допустимого диапазона\");\n    }\n    while (*end == ' ' || *end == '\\t' || *end == '\\r' || *end == '\\n') {\n        end++;\n    }\n    if (*end != '\\0') {\n        qnq_error(\"некорректный ввод: ожидалось целое число\");\n    }\n    *value = (int)parsed;\n}\n\n/* Чтение одной строки ввода и разбор её как double. */\nstatic QNQ_UNUSED void qnq_read_double(double *value)\n{\n    char line[256];\n    char *end = NULL;\n    double parsed = 0.0;\n\n    if (fgets(line, (int)sizeof(line), stdin) == NULL) {\n        qnq_error(\"не удалось прочитать вещественное число (конец ввода)\");\n    }\n    errno = 0;\n    parsed = strtod(line, &end);\n    if (end == line) {\n        qnq_error(\"некорректный ввод: ожидалось вещественное число\");\n    }\n    if (errno == ERANGE) {\n        qnq_error(\"вещественное число вне допустимого диапазона\");\n    }\n    while (*end == ' ' || *end == '\\t' || *end == '\\r' || *end == '\\n') {\n        end++;\n    }\n    if (*end != '\\0') {\n        qnq_error(\"некорректный ввод: ожидалось вещественное число\");\n    }\n    *value = parsed;\n}\n\n/* Чтение строки целиком (без завершающих \\r\\n); пустая строка допустима. */\nstatic QNQ_UNUSED void qnq_read_line(char *dst, int dst_size)\n{\n    size_t len = 0;\n    int ch = 0;\n    int has_newline = 0;\n\n    if (dst_size < 2) {\n        qnq_error(\"некорректный размер строкового буфера\");\n    }\n    if (fgets(dst, dst_size, stdin) == NULL) {\n        qnq_error(\"не удалось прочитать строку (конец ввода)\");\n    }\n    has_newline = (strchr(dst, '\\n') != NULL);\n    if (!has_newline && !feof(stdin)) {\n        /* Строка длиннее буфера: вычитываем остаток, чтобы не ломать следующий ввод. */\n        while ((ch = getchar()) != '\\n' && ch != EOF) {\n        }\n        fprintf(stderr, \"предупреждение: строка ввода обрезана до %d символов\\n\", dst_size - 1);\n    }\n    len = strlen(dst);\n    while (len > 0 && (dst[len - 1] == '\\n' || dst[len - 1] == '\\r')) {\n        dst[--len] = '\\0';\n    }\n}\n\n/* Форматирование строки в буфер с предупреждением при обрезке (не падение).\n   name — человекочитаемое имя целевой переменной для диагностики. */\nstatic QNQ_UNUSED void qnq_str_fmt(char *dst, int dst_size, const char *name,\n                                   const char *fmt, ...)\n{\n    va_list args;\n    int written = 0;\n\n    if (dst_size < 1) {\n        qnq_error(\"некорректный размер строкового буфера\");\n    }\n    va_start(args, fmt);\n    written = vsnprintf(dst, (size_t)dst_size, fmt, args);\n    va_end(args);\n    if (written < 0) {\n        qnq_error(\"ошибка форматирования строки\");\n    }\n    if (written >= dst_size) {\n        fprintf(stderr, \"предупреждение: строка \\\"%s\\\" обрезана до %d символов\\n\",\n                name, dst_size - 1);\n    }\n}\n\n/* Целочисленное деление с проверкой деления на ноль и переполнения. */\nstatic QNQ_UNUSED int qnq_div_int(int left, int right)\n{\n    if (right == 0) {\n        qnq_error(\"деление на ноль\");\n    }\n    if (left == INT_MIN && right == -1) {\n        qnq_error(\"переполнение при делении целых чисел\");\n    }\n    return left / right;\n}\n\n/* Вещественное деление с проверкой деления на ноль. */\nstatic QNQ_UNUSED double qnq_div_double(double left, double right)\n{\n    if (right == 0.0) {\n        qnq_error(\"деление на ноль\");\n    }\n    return left / right;\n}\n\n/* Остаток от деления целых с проверкой деления на ноль. */\nstatic QNQ_UNUSED int qnq_mod_int(int left, int right)\n{\n    if (right == 0) {\n        qnq_error(\"остаток от деления на ноль\");\n    }\n    if (left == INT_MIN && right == -1) {\n        return 0;\n    }\n    return left % right;\n}\n\n/* Проверка динамического индекса массива; возвращает индекс или завершает процесс. */\nstatic QNQ_UNUSED int qnq_check_index(int index, int size)\n{\n    if (index < 0 || index >= size) {\n        fprintf(stderr, \"ошибка: индекс %d за границами массива (размер %d)\\n\", index, size);\n        exit(1);\n    }\n    return index;\n}\n\nint main(void)\n{\n#ifdef _WIN32\n    SetConsoleOutputCP(CP_UTF8);\n#endif\n    printf(\"%d\\n\", 1);\n    return 0;\n}\n\n\nstderr:\n[gcc] main.c -> main.exe\n[ok] сборка прошла успешно\n"
+ },
+ {
+  "id": "Q4_warning_kept",
+  "point": "QnQ-предупреждение видно с -q",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\Q4_warning_kept && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\nmain.qnq:1: предупреждение: параметр \"a\" функции \"F\" не имеет аннотации типа и вызовов; принят тип int\n"
+ },
+ {
+  "id": "Q5_error_kept",
+  "point": "QnQ-ошибка видна с -q",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\Q5_error_kept && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: переменная \"Undeclared\" не объявлена\n"
+ },
+ {
+  "id": "Q6_runtime_warning_kept",
+  "point": "рантайм-предупреждение видно с -q",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\Q6_runtime_warning_kept && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n255\n\nstderr:\nпредупреждение: строка \"S\" обрезана до 255 символов\n"
+ },
+ {
+  "id": "Q7_runtime_error_kept",
+  "point": "рантайм-ошибка видна с -q",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\Q7_runtime_error_kept && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: деление на ноль\n"
+ },
+ {
+  "id": "Q8_gcc_error_kept",
+  "point": "диагностика gcc видна с -q",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "out.exe сделан каталогом; rc=1\nstdout=''\nstderr:\nC:/ProgramData/mingw64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/15.2.0/../../../../x86_64-w64-mingw32/bin/ld.exe: cannot open output file out.exe: Permission denied\ncollect2.exe: error: ld returned 1 exit status\nошибка: сборка завершилась с ошибкой\n"
+ },
+ {
+  "id": "Q9_version",
+  "point": "--version",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout='QnQ 1.1\\n'\nstderr=''"
+ }
+]

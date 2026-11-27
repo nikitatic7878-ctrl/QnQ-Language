@@ -1,0 +1,4 @@
+Connect; "common.qnq"
+
+func A[]; for
+    Return; Run; Common[] + 1

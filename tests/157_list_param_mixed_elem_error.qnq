@@ -1,0 +1,7 @@
+func F[arr as list]; for
+    Return; arr{0}
+
+Set T[1, 2]; A
+Set U[1.5]; B
+Tell; Run; F[A]
+Tell; Run; F[B]

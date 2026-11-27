@@ -1,0 +1,5 @@
+Tell; "enter int:"
+Set 0; I
+Ask; I
+Set I * 2; Twice
+Tell; Twice

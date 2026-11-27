@@ -1,0 +1,429 @@
+[
+ {
+  "id": "E_percent_tell",
+  "point": "строки: % в Tell и # в строке",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_percent_tell && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n100%\n%d %s\na # b\n\nstderr:\n"
+ },
+ {
+  "id": "E_percent_local",
+  "point": "строки: % и кавычка в Local",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_percent_local && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n50%\na\"b\n\nstderr:\n"
+ },
+ {
+  "id": "E_inject_string",
+  "point": "безопасность: C-код внутри строки инертен",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_inject_string && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\na\"; system(\"echo PWNED\"); //\n\nstderr:\n"
+ },
+ {
+  "id": "E_concat_num",
+  "point": "строки: конкатенация с числами",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_concat_num && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nN=5\nD=1.500000\na1b2\n\nstderr:\n"
+ },
+ {
+  "id": "E_set_str_copy",
+  "point": "строки: копирование Set;",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_set_str_copy && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nabc\n\nstderr:\n"
+ },
+ {
+  "id": "E_set_str_expr",
+  "point": "строки: Set; из выражения",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_set_str_expr && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nn=7\n\nstderr:\n"
+ },
+ {
+  "id": "E_empty_tell",
+  "point": "строки: Tell; пустой строки",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_empty_tell && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n\n\nstderr:\n"
+ },
+ {
+  "id": "E_len_utf8",
+  "point": "строки: Len; в байтах UTF-8",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_len_utf8 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n12\n\nstderr:\n"
+ },
+ {
+  "id": "E_arith",
+  "point": "арифметика: деление/приоритет/унарные",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_arith && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n3\n-3\n1\n14\n20\n3.000000\n6.000000\n-1.500000\n5\n\nstderr:\n"
+ },
+ {
+  "id": "E_cmp_mixed",
+  "point": "сравнения: смешанные числовые и строковые",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_cmp_mixed && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nlt\neq\nne\n\nstderr:\n"
+ },
+ {
+  "id": "E_cond_double_err",
+  "point": "семантика: условие double — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_cond_double_err && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: условие должно иметь тип int, получено double\n"
+ },
+ {
+  "id": "E_cond_str_err",
+  "point": "семантика: условие str — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_cond_str_err && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: условие должно иметь тип int, получено str\n"
+ },
+ {
+  "id": "E_chain_cmp_err",
+  "point": "семантика: цепочечное сравнение — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_chain_cmp_err && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: сравнение нельзя объединять в цепочку\n"
+ },
+ {
+  "id": "E_len_array",
+  "point": "массивы: Len; и строковые элементы",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_len_array && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n3\n2\nab\n\nstderr:\n"
+ },
+ {
+  "id": "E_arr_str_set",
+  "point": "массивы: Set; строкового элемента",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_arr_str_set && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nz\n\nstderr:\n"
+ },
+ {
+  "id": "E_arr_int_set_double",
+  "point": "массивы: double в int-массив — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_arr_int_set_double && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: несовместимый тип: нельзя присвоить double в int\n"
+ },
+ {
+  "id": "E_arr_double",
+  "point": "массивы: смешанный числовой → double",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_arr_double && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1.000000\n2.500000\n\nstderr:\n"
+ },
+ {
+  "id": "E_arr_param",
+  "point": "массивы: передача в функцию и запись",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_arr_param && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n9\n\nstderr:\n"
+ },
+ {
+  "id": "E_arr_param_len",
+  "point": "массивы: Len; от массива-параметра — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_arr_param_len && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: Len; для массива-параметра \"arr\" невозможен: размер неизвестен\n"
+ },
+ {
+  "id": "E_arr_const_expr",
+  "point": "массивы: индекс-выражение",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_arr_const_expr && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n30\n\nstderr:\n"
+ },
+ {
+  "id": "E_arr_dyn_expr_oob",
+  "point": "массивы: динамический OOB из выражения",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_arr_dyn_expr_oob && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: индекс 4 за границами массива (размер 3)\n"
+ },
+ {
+  "id": "E_arr_neg_const",
+  "point": "массивы: отрицательный константный индекс — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_arr_neg_const && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: индекс -1 за границами массива \"A\" (размер 3)\n"
+ },
+ {
+  "id": "E_func_forward",
+  "point": "функции: вызов до объявления",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_func_forward && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n"
+ },
+ {
+  "id": "E_func_stmt_nonvoid",
+  "point": "функции: вызов не-void как инструкция",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_func_stmt_nonvoid && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nok\n\nstderr:\n"
+ },
+ {
+  "id": "E_func_void_stmt",
+  "point": "функции: void-вызов",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_func_void_stmt && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nv\n\nstderr:\n"
+ },
+ {
+  "id": "E_func_recursion",
+  "point": "функции: рекурсия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_func_recursion && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n120\n\nstderr:\n"
+ },
+ {
+  "id": "E_func_return_in_loop",
+  "point": "функции: Return внутри Loop",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_func_return_in_loop && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n0\n-1\n\nstderr:\n"
+ },
+ {
+  "id": "E_func_loop_no_return",
+  "point": "функции: Return только в Loop — не все пути",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_func_loop_no_return && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: функция \"F\" должна возвращать значение: не все пути заканчиваются Return;\n"
+ },
+ {
+  "id": "E_func_if_all_returns",
+  "point": "функции: все ветки If возвращают",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_func_if_all_returns && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n0\n\nstderr:\n"
+ },
+ {
+  "id": "E_func_global",
+  "point": "функции: запись глобала из функции",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_func_global && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n2\n\nstderr:\n"
+ },
+ {
+  "id": "E_func_void_tell",
+  "point": "функции: void в Tell — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_func_void_tell && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:3: ошибка: функция \"V\" возвращает void и не может использоваться в выражении\n"
+ },
+ {
+  "id": "E_func_bad_annot",
+  "point": "функции: неизвестная аннотация",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_func_bad_annot && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: неизвестный тип параметра \"float\"\n"
+ },
+ {
+  "id": "E_func_param_conflict",
+  "point": "функции: конфликт типов параметра",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_func_param_conflict && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: конфликт типов параметров функции \"F\": параметр \"a\" вызывается с типами int, str\n"
+ },
+ {
+  "id": "E_func_name_conflict",
+  "point": "функции: имя функции и переменной",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_func_name_conflict && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:3: ошибка: имя \"F\" уже используется функцией\n"
+ },
+ {
+  "id": "E_func_dup",
+  "point": "функции: повторное объявление",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_func_dup && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:3: ошибка: функция \"F\" уже объявлена\n"
+ },
+ {
+  "id": "E_param_shadow_local",
+  "point": "функции: Local с именем параметра",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_param_shadow_local && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: \"a\" уже объявлена\n"
+ },
+ {
+  "id": "E_reserved_strlen",
+  "point": "имена: зарезервированная strlen",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_reserved_strlen && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"strlen\"\n"
+ },
+ {
+  "id": "E_reserved_malloc",
+  "point": "имена: зарезервированная malloc",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_reserved_malloc && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"malloc\"\n"
+ },
+ {
+  "id": "E_cyrillic_var",
+  "point": "имена: кириллический идентификатор — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_cyrillic_var && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: неверный синтаксис инструкции \"Local\"\n"
+ },
+ {
+  "id": "E_loop_sum",
+  "point": "Loop: сумма",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_loop_sum && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n10\n\nstderr:\n"
+ },
+ {
+  "id": "E_orif_after_or",
+  "point": "If/Or: OrIf после Or — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_orif_after_or && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:5: ошибка: инструкция OrIf; не может следовать после Or;\n"
+ },
+ {
+  "id": "E_scope_branch_leak",
+  "point": "области: переменная ветки не видна в Or;",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_scope_branch_leak && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:4: ошибка: переменная \"X\" не объявлена\n"
+ },
+ {
+  "id": "E_tell_missing",
+  "point": "синтаксис: Tell; без выражения",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_tell_missing && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: неверный синтаксис инструкции \"Tell\"\n"
+ },
+ {
+  "id": "E_set_missing_eq",
+  "point": "синтаксис: Set; без =",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_set_missing_eq && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: в инструкции Set; ожидался знак \"=\"\n"
+ },
+ {
+  "id": "E_local_no_name",
+  "point": "синтаксис: Local без имени",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_local_no_name && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: неверный синтаксис инструкции \"Local\"\n"
+ },
+ {
+  "id": "E_run_expr_nested",
+  "point": "Run: вложенный в выражение",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_run_expr_nested && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n12\n\nstderr:\n"
+ },
+ {
+  "id": "E_run_unknown_expr",
+  "point": "Run: неизвестной функции в выражении",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_run_unknown_expr && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: функция \"Nope\" не объявлена\n"
+ },
+ {
+  "id": "E_listen_double",
+  "point": "ввод: double",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_listen_double && python qnq_compiler.py main.qnq --run -q (stdin='2.5\\n')\nrc=0\nstdout:\n2.500000\n\nstderr:\n"
+ },
+ {
+  "id": "E_listen_arr_double",
+  "point": "ввод: double в элемент массива",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_listen_arr_double && python qnq_compiler.py main.qnq --run -q (stdin='3.5\\n')\nrc=0\nstdout:\n3.500000\n\nstderr:\n"
+ },
+ {
+  "id": "E_listen_long_input",
+  "point": "ввод: длинная строка обрезается и не ломает следующий ввод",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_listen_long_input && python qnq_compiler.py main.qnq --run -q (stdin='yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\\nok\\n')\nrc=0\nstdout:\n255\nok\n\nstderr:\nпредупреждение: строка ввода обрезана до 255 символов\n"
+ },
+ {
+  "id": "E_long_tell",
+  "point": "строки: Tell длинного литерала не обрезается",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_long_tell && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n\nstderr:\n"
+ },
+ {
+  "id": "E_inc_depth",
+  "point": "Include;: слишком глубокая вложенность",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\E_inc_depth && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: слишком глубокая вложенность Include; (>64)\n"
+ },
+ {
+  "id": "E_bom",
+  "point": "кодировка: UTF-8 BOM",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout:\n1\n\nstderr:\n"
+ },
+ {
+  "id": "E_crlf",
+  "point": "кодировка: CRLF",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout:\n1\n2\n\nstderr:\n"
+ },
+ {
+  "id": "E_no_final_newline",
+  "point": "кодировка: без финального перевода строки",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout:\n42\n\nstderr:\n"
+ },
+ {
+  "id": "E_help",
+  "point": "CLI: --help",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout:\nusage: qnq_compiler.py [-h] [-o OUTPUT] [--compile] [--run] [-q] [--version]\n                       [input]\n\nQnQ 1.1 — статически типизируемый язык, транслируемый в C. Читает .qnq,\nгенерирует .c и по флагам собирает .exe.\n\npositional arguments:\n  input                 исходный файл QnQ (например, main.qnq)\n\noptions:\n  -h, --help            show this help message and exit\n  -o OUTPUT, --output OUTPUT\n                        имя выходного C-файла (по умолчанию — рядом с\n                        исходником)\n  --compile             собрать исполняемый файл компилятором gcc\n  --run                 собрать и сразу запустить программу\n  -q, --quiet           не выводить сгенерированный C-код на экран\n  --version             show program's version number and exit\n\nstderr:\n"
+ },
+ {
+  "id": "P_global_before_local",
+  "point": "СПОРНО: использование глобала до его Local в main (спека §4.14 = ошибка)",
+  "status": "INFO",
+  "detail": "rc=1, stdout='', stderr='main.qnq:1: ошибка: переменная \"G\" не объявлена\\n'",
+  "evidence": "rc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: переменная \"G\" не объявлена\n"
+ },
+ {
+  "id": "P_func_before_global",
+  "point": "СПОРНО: функция видит глобал, объявленный ниже (спека §4.14)",
+  "status": "INFO",
+  "detail": "rc=1, stdout='', stderr='main.qnq:2: ошибка: переменная \"G\" не объявлена\\n'",
+  "evidence": "rc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: переменная \"G\" не объявлена\n"
+ },
+ {
+  "id": "P_return_double_main",
+  "point": "СПОРНО: Return; double в main (спека §15: int)",
+  "status": "INFO",
+  "detail": "rc=1, stdout='', stderr='main.qnq:2: ошибка: код возврата main должен быть int, получено double\\n'",
+  "evidence": "rc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: код возврата main должен быть int, получено double\n"
+ },
+ {
+  "id": "P_return_str_main",
+  "point": "СПОРНО: Return; строки в main (спека §15: int)",
+  "status": "INFO",
+  "detail": "rc=1, stdout='', stderr='main.qnq:1: ошибка: код возврата main должен быть int, получено str\\n'",
+  "evidence": "rc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: код возврата main должен быть int, получено str\n"
+ },
+ {
+  "id": "P_return_in_if_top",
+  "point": "СПОРНО: Return; внутри If верхнего уровня main",
+  "status": "INFO",
+  "detail": "rc=3, stdout='', stderr=''",
+  "evidence": "rc=3\nstdout:\n\nstderr:\n"
+ }
+]

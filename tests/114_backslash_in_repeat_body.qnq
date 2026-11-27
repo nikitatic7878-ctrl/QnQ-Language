@@ -1,0 +1,3 @@
+Set 0; I
+Repeat I < 3; do
+    SetTo; I = I + 1 \ Tell; I

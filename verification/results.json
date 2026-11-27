@@ -1,0 +1,821 @@
+[
+ {
+  "id": "D1a",
+  "point": "D1 double в выражении",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D1a && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n4.000000\n\nstderr:\n"
+ },
+ {
+  "id": "D1b",
+  "point": "D1 double в выражении",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D1b && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n2.500000\n2.500000\n\nstderr:\n"
+ },
+ {
+  "id": "D2a",
+  "point": "D2 порядок инициализации глобалов",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D2a && python qnq_compiler.py main.qnq --run -q (stdin='42\\n')\nrc=0\nstdout:\n84\n\nstderr:\n"
+ },
+ {
+  "id": "D2b",
+  "point": "D2 порядок инициализации (порядок исходника)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D2b && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nstart\n1\n2\n\nstderr:\n"
+ },
+ {
+  "id": "D3",
+  "point": "D3 Listen-строка после числа",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D3 && python qnq_compiler.py main.qnq --run -q (stdin='42\\nhello world\\n')\nrc=0\nstdout:\n42\nhello world\n\nstderr:\n"
+ },
+ {
+  "id": "D4",
+  "point": "D4 stdlib.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D4 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n7\n3\n42\n81\n27\n120\n1024\n12\n1\n1\n10\n55\n2.500000\n1.500000\n\nstderr:\n"
+ },
+ {
+  "id": "D5a",
+  "point": "D5 инъекция C через Tell",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D5a && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: лишний текст после выражения: \")\"\n"
+ },
+ {
+  "id": "D5b",
+  "point": "D5 инъекция C через Local",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D5b && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: лишний текст после выражения: \"(\"\n"
+ },
+ {
+  "id": "D5c",
+  "point": "D5 инъекция C через аргумент Run:",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D5c && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:3: ошибка: ожидалась \",\" или \"]\", получено \")\"\n"
+ },
+ {
+  "id": "D6",
+  "point": "D6 Listen; в str-параметр",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D6 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: нельзя вводить значение в параметр \"s\"\n"
+ },
+ {
+  "id": "D7a",
+  "point": "D7a OOB константа (чтение)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D7a && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: индекс 10 за границами массива \"A\" (размер 3)\n"
+ },
+ {
+  "id": "D7b",
+  "point": "D7b OOB константа (запись)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D7b && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: индекс 3 за границами массива \"A\" (размер 3)\n"
+ },
+ {
+  "id": "D7c",
+  "point": "D7c OOB динамический (рантайм)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D7c && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: индекс 5 за границами массива (размер 3)\n"
+ },
+ {
+  "id": "D7d",
+  "point": "D7d OOB отрицательный (рантайм)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D7d && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: индекс -1 за границами массива (размер 3)\n"
+ },
+ {
+  "id": "D8a",
+  "point": "D8a деление на 0 (литерал)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D8a && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: деление на ноль\n"
+ },
+ {
+  "id": "D8b",
+  "point": "D8b остаток на 0 (литерал)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D8b && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: деление на ноль\n"
+ },
+ {
+  "id": "D8c",
+  "point": "D8c деление на 0 (рантайм int)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D8c && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: деление на ноль\n"
+ },
+ {
+  "id": "D8d",
+  "point": "D8d деление на 0 (рантайм double)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D8d && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: деление на ноль\n"
+ },
+ {
+  "id": "D9a",
+  "point": "D9 утечка области видимости",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D9a && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:4: ошибка: переменная \"Inner\" не объявлена\n"
+ },
+ {
+  "id": "D9b",
+  "point": "D9 затенение во вложенной области",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D9b && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n2\n1\n\nstderr:\n"
+ },
+ {
+  "id": "D10",
+  "point": "D10 .5 и 5.",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D10 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n0.500000\n5.000000\n1.000000\n\nstderr:\n"
+ },
+ {
+  "id": "D11a",
+  "point": "D11 escape-последовательности",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D11a && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nx\ny\nsay \"hi\"\na\nb\nc:\\d\n\nstderr:\n"
+ },
+ {
+  "id": "D11b",
+  "point": "D11 неизвестный escape",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D11b && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: неизвестная escape-последовательность \"\\q\"\n"
+ },
+ {
+  "id": "D11c",
+  "point": "D11 незакрытая кавычка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D11c && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: незакрытая строка (пропущена закрывающая кавычка)\n"
+ },
+ {
+  "id": "D12",
+  "point": "D12 диамантовый Include",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D12 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n22\n23\n\nstderr:\n"
+ },
+ {
+  "id": "D13",
+  "point": "D13 номера строк после Include",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D13 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nlib_bad.qnq:3: ошибка: переменная \"Undeclared\" не объявлена\n"
+ },
+ {
+  "id": "D14",
+  "point": "D14 KeyError в пре-скане",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D14 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n6\n\nstderr:\n"
+ },
+ {
+  "id": "D15",
+  "point": "D15 строковые >/< через strcmp",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D15 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\ngt\nge\nge2\n\nstderr:\n"
+ },
+ {
+  "id": "D16a",
+  "point": "D16 неизвестная переменная",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D16a && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: переменная \"Undeclared\" не объявлена\n"
+ },
+ {
+  "id": "D16b",
+  "point": "D16 Set; к необъявленной",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D16b && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: переменная \"Q\" не объявлена\n"
+ },
+ {
+  "id": "D16c",
+  "point": "D16 зарезервированное int",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D16c && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"int\"\n"
+ },
+ {
+  "id": "D16d",
+  "point": "D16 зарезервированное main",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D16d && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"main\"\n"
+ },
+ {
+  "id": "D16e",
+  "point": "D16 зарезервированное printf",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D16e && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"printf\"\n"
+ },
+ {
+  "id": "D16f",
+  "point": "D16 префикс qnq_",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D16f && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"qnq_evil\"\n"
+ },
+ {
+  "id": "D16g",
+  "point": "D16 повторный Local",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D16g && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: \"X\" уже объявлена\n"
+ },
+ {
+  "id": "D16h",
+  "point": "D16 незакрытая скобка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D16h && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: ожидалась закрывающая \")\"\n"
+ },
+ {
+  "id": "D17",
+  "point": "D17 обрезка >255 (warning)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D17 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n255\n\nstderr:\nпредупреждение: строка \"S\" обрезана до 255 символов\n"
+ },
+ {
+  "id": "D18a",
+  "point": "D18 конкатенация в параметр",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D18a && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: нельзя изменять параметр \"s\"\n"
+ },
+ {
+  "id": "D18b",
+  "point": "D18 Set; в параметр",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D18b && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: нельзя изменять параметр \"s\"\n"
+ },
+ {
+  "id": "D19",
+  "point": "D19 массив без индекса",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D19 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: нельзя вывести массив без индекса\n"
+ },
+ {
+  "id": "D20",
+  "point": "D20 глобальный массив с выражениями",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D20 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n2\n3\n6\n\nstderr:\n"
+ },
+ {
+  "id": "D21",
+  "point": "D21 самоконкатенация буфера",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D21 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nabcd\nabcdabcd\n\nstderr:\n"
+ },
+ {
+  "id": "D22",
+  "point": "D22 кириллица в Local",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D22 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nпривет\nПривет, мир!\n\nstderr:\n"
+ },
+ {
+  "id": "D23",
+  "point": "D23 func внутри блока",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D23 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: функция может быть объявлена только на верхнем уровне\n"
+ },
+ {
+  "id": "D24",
+  "point": "D24 Len; в %d без warning",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D24 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n5\n\nstderr:\n"
+ },
+ {
+  "id": "D25a",
+  "point": "D25b --run возвращает код программы",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\D25a && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=7\nstdout:\nbefore\n\nstderr:\n"
+ },
+ {
+  "id": "R_unknown_instr",
+  "point": "устойчивость: неизвестная инструкция",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_unknown_instr && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: неизвестная инструкция \"Foobar\"\n"
+ },
+ {
+  "id": "R_or_without_if",
+  "point": "устойчивость: Or без If",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_or_without_if && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: инструкция Or; без предшествующего If\n"
+ },
+ {
+  "id": "R_indent",
+  "point": "устойчивость: несоответствующий отступ",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_indent && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:3: ошибка: несоответствующий отступ\n"
+ },
+ {
+  "id": "R_double_semi",
+  "point": "устойчивость: двойная ;",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_double_semi && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: лишний текст после выражения: оператор \";\"\n"
+ },
+ {
+  "id": "R_trailing_semi",
+  "point": "регресс: одна завершающая ; допустима",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_trailing_semi && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n"
+ },
+ {
+  "id": "R_empty",
+  "point": "устойчивость: пустой файл",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_empty && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n\nstderr:\n"
+ },
+ {
+  "id": "R_comments",
+  "point": "устойчивость: файл из комментариев",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_comments && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n\nstderr:\n"
+ },
+ {
+  "id": "R_unclosed_if_eof",
+  "point": "устойчивость: незакрытый If в EOF",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_unclosed_if_eof && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n"
+ },
+ {
+  "id": "R_tab_indent",
+  "point": "устойчивость: табы",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_tab_indent && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n"
+ },
+ {
+  "id": "R_wrong_argc",
+  "point": "семантика: неверное число аргументов",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_wrong_argc && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:3: ошибка: функция \"F\" ожидает 1 аргумент, передано 2\n"
+ },
+ {
+  "id": "R_unknown_func",
+  "point": "семантика: Run: неизвестной функции",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_unknown_func && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: функция \"Nope\" не объявлена\n"
+ },
+ {
+  "id": "R_len_int",
+  "point": "семантика: Len; от int",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_len_int && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: Len; применим только к str или массиву, \"X\" имеет тип int\n"
+ },
+ {
+  "id": "R_listen_arr_noidx",
+  "point": "семантика: Listen; массива без индекса",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_listen_arr_noidx && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: Listen; для массива \"A\" требует индекс\n"
+ },
+ {
+  "id": "R_listen_str_elem",
+  "point": "семантика: Listen; строкового элемента",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_listen_str_elem && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: нельзя вводить строковый элемент массива \"A\"\n"
+ },
+ {
+  "id": "R_mixed_arr",
+  "point": "семантика: смешанный массив",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_mixed_arr && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: элементы массива разных типов\n"
+ },
+ {
+  "id": "R_empty_arr",
+  "point": "семантика: пустой массив",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_empty_arr && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: пустой массив: нужен хотя бы один элемент\n"
+ },
+ {
+  "id": "R_idx_nonint",
+  "point": "семантика: нечисловой индекс",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_idx_nonint && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:3: ошибка: индекс массива должен быть int, получено str\n"
+ },
+ {
+  "id": "R_set_int_from_double",
+  "point": "семантика: int <- double",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_set_int_from_double && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: несовместимый тип: нельзя присвоить double в int\n"
+ },
+ {
+  "id": "R_set_double_from_int",
+  "point": "семантика: double <- int",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_set_double_from_int && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1.000000\n2.000000\n\nstderr:\n"
+ },
+ {
+  "id": "R_missing_return",
+  "point": "семантика: не все пути Return",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_missing_return && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: функция \"F\" должна возвращать значение: не все пути заканчиваются Return;\n"
+ },
+ {
+  "id": "R_bare_return",
+  "point": "семантика: Return; в не-void",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_bare_return && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:4: ошибка: функция \"F\" должна возвращать значение: \"Return;\" без выражения\n"
+ },
+ {
+  "id": "R_void_expr",
+  "point": "семантика: void в выражении",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_void_expr && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:3: ошибка: функция \"V\" возвращает void и не может использоваться в выражении\n"
+ },
+ {
+  "id": "R_listen_int_bad",
+  "point": "рантайм: некорректный ввод int",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_listen_int_bad && python qnq_compiler.py main.qnq --run -q (stdin='abc\\n')\nrc=1\nstdout:\n\nstderr:\nошибка: некорректный ввод: ожидалось целое число\n"
+ },
+ {
+  "id": "R_listen_eof",
+  "point": "рантайм: EOF на Listen;",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_listen_eof && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: не удалось прочитать целое число (конец ввода)\n"
+ },
+ {
+  "id": "R_listen_empty_str",
+  "point": "рантайм: пустая строка Listen; валидна",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_listen_empty_str && python qnq_compiler.py main.qnq --run -q (stdin='\\n')\nrc=0\nstdout:\n0\n\nstderr:\n"
+ },
+ {
+  "id": "R_inc_escape",
+  "point": "устойчивость: Include; с ../",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_inc_escape && python qnq_compiler.py sub/main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nsub\\main.qnq:1: ошибка: Include; \"../outside.qnq\" выходит за пределы каталога проекта\n"
+ },
+ {
+  "id": "R_inc_abs",
+  "point": "устойчивость: Include; абсолютный путь",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_inc_abs && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: Include; с абсолютным путём запрещён: \"C:\\Windows\\win.ini\"; укажите путь относительно проекта\n"
+ },
+ {
+  "id": "R_inc_cycle",
+  "point": "устойчивость: цикл Include;",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_inc_cycle && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: циклический Include;: main.qnq -> cycle_a.qnq -> cycle_b.qnq -> cycle_a.qnq\n"
+ },
+ {
+  "id": "R_inc_missing",
+  "point": "устойчивость: Include; не найден",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_inc_missing && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: файл Include; \"nope.qnq\" не найден (искали: \"nope.qnq\", \"C:\\VS_Projects\\QnQ\\nope.qnq\")\n"
+ },
+ {
+  "id": "R_inc_twice",
+  "point": "устойчивость: повторный Include; того же файла",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\R_inc_twice && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n3\n\nstderr:\n"
+ },
+ {
+  "id": "R_bad_utf8",
+  "point": "устойчивость: не-UTF-8 исходник",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=1\nstdout:\n\nstderr:\nошибка: файл \"main.qnq\" не является корректным UTF-8; сохраните исходник в UTF-8\n"
+ },
+ {
+  "id": "R_nest_200",
+  "point": "устойчивость: глубокая вложенность",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "depth=200\nrc=0\nstdout(2b): '1\\n'\nstderr: "
+ },
+ {
+  "id": "R_nest_1500",
+  "point": "устойчивость: глубокая вложенность",
+  "status": "PASS",
+  "detail": "понятная ошибка RecursionError",
+  "evidence": "depth=1500\nrc=1\nstdout(0b): ''\nstderr: ошибка: исходник слишком сложный для разбора (глубокие выражения)\n"
+ },
+ {
+  "id": "R_long_300",
+  "point": "устойчивость: длинное выражение",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "n=300\nrc=0\nstdout: '300\\n'\nstderr: "
+ },
+ {
+  "id": "R_long_2000",
+  "point": "устойчивость: длинное выражение",
+  "status": "PASS",
+  "detail": "понятная ошибка RecursionError",
+  "evidence": "n=2000\nrc=1\nstdout: ''\nstderr: ошибка: исходник слишком сложный для разбора (глубокие выражения)\n"
+ },
+ {
+  "id": "R_long_6000",
+  "point": "устойчивость: длинное выражение",
+  "status": "PASS",
+  "detail": "понятная ошибка RecursionError",
+  "evidence": "n=6000\nrc=1\nstdout: ''\nstderr: ошибка: исходник слишком сложный для разбора (глубокие выражения)\n"
+ },
+ {
+  "id": "CLI_version",
+  "point": "CLI --version",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout='QnQ 1.1\\n'\nstderr=''"
+ },
+ {
+  "id": "CLI_noargs",
+  "point": "CLI без аргументов",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=1\nошибка: не указан исходный файл (python qnq_compiler.py main.qnq)\n"
+ },
+ {
+  "id": "CLI_missing",
+  "point": "CLI несуществующий файл",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=1\nошибка: исходный файл не найден: \"nope.qnq\"\n"
+ },
+ {
+  "id": "CLI_q",
+  "point": "CLI -q (без вывода C)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout=''\nstderr="
+ },
+ {
+  "id": "CLI_o",
+  "point": "CLI -o",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstderr="
+ },
+ {
+  "id": "CLI_bogus",
+  "point": "CLI неизвестный флаг",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=2\nusage: qnq_compiler.py [-h] [-o OUTPUT] [--compile] [--run] [-q] [--version]\n                       [input]\nqnq_compiler.py: error: unrecognized arguments: --bogus\n"
+ },
+ {
+  "id": "CLI_nogcc",
+  "point": "CLI: gcc отсутствует (D25)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "PATH=C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\emptybin\nrc=1\nstdout=''\nstderr='ошибка: gcc не найден в PATH; установите MinGW/GCC для сборки\\n'"
+ },
+ {
+  "id": "EX_hello.qnq",
+  "point": "сборка examples/hello.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/hello.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\ex_0.c\nrc=0\ngcc rc=0\ngcc out=\nstderr="
+ },
+ {
+  "id": "EX_arrays.qnq",
+  "point": "сборка examples/arrays.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/arrays.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\ex_1.c\nrc=0\ngcc rc=0\ngcc out=\nstderr="
+ },
+ {
+  "id": "EX_strings.qnq",
+  "point": "сборка examples/strings.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/strings.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\ex_2.c\nrc=0\ngcc rc=0\ngcc out=\nstderr="
+ },
+ {
+  "id": "EX_stdlib_demo.qnq",
+  "point": "сборка examples/stdlib_demo.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/stdlib_demo.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\ex_3.c\nrc=0\ngcc rc=0\ngcc out=\nstderr="
+ },
+ {
+  "id": "EX_calculator.qnq",
+  "point": "сборка examples/calculator.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/calculator.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\ex_4.c\nrc=0\ngcc rc=0\ngcc out=\nstderr="
+ },
+ {
+  "id": "EX_calculator.qnq",
+  "point": "сборка calculator.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py calculator.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\ex_5.c\nrc=0\ngcc rc=0\ngcc out=\nstderr="
+ },
+ {
+  "id": "EXRUN_hello.qnq",
+  "point": "запуск examples/hello.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/hello.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\exrun_0.c --run (stdin='')\nrc=0\nstdout:\nПривет, мир!\nЭто QnQ 1.1 — язык, который компилируется в C.\n\nstderr:\n"
+ },
+ {
+  "id": "EXRUN_calculator.qnq",
+  "point": "запуск examples/calculator.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/calculator.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\exrun_1.c --run (stdin='7\\n3\\n3\\n')\nrc=0\nstdout:\n==========================================\n         КАЛЬКУЛЯТОР НА ЯЗЫКЕ QnQ         \n==========================================\nДобро пожаловать в вычислительный модуль.\n \nВведите первое число:\nВведите второе число:\n------------------------------------------\nВыберите математическую операцию:\n1 - Сложить (+)\n2 - Вычесть (-)\n3 - Умножить (*)\n4 - Разделить (/)\n \n------------------------------------------\nРЕЗУЛЬТАТ ВЫЧИСЛЕНИЯ:\n21\n==========================================\nРасчёт успешно завершён на движке QnQ!\n\nstderr:\n"
+ },
+ {
+  "id": "EXRUN_calculator.qnq",
+  "point": "запуск calculator.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py calculator.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\exrun_2.c --run (stdin='7\\n3\\n1\\n')\nrc=0\nstdout:\n==========================================\n         КАЛЬКУЛЯТОР НА ЯЗЫКЕ QnQ         \n==========================================\nДобро пожаловать в вычислительный модуль.\n \nВведите первое число:\nВведите второе число:\n------------------------------------------\nВыберите математическую операцию:\n1 - Сложить (+)\n2 - Вычесть (-)\n3 - Умножить (*)\n4 - Разделить (/)\n \n------------------------------------------\nРЕЗУЛЬТАТ ВЫЧИСЛЕНИЯ:\n10\n==========================================\nРасчёт успешно завершён на движке QnQ!\n\nstderr:\n"
+ },
+ {
+  "id": "EXRUN_arrays.qnq",
+  "point": "запуск examples/arrays.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/arrays.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\exrun_3.c --run (stdin='')\nrc=0\nstdout:\nЭлементов в массиве: 5\nGrades{0} = 10\nGrades{1} = 20\nGrades{2} = 30\nGrades{3} = 40\nGrades{4} = 50\nПервый элемент после Set;: 100\nСумма элементов: 240\n\nstderr:\n"
+ },
+ {
+  "id": "EXRUN_strings.qnq",
+  "point": "запуск examples/strings.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/strings.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\exrun_4.c --run (stdin='')\nrc=0\nstdout:\nЯзык QnQ 1.1\nСтроки: \tтабуляция, \"кавычки\", обратный слэш \\.\nДлина строки Title: 16 байт\nСравнение ==: строки совпадают\nСравнение <: apple идёт раньше banana\n\nstderr:\n"
+ },
+ {
+  "id": "EXRUN_stdlib_demo.qnq",
+  "point": "запуск examples/stdlib_demo.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/stdlib_demo.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\exrun_5.c --run (stdin='')\nrc=0\nstdout:\n=== QnQ stdlib demo ===\nMax[3, 7] = 7\nMin[3, 7] = 3\nAbs[-42] = 42\nSquare[9] = 81\nCube[3] = 27\nFact[5] = 120\nPow[2, 10] = 1024\nGcd[48, 36] = 12\nIsEven[42] = 1\nIsOdd[7] = 1\nClamp[42, 0, 10] = 10\nSumTo[10] = 55\nMaxD[2.5, 1.5] = 2.500000\nMinD[2.5, 1.5] = 1.500000\nMax[Fact[4], Square[5]] = 25\n\nstderr:\n"
+ },
+ {
+  "id": "EXRUN_calc_0",
+  "point": "calculator сценарии",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "stdin='7\\n0\\n4\\n'\nrc=0\nstdout:\n==========================================\n         КАЛЬКУЛЯТОР НА ЯЗЫКЕ QnQ         \n==========================================\nДобро пожаловать в вычислительный модуль.\n \nВведите первое число:\nВведите второе число:\n------------------------------------------\nВыберите математическую операцию:\n1 - Сложить (+)\n2 - Вычесть (-)\n3 - Умножить (*)\n4 - Разделить (/)\n \n------------------------------------------\nРЕЗУЛЬТАТ ВЫЧИСЛЕНИЯ:\nОшибка: Деление на ноль невозможно!\n==========================================\nРасчёт успешно завершён на движке QnQ!\n\nstderr:\n"
+ },
+ {
+  "id": "EXRUN_calc_1",
+  "point": "calculator сценарии",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "stdin='7\\n3\\n99\\n'\nrc=0\nstdout:\n==========================================\n         КАЛЬКУЛЯТОР НА ЯЗЫКЕ QnQ         \n==========================================\nДобро пожаловать в вычислительный модуль.\n \nВведите первое число:\nВведите второе число:\n------------------------------------------\nВыберите математическую операцию:\n1 - Сложить (+)\n2 - Вычесть (-)\n3 - Умножить (*)\n4 - Разделить (/)\n \n------------------------------------------\nРЕЗУЛЬТАТ ВЫЧИСЛЕНИЯ:\nОшибка: Неверный номер операции!\n==========================================\nРасчёт успешно завершён на движке QnQ!\n\nstderr:\n"
+ },
+ {
+  "id": "DOC_версия в qnq/__init__.py",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "проверка по тексту файлов проекта: версия в qnq/__init__.py = True; отсутствующие D: []"
+ },
+ {
+  "id": "DOC_версия в readme (v1.1)",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "проверка по тексту файлов проекта: версия в readme (v1.1) = True; отсутствующие D: []"
+ },
+ {
+  "id": "DOC_раздел 1.1 в CHANGELOG",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "проверка по тексту файлов проекта: раздел 1.1 в CHANGELOG = True; отсутствующие D: []"
+ },
+ {
+  "id": "DOC_CHANGELOG упоминает все D1–D25",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "проверка по тексту файлов проекта: CHANGELOG упоминает все D1–D25 = True; отсутствующие D: []"
+ },
+ {
+  "id": "DOC_README: stdlib.qnq существует и описан",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "проверка по тексту файлов проекта: README: stdlib.qnq существует и описан = True; отсутствующие D: []"
+ },
+ {
+  "id": "DOC_README честно: VS Code-расширения нет",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "проверка по тексту файлов проекта: README честно: VS Code-расширения нет = True; отсутствующие D: []"
+ },
+ {
+  "id": "DOC_README: раздел ограничений",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "проверка по тексту файлов проекта: README: раздел ограничений = True; отсутствующие D: []"
+ },
+ {
+  "id": "DOC_README: буфер 256 описан",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "проверка по тексту файлов проекта: README: буфер 256 описан = True; отсутствующие D: []"
+ },
+ {
+  "id": "DOC_README: массивы-параметры без границ описаны",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "проверка по тексту файлов проекта: README: массивы-параметры без границ описаны = True; отсутствующие D: []"
+ },
+ {
+  "id": "DOC_README: глобалы в порядке исходника описаны",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "проверка по тексту файлов проекта: README: глобалы в порядке исходника описаны = True; отсутствующие D: []"
+ },
+ {
+  "id": "DOC_README: static-буфер возврата описан",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "проверка по тексту файлов проекта: README: static-буфер возврата описан = True; отсутствующие D: []"
+ },
+ {
+  "id": "DOC_no_false_vscode",
+  "point": "документация: нет ложного обещания VS Code",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "grep по readme.md: официальное расширение = False"
+ },
+ {
+  "id": "HYG_root_clean",
+  "point": "гигиена: нет .c/.exe в корне и examples/",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "найдено: []; остатки hi.c/hi.exe: []"
+ },
+ {
+  "id": "HYG_hi",
+  "point": "гигиена: hi.c/hi.exe удалены",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "hi.c/hi.exe: []"
+ }
+]

@@ -1,0 +1,5 @@
+func Sign[x as number]; for
+    If x > 0; do
+        Return; 1
+
+Tell; Run; Sign[5]

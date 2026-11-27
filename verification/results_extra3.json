@@ -1,0 +1,107 @@
+[
+ {
+  "id": "B_255",
+  "point": "границы: ровно 255 символов — без обрезки",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\B_255 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n255\n\nstderr:\n"
+ },
+ {
+  "id": "B_256",
+  "point": "границы: 256 символов — warning",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\B_256 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n255\n\nstderr:\nпредупреждение: строка \"S\" обрезана до 255 символов\n"
+ },
+ {
+  "id": "B_concat_256",
+  "point": "границы: конкатенация >255 — warning",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\B_concat_256 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n255\n\nstderr:\nпредупреждение: строка \"B\" обрезана до 255 символов\n"
+ },
+ {
+  "id": "B_unannotated_param",
+  "point": "функции: параметр без аннотации без вызовов (warning, не ошибка)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\B_unannotated_param && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\nmain.qnq:1: предупреждение: параметр \"a\" функции \"F\" не имеет аннотации типа и вызовов; принят тип int\n"
+ },
+ {
+  "id": "B_shadow_global",
+  "point": "области: локальная переменная затеняет глобал",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\B_shadow_global && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n5\n\nstderr:\n"
+ },
+ {
+  "id": "B_set_non_array_index",
+  "point": "семантика: индекс у не-массива",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\B_set_non_array_index && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: переменная \"A\" не является массивом: индекс применим только к массиву\n"
+ },
+ {
+  "id": "B_run_in_if",
+  "point": "Run: внутри условия If",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\B_run_in_if && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\npos\n\nstderr:\n"
+ },
+ {
+  "id": "B_cyrillic_input",
+  "point": "ввод: кириллица UTF-8",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\B_cyrillic_input && python qnq_compiler.py main.qnq --run -q (stdin='Привет\\n')\nrc=0\nstdout:\nПривет\n12\n\nstderr:\n"
+ },
+ {
+  "id": "B_input_leading_spaces",
+  "point": "ввод: ведущие пробелы сохраняются",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\B_input_leading_spaces && python qnq_compiler.py main.qnq --run -q (stdin='  hi\\n')\nrc=0\nstdout:\n  hi\n\nstderr:\n"
+ },
+ {
+  "id": "B_int_trailing_spaces",
+  "point": "ввод: int с хвостовыми пробелами",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\B_int_trailing_spaces && python qnq_compiler.py main.qnq --run -q (stdin='42   \\n')\nrc=0\nstdout:\n42\n\nstderr:\n"
+ },
+ {
+  "id": "B_int_garbage",
+  "point": "ввод: int с мусором — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\B_int_garbage && python qnq_compiler.py main.qnq --run -q (stdin='42abc\\n')\nrc=1\nstdout:\n\nstderr:\nошибка: некорректный ввод: ожидалось целое число\n"
+ },
+ {
+  "id": "B_double_bad",
+  "point": "ввод: double с мусором — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\B_double_bad && python qnq_compiler.py main.qnq --run -q (stdin='abc\\n')\nrc=1\nstdout:\n\nstderr:\nошибка: некорректный ввод: ожидалось вещественное число\n"
+ },
+ {
+  "id": "B_cli_rel_out",
+  "point": "CLI: относительный -o",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstderr="
+ },
+ {
+  "id": "B_cli_space_name",
+  "point": "CLI: путь с пробелом",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout='space\\n'\nstderr="
+ },
+ {
+  "id": "B_cli_both",
+  "point": "CLI: --compile --run вместе",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout='4\\n'\nstderr="
+ }
+]

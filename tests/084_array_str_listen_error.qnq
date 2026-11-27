@@ -1,0 +1,2 @@
+Set Tag["a", "b"]; A
+Ask; A{0}

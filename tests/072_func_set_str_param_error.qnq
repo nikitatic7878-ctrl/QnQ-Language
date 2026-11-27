@@ -1,0 +1,2 @@
+func Mod[s as text]; for
+    SetTo; s = s + "x"

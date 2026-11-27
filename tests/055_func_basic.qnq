@@ -1,0 +1,4 @@
+func Add[a as number, b as number]; for
+    Return; a + b
+
+Tell; Run; Add[2, 3]

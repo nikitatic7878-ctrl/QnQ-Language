@@ -1,0 +1,4 @@
+Set 1; X
+If X == 1; do
+    Set 5; Inner
+Tell; Inner

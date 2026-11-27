@@ -1,0 +1,9 @@
+Set 0; I
+Set 0; Count
+Repeat I < 3; do
+    SetTo; I = I + 1
+    If I == 2; do
+        SetTo; Count = Count + 10
+    Or; do
+        SetTo; Count = Count + 1
+    Tell; Count

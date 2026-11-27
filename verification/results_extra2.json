@@ -1,0 +1,261 @@
+[
+ {
+  "id": "G_unused_local",
+  "point": "gcc: неиспользуемая локальная",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\G_unused_local && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n"
+ },
+ {
+  "id": "G_unused_param",
+  "point": "gcc: неиспользуемый параметр",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\G_unused_param && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n"
+ },
+ {
+  "id": "G_set_not_used",
+  "point": "gcc: set-but-not-used",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\G_set_not_used && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n2\n\nstderr:\n"
+ },
+ {
+  "id": "G_unused_str",
+  "point": "gcc: неиспользуемая строка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\G_unused_str && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n"
+ },
+ {
+  "id": "G_unused_arr",
+  "point": "gcc: неиспользуемый массив",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\G_unused_arr && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n"
+ },
+ {
+  "id": "G_unused_double",
+  "point": "gcc: неиспользуемый double",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\G_unused_double && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n"
+ },
+ {
+  "id": "G_unused_func",
+  "point": "gcc: неиспользуемая функция со строковым возвратом",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\G_unused_func && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n"
+ },
+ {
+  "id": "G_sibling_branches",
+  "point": "gcc: одинаковые имена в соседних ветках",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\G_sibling_branches && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n"
+ },
+ {
+  "id": "G_loop_local",
+  "point": "gcc: локальная в теле Loop",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\G_loop_local && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n0\n10\n20\n\nstderr:\n"
+ },
+ {
+  "id": "G_global_str_concat",
+  "point": "gcc: глобальная строка через конкатенацию",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\G_global_str_concat && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nab\n\nstderr:\n"
+ },
+ {
+  "id": "G_many_concat",
+  "point": "gcc: длинная цепочка конкатенаций",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\G_many_concat && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nabcdefgh\n\nstderr:\n"
+ },
+ {
+  "id": "S_func_str_param_return",
+  "point": "строки: str-параметр и возврат строки",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_func_str_param_return && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nHi, Bob\n\nstderr:\n"
+ },
+ {
+  "id": "S_func_str_return_local",
+  "point": "строки: возврат строки в Local",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_func_str_return_local && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nhello\n\nstderr:\n"
+ },
+ {
+  "id": "S_str_return_unused",
+  "point": "функции: результат строковой функции отброшен",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_str_return_unused && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n2\n\nstderr:\n"
+ },
+ {
+  "id": "S_branch_returns_string",
+  "point": "функции: строковый возврат из веток",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_branch_returns_string && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\npos\nneg\n\nstderr:\n"
+ },
+ {
+  "id": "S_global_double_array",
+  "point": "глобальный double-массив с выражениями",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_global_double_array && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1.500000\n3.000000\n\nstderr:\n"
+ },
+ {
+  "id": "S_global_str_array",
+  "point": "глобальный str-массив с выражениями",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_global_str_array && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nx\ny\n\nstderr:\n"
+ },
+ {
+  "id": "S_len_global_array",
+  "point": "массивы: Len; глобального массива",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_len_global_array && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n4\n\nstderr:\n"
+ },
+ {
+  "id": "S_arr_param_double",
+  "point": "параметры: вывод double-элемента",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_arr_param_double && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1.500000\n\nstderr:\n"
+ },
+ {
+  "id": "S_arr_param_str",
+  "point": "параметры: вывод str-элемента",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_arr_param_str && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\na\n\nstderr:\n"
+ },
+ {
+  "id": "S_arr_param_conflict",
+  "point": "параметры: конфликт типа элемента массива",
+  "status": "FAIL",
+  "detail": "stderr не содержит 'конфликт'",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_arr_param_conflict && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:6: ошибка: несовместимый тип аргумента 1 функции \"F\": ожидается int[], получено str[2]\n"
+ },
+ {
+  "id": "S_arr_to_int_param",
+  "point": "параметры: массив в int-параметр — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_arr_to_int_param && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:4: ошибка: несовместимый тип аргумента 1 функции \"F\": ожидается int, получено int[2]\n"
+ },
+ {
+  "id": "S_scalar_to_array_param",
+  "point": "параметры: скаляр в Array-параметр — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_scalar_to_array_param && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:3: ошибка: несовместимый тип аргумента 1 функции \"F\": ожидается int[], получено int\n"
+ },
+ {
+  "id": "S_listen_into_int_param",
+  "point": "ввод: Listen; в int-параметр — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_listen_into_int_param && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: нельзя вводить значение в параметр \"a\"\n"
+ },
+ {
+  "id": "S_dyn_oob_write",
+  "point": "массивы: динамический OOB при Set;",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_dyn_oob_write && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: индекс 5 за границами массива (размер 3)\n"
+ },
+ {
+  "id": "S_listen_oob",
+  "point": "массивы: динамический OOB при Listen;",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_listen_oob && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: индекс 5 за границами массива (размер 3)\n"
+ },
+ {
+  "id": "S_inc_stdlib_diamond",
+  "point": "include: stdlib в диаманте",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_inc_stdlib_diamond && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n24\n9\n\nstderr:\n"
+ },
+ {
+  "id": "S_inc_nested_relative",
+  "point": "include: относительный путь из подкаталога",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_inc_nested_relative && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n2\n1\n\nstderr:\n"
+ },
+ {
+  "id": "S_inc_nested_error_line",
+  "point": "include: номер строки во вложенном файле",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_inc_nested_error_line && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nsub\\b.qnq:2: ошибка: переменная \"Undeclared\" не объявлена\n"
+ },
+ {
+  "id": "S_inc_semicolon",
+  "point": "include: завершающая ; в Include;",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_inc_semicolon && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n3\n\nstderr:\n"
+ },
+ {
+  "id": "S_comment_after_include",
+  "point": "include: закомментированный Include;",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_comment_after_include && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n"
+ },
+ {
+  "id": "S_quoted_hash",
+  "point": "строки: # внутри кавычек",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_quoted_hash && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nsay \"#\"\n\nstderr:\n"
+ },
+ {
+  "id": "S_cli_compile",
+  "point": "CLI --compile -o",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout=''\nstderr=''\nexe stdout='ok\\n'"
+ },
+ {
+  "id": "S_cli_bad_out",
+  "point": "CLI: -o в несуществующий каталог",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=1\nstderr=ошибка: не удалось записать \"C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_cli_bad_out\\no_such_dir_xyz\\out.c\": [Errno 2] No such file or directory: 'C:\\\\Users\\\\Computer\\\\AppData\\\\Local\\\\Temp\\\\dsh-yZjJeF\\\\qnq_verify\\\\S_cli_bad_out\\\\no_such_dir_xyz\\\\out.c'\n"
+ },
+ {
+  "id": "S_set_str_from_int",
+  "point": "семантика: int в str без конкатенации — ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_set_str_from_int && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: несовместимый тип: ожидается str, получено int\n"
+ },
+ {
+  "id": "S_tell_double_first",
+  "point": "строки: double слева от конкатенации",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_tell_double_first && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1.500000x\n\nstderr:\n"
+ },
+ {
+  "id": "S_tell_int_first",
+  "point": "строки: int слева от конкатенации",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_verify\\S_tell_int_first && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n5x\n\nstderr:\n"
+ }
+]

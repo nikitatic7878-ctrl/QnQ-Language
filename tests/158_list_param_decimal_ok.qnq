@@ -1,0 +1,10 @@
+func Avg[arr as list, n as number]; for
+    Set 0.0; Total
+    Set 0; I
+    Repeat I < n; do
+        SetTo; Total = Total + arr{I}
+        SetTo; I = I + 1
+    Return; Total / n
+
+Set U[1.5, 2.5]; B
+Tell; Run; Avg[B, Length; B]

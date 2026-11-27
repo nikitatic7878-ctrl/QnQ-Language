@@ -1,0 +1,2 @@
+func F[x as double]; for
+    Return; x

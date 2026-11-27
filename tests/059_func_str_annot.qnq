@@ -1,0 +1,4 @@
+func Shout[s as text]; for
+    Tell; s + "!"
+
+Run; Shout["hi"]

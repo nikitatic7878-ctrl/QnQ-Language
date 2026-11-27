@@ -1,0 +1,3 @@
+Set .5; A \ Tell; A
+Set 5.; B \ Tell; B
+Set .5 + .5; C \ Tell; C

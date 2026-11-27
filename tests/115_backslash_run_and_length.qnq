@@ -1,0 +1,6 @@
+func Show[x as number]; for
+    Tell; x
+
+Set Tag[1, 2, 3]; A
+Set "hello"; S
+Run; Show[5] \ Tell; Length; A \ Tell; Length; S

@@ -1,0 +1,4 @@
+func F[a as number, b as number]; for
+    Return; a + b
+
+Tell; Run; F[1]

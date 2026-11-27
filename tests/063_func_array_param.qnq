@@ -1,0 +1,10 @@
+func SumArr[arr as list, n as number]; for
+    Set 0; S
+    Set 0; I
+    Repeat I < n; do
+        SetTo; S = S + arr{I}
+        SetTo; I = I + 1
+    Return; S
+
+Set Tag[1, 2, 3, 4]; A
+Tell; Run; SumArr[A, 4]

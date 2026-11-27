@@ -1,0 +1,4 @@
+Connect; "stdlib.qnq"
+Tell; Run; Max[3, 7]
+Tell; Run; Fact[5]
+Tell; Run; Pow[2, 10]

@@ -1,0 +1,58 @@
+# ============================================================
+#  stdlib_demo.qnq — демонстрация стандартной библиотеки QnQ 2.0
+#  Требует stdlib.qnq в каталоге проекта (Connect; ищет рядом
+#  с подключающим файлом и в каталоге компилятора).
+#  Сборка и запуск:  python qnq_compiler.py examples/stdlib_demo.qnq --run
+# ============================================================
+
+Connect; "stdlib.qnq"
+
+Tell; "=== QnQ stdlib demo ==="
+
+# Целочисленные функции.
+Set Run; Max[3, 7]; MaxValue
+Tell; "Max[3, 7] = " + MaxValue
+
+Set Run; Min[3, 7]; MinValue
+Tell; "Min[3, 7] = " + MinValue
+
+Set Run; Abs[-42]; AbsValue
+Tell; "Abs[-42] = " + AbsValue
+
+Set Run; Square[9]; Sq
+Tell; "Square[9] = " + Sq
+
+Set Run; Cube[3]; Cb
+Tell; "Cube[3] = " + Cb
+
+Set Run; Fact[5]; F
+Tell; "Fact[5] = " + F
+
+Set Run; Pow[2, 10]; P
+Tell; "Pow[2, 10] = " + P
+
+Set Run; Gcd[48, 36]; G
+Tell; "Gcd[48, 36] = " + G
+
+Set Run; IsEven[42]; Even
+Tell; "IsEven[42] = " + Even
+
+Set Run; IsOdd[7]; Odd
+Tell; "IsOdd[7] = " + Odd
+
+Set Run; Clamp[42, 0, 10]; Cl
+Tell; "Clamp[42, 0, 10] = " + Cl
+
+Set Run; SumTo[10]; S
+Tell; "SumTo[10] = " + S
+
+# Вещественные функции (тип decimal).
+Set Run; MaxD[2.5, 1.5]; DMax
+Tell; "MaxD[2.5, 1.5] = " + DMax
+
+Set Run; MinD[2.5, 1.5]; DMin
+Tell; "MinD[2.5, 1.5] = " + DMin
+
+# Функции можно комбинировать: Max от двух вызовов.
+Set Run; Max[Run; Fact[4], Run; Square[5]]; Combined
+Tell; "Max[Fact[4], Square[5]] = " + Combined

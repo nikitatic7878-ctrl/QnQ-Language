@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Артефакты сборки QnQ
+*.exe
+/calculator.c
+/examples/*.c
+/tests/_artifacts/
+
+# Редакторы
+.vscode/
+.idea/

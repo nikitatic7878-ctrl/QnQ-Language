@@ -1,0 +1,125 @@
+# ============================================================
+#  QnQ Standard Library — stdlib.qnq
+#  Версия: 2.0
+#
+#  Реализовано на самом языке QnQ. Только арифметика целых и
+#  вещественных чисел (типы number и decimal). Без глобального
+#  состояния: каждая функция хранит данные только в своих
+#  локальных переменных.
+#
+#  Подключение:
+#      Connect; "stdlib.qnq"
+#
+#  Все функции имеют явные аннотации типов параметров (`as ...`),
+#  поэтому их типы не зависят от того, как их вызывают.
+# ============================================================
+
+# ------------------------------------------------------------
+#  Целые числа (number)
+# ------------------------------------------------------------
+
+# Max[a, b] — большее из двух целых чисел.
+func Max[a as number, b as number]; for
+    If a > b; do
+        Return; a
+    Return; b
+
+# Min[a, b] — меньшее из двух целых чисел.
+func Min[a as number, b as number]; for
+    If a < b; do
+        Return; a
+    Return; b
+
+# Abs[a] — модуль целого числа.
+func Abs[a as number]; for
+    If a < 0; do
+        Return; -a
+    Return; a
+
+# Square[a] — квадрат целого числа (a * a).
+func Square[a as number]; for
+    Return; a * a
+
+# Cube[a] — куб целого числа (a * a * a).
+func Cube[a as number]; for
+    Return; a * a * a
+
+# Fact[n] — факториал неотрицательного n.
+# Fact[0] = 1, Fact[n < 0] = 0 (соглашение библиотеки).
+func Fact[n as number]; for
+    If n < 0; do
+        Return; 0
+    Set 1; Result
+    Set 1; I
+    Repeat I <= n; do
+        SetTo; Result = Result * I
+        SetTo; I = I + 1
+    Return; Result
+
+# Pow[base, exponent] — целочисленное возведение в степень.
+# Pow[base, 0] = 1; отрицательная степень даёт 0 (целые числа).
+func Pow[base as number, exponent as number]; for
+    If exponent < 0; do
+        Return; 0
+    Set 1; Result
+    Set 0; I
+    Repeat I < exponent; do
+        SetTo; Result = Result * base
+        SetTo; I = I + 1
+    Return; Result
+
+# Gcd[a, b] — наибольший общий делитель (алгоритм Евклида).
+# Gcd[0, 0] = 0; результат неотрицателен для неотрицательных a, b.
+func Gcd[a as number, b as number]; for
+    Set a; X
+    Set b; Y
+    Repeat Y != 0; do
+        Set X % Y; R
+        SetTo; X = Y
+        SetTo; Y = R
+    Return; X
+
+# IsEven[n] — 1, если n чётное, иначе 0.
+func IsEven[n as number]; for
+    Return; n % 2 == 0
+
+# IsOdd[n] — 1, если n нечётное, иначе 0.
+func IsOdd[n as number]; for
+    Return; n % 2 != 0
+
+# Clamp[x, lo, hi] — ограничение x диапазоном [lo, hi].
+# Если lo > hi, первым срабатывает нижний предел (возвращается lo).
+func Clamp[x as number, lo as number, hi as number]; for
+    If x < lo; do
+        Return; lo
+    If x > hi; do
+        Return; hi
+    Return; x
+
+# SumTo[n] — сумма целых чисел от 1 до n включительно.
+# SumTo[n <= 0] = 0.
+func SumTo[n as number]; for
+    If n < 1; do
+        Return; 0
+    Set 0; Total
+    Set 1; I
+    Repeat I <= n; do
+        SetTo; Total = Total + I
+        SetTo; I = I + 1
+    Return; Total
+
+# ------------------------------------------------------------
+#  Вещественные числа (decimal)
+# ------------------------------------------------------------
+
+# MaxD[a, b] — большее из двух чисел типа decimal.
+func MaxD[a as decimal, b as decimal]; for
+    If a > b; do
+        Return; a
+    Return; b
+
+# MinD[a, b] — меньшее из двух чисел типа decimal.
+func MinD[a as decimal, b as decimal]; for
+    If a < b; do
+        Return; a
+    Return; b

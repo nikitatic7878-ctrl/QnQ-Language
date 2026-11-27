@@ -1,0 +1,15 @@
+Set 1; X
+SetTo; X = 42
+Tell; X
+
+Set 1.0; D
+SetTo; D = 2.75
+Tell; D
+
+Set "a"; S
+SetTo; S = "new text"
+Tell; S
+
+Set Tag[10, 20, 30]; A
+SetTo; A{1} = 99
+Tell; A{1}

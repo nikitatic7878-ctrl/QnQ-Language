@@ -1,0 +1,6 @@
+Set 0; I
+Set 0; S
+Repeat I < 5; do
+    SetTo; I = I + 1
+    SetTo; S = S + I
+Tell; S

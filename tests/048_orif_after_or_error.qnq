@@ -1,0 +1,7 @@
+Set 1; X
+If X == 1; do
+    Tell; "a"
+Or; do
+    Tell; "b"
+OrIf X == 2; do
+    Tell; "c"

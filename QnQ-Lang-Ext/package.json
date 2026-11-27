@@ -1,8 +1,14 @@
 {
     "name": "qnq",
-    "version": "1.0.0",
-    "publisher": "vscode",
-    "engines": { "vscode": "*" },
+    "displayName": "QnQ 2.0",
+    "description": "Подсветка синтаксиса языка QnQ 2.0 для VS Code",
+    "version": "2.0.0",
+    "publisher": "neepKIT",
+    "engines": { "vscode": "^1.60.0" },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/nikitatic7878-ctrl/QnQ-Language.git"
+    },
     "contributes": {
         "languages": [{
             "id": "qnq",

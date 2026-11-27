@@ -1,0 +1,4 @@
+func Name[]; for
+    Return; "QnQ"
+
+Tell; Run; Name[]

@@ -1,0 +1,5 @@
+Tell; "He said \"hi\""
+Tell; "tab:[\t]"
+Tell; "backslash: \\"
+Set "line1\nline2"; S
+Tell; S
