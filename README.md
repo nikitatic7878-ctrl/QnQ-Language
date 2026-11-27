@@ -76,9 +76,9 @@ python qnq_compiler.py examples/hello.qnq --run
 
 | Ассет | Что внутри | Что нужно |
 |---|---|---|
-| `qnq-compiler-2.0.0-win64.zip` | портативный компилятор для Windows x64: встроенный Python 3.11, `qnq.exe`, `qnq/`, `stdlib.qnq`, `examples/` | только `gcc` в `PATH` (для `--compile`/`--run`) |
-| `qnq-compiler-2.0.0.zip` | исходная сборка компилятора: `qnq_compiler.py`, `qnq/`, `stdlib.qnq`, `examples/`, `tests/`, `docs/` | Python 3.9+ и `gcc` |
-| `SHA256SUMS.txt` | контрольные суммы архивов | — |
+| [`qnq-compiler-2.0.0-win64.zip`](https://github.com/nikitatic7878-ctrl/QnQ-Language/releases/download/v2.0.0/qnq-compiler-2.0.0-win64.zip) | портативный компилятор для Windows x64: встроенный Python 3.11, `qnq.exe`, `qnq/`, `stdlib.qnq`, `examples/` | только `gcc` в `PATH` (для `--compile`/`--run`) |
+| [`qnq-compiler-2.0.0.zip`](https://github.com/nikitatic7878-ctrl/QnQ-Language/releases/download/v2.0.0/qnq-compiler-2.0.0.zip) | исходная сборка компилятора: `qnq_compiler.py`, `qnq/`, `stdlib.qnq`, `examples/`, `tests/`, `docs/` | Python 3.9+ и `gcc` |
+| [`SHA256SUMS.txt`](https://github.com/nikitatic7878-ctrl/QnQ-Language/releases/download/v2.0.0/SHA256SUMS.txt) | контрольные суммы архивов | — |
 
 Запуск портативной версии:
 
