@@ -1,0 +1,2 @@
+func F[x as int]; for
+    Return; x

@@ -1,0 +1,4 @@
+Connect; "lib/a.qnq"
+Connect; "lib/b.qnq"
+Tell; Run; A[]
+Tell; Run; B[]

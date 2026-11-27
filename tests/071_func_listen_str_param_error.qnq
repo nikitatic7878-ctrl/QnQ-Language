@@ -1,0 +1,4 @@
+func Read[s as text]; for
+    Ask; s
+
+Run; Read["x"]

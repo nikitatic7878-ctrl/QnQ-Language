@@ -1,0 +1,8 @@
+Set "x=" + 3; S
+Tell; S
+
+Set 2.5 + "!"; T
+Tell; T
+
+Tell; 3 + "x"
+Tell; "n=" + 7 + " d=" + 1.5

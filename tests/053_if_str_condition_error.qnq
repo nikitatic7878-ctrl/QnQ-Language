@@ -1,0 +1,3 @@
+Set "abc"; S
+If S; do
+    Tell; "x"

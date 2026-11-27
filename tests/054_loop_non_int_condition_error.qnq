@@ -1,0 +1,3 @@
+Set 0; I
+Repeat 1.5; do
+    SetTo; I = I + 1

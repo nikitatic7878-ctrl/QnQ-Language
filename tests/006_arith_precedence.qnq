@@ -1,0 +1,11 @@
+Set 2 + 3 * 4; A
+Tell; A
+
+Set (2 + 3) * 4; B
+Tell; B
+
+Set 1 + 2 * 3 - 4 / 2; C
+Tell; C
+
+Set -5 + 2; N
+Tell; N

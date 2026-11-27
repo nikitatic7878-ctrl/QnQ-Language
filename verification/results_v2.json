@@ -1,0 +1,1890 @@
+[
+ {
+  "id": "V_set_number",
+  "point": "Set: number",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_number && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n5\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_decimal",
+  "point": "Set: decimal",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_decimal && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1.500000\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_text",
+  "point": "Set: text",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_text && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nabc\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_expr",
+  "point": "Set: выражение",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_expr && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n14\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_array_number",
+  "point": "Set: массив number",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_array_number && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n20\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_array_decimal",
+  "point": "Set: массив decimal",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_array_decimal && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1.500000\n0.500000\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_array_text",
+  "point": "Set: массив text",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_array_text && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nb\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_array_mixed_num",
+  "point": "Set: смешанный числовой массив → decimal",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_array_mixed_num && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1.000000\n2.500000\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_negative",
+  "point": "Set: унарный минус",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_negative && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n-1\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_5dot",
+  "point": "Set: литерал 5.",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_5dot && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n5.000000\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_dot5",
+  "point": "Set: литерал .5",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_dot5 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n0.500000\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_semicolon_string",
+  "point": "Set: ; внутри строки не разделяет имя",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_semicolon_string && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\na;b\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_multiple_semis",
+  "point": "Set: имя отделяется последней ; верхнего уровня",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_multiple_semis && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nx;y;\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_trailing_semi",
+  "point": "Set: одна хвостовая ;",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_trailing_semi && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n5\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_setto_number",
+  "point": "SetTo;: number",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_setto_number && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n2\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_setto_element",
+  "point": "SetTo;: элемент массива",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_setto_element && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n9\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_setto_cmp",
+  "point": "SetTo;: = не путается с ==",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_setto_cmp && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_setto_ge",
+  "point": "SetTo;: = не путается с >=",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_setto_ge && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_setto_nospace",
+  "point": "SetTo;: без пробелов",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_setto_nospace && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n5\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_setto_double_from_num",
+  "point": "SetTo;: number → decimal разрешено",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_setto_double_from_num && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1.000000\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_setto_int_from_dec_err",
+  "point": "SetTo;: decimal → number запрещено",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_setto_int_from_dec_err && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: несовместимый тип: нельзя присвоить decimal в number\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_run_decl",
+  "point": "Set Run; F[]; X — вызов в объявлении",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_run_decl && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n120\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_set_nested_run",
+  "point": "Run; вложенный в аргументы",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_set_nested_run && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n6\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_run_stmt",
+  "point": "Run;: инструкция",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_run_stmt && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\np\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_run_expr",
+  "point": "Run;: выражение",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_run_expr && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n6\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_run_before_decl",
+  "point": "Run;: вызов до объявления",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_run_before_decl && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n7\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_run_nonvoid_as_stmt",
+  "point": "Run;: не-void как инструкция",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_run_nonvoid_as_stmt && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nok\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_ask_number",
+  "point": "Ask;: number",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_ask_number && python qnq_compiler.py main.qnq --run -q (stdin='42\\n')\nrc=0\nstdout:\n42\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_ask_decimal",
+  "point": "Ask;: decimal",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_ask_decimal && python qnq_compiler.py main.qnq --run -q (stdin='2.5\\n')\nrc=0\nstdout:\n2.500000\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_ask_text",
+  "point": "Ask;: text",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_ask_text && python qnq_compiler.py main.qnq --run -q (stdin='hello world\\n')\nrc=0\nstdout:\nhello world\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_ask_mixed",
+  "point": "Ask;: число, затем строка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_ask_mixed && python qnq_compiler.py main.qnq --run -q (stdin='42\\nhello\\n')\nrc=0\nstdout:\n42\nhello\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_ask_array_elem",
+  "point": "Ask;: элемент массива",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_ask_array_elem && python qnq_compiler.py main.qnq --run -q (stdin='7\\n')\nrc=0\nstdout:\n7\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_ask_empty_text",
+  "point": "Ask;: пустая строка допустима",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_ask_empty_text && python qnq_compiler.py main.qnq --run -q (stdin='\\n')\nrc=0\nstdout:\n0\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_ask_text_param_err",
+  "point": "Ask;: text-параметр запрещён",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_ask_text_param_err && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: нельзя вводить значение в параметр \"s\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_ask_text_elem_err",
+  "point": "Ask;: text-элемент массива запрещён",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_ask_text_elem_err && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: нельзя вводить строковый элемент массива \"A\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_ask_no_index_err",
+  "point": "Ask;: массив без индекса запрещён",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_ask_no_index_err && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: Ask; для массива \"A\" требует индекс\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_repeat_basic",
+  "point": "Repeat: сумма 0..4",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_repeat_basic && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n10\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_repeat_zero",
+  "point": "Repeat: условие проверяется до итерации",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_repeat_zero && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\ndone\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_repeat_count",
+  "point": "Repeat: 3 итерации",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_repeat_count && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n0\n1\n2\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_length_decl",
+  "point": "Length;: в объявлении",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_length_decl && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n3\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_length_cond",
+  "point": "Length;: в условии",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_length_cond && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nlong\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_length_arg",
+  "point": "Length;: в аргументе",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_length_arg && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n8\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_length_array",
+  "point": "Length;: массива",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_length_array && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n4\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_length_concat",
+  "point": "Length;: в конкатенации",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_length_concat && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nlen=3\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_length_utf8",
+  "point": "Length;: байты UTF-8",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_length_utf8 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n12\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_length_list_err",
+  "point": "Length;: для list-параметра запрещён",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_length_list_err && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: Length; для массива-параметра \"arr\" невозможен: размер неизвестен\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_types_annotations",
+  "point": "типы: все 4 аннотации",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_types_annotations && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n2.500000\nx\n1\ns\n1.500000\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_list_infer_number",
+  "point": "list: вывод number по вызовам",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_list_infer_number && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_list_infer_text",
+  "point": "list: вывод text по вызовам",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_list_infer_text && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\na\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_list_infer_decimal",
+  "point": "list: вывод decimal по вызовам",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_list_infer_decimal && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1.500000\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_number_array",
+  "point": "диагностика: number[2]",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_number_array && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:4: ошибка: несовместимый тип аргумента 1 функции \"F\": ожидается number, получено number[2]\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_list_text",
+  "point": "диагностика: number[] и text[3]",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_list_text && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:6: ошибка: несовместимый тип аргумента 1 функции \"F\": ожидается number[], получено text[3]\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_cond_text",
+  "point": "диагностика: условие text",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_cond_text && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: условие должно иметь тип number, получено text\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_cond_decimal",
+  "point": "диагностика: условие decimal",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_cond_decimal && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: условие должно иметь тип number, получено decimal\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_return_conflict",
+  "point": "диагностика: конфликт возврата",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_return_conflict && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: конфликт типов возврата функции \"F\": number, text\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_param_conflict",
+  "point": "диагностика: конфликт параметров",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_param_conflict && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: конфликт типов параметров функции \"F\": параметр \"a\" вызывается с типами number, text\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_compare_mixed",
+  "point": "диагностика: сравнение text с number",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_compare_mixed && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: нельзя сравнивать text с number\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_index_decimal",
+  "point": "диагностика: индекс decimal",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_index_decimal && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:3: ошибка: индекс массива должен быть number, получено decimal\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_len_number",
+  "point": "диагностика: Length; от number",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_len_number && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: Length; применим только к text или массиву, \"X\" имеет тип number\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_mixed_array",
+  "point": "диагностика: смешанный массив",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_mixed_array && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: элементы массива разных типов\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_setto_param",
+  "point": "диагностика: SetTo; в text-параметр",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_setto_param && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: нельзя изменять параметр \"s\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_void",
+  "point": "диагностика: void в выражении",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_void && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:3: ошибка: функция \"V\" возвращает void и не может использоваться в выражении\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_unknown_var",
+  "point": "диагностика: неизвестная переменная",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_unknown_var && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: переменная \"Undeclared\" не объявлена\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_dup",
+  "point": "диагностика: повторное Set",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_dup && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: \"X\" уже объявлена\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_diag_reserved_c",
+  "point": "диагностика: зарезервированное C-имя",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_diag_reserved_c && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"printf\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_list_mixed_numeric",
+  "point": "B1: number[] + decimal[] → QnQ-ошибка, без gcc",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_list_mixed_numeric && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:6: ошибка: несовместимый тип аргумента 1 функции \"F\": ожидается number[], получено decimal[1]\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_list_mixed_reverse",
+  "point": "B1: обратный порядок вызовов — тоже QnQ-ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_list_mixed_reverse && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:5: ошибка: несовместимый тип аргумента 1 функции \"F\": ожидается number[], получено decimal[1]\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_list_number_only",
+  "point": "B1: list только number[] работает",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_list_number_only && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n6\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_list_decimal_only",
+  "point": "B1: list только decimal[] работает",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_list_decimal_only && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n2.000000\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_list_number_avg",
+  "point": "B1: number[] в decimal-арифметике",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_list_number_avg && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1.500000\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_list_maxof_number",
+  "point": "B1: MaxOf на number[]",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_list_maxof_number && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n9\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_list_nested_ok",
+  "point": "B1: вложенные вызовы list-параметров",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_list_nested_ok && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n6\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_list_nested_mixed",
+  "point": "B1: смешение через вложенный вызов — QnQ-ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_list_nested_mixed && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:13: ошибка: несовместимый тип аргумента 1 функции \"Wrap\": ожидается number[], получено decimal[1]\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_list_stdlib",
+  "point": "B1: stdlib рядом с list-параметром",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_list_stdlib && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n15\n15\n24\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_local",
+  "point": "отказ 1.x с подсказкой",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_local && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший синтаксис QnQ 1.x: объявление теперь \"Set <выражение>; ИМЯ\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_local_array",
+  "point": "отказ 1.x с подсказкой",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_local_array && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший синтаксис QnQ 1.x: объявление теперь \"Set <выражение>; ИМЯ\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_set_semi",
+  "point": "отказ 1.x с подсказкой",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_set_semi && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший синтаксис QnQ 1.x: присваивание теперь \"SetTo; ИМЯ = значение\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_set_elem",
+  "point": "отказ 1.x с подсказкой",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_set_elem && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший синтаксис QnQ 1.x: присваивание теперь \"SetTo; ИМЯ = значение\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_listen",
+  "point": "отказ 1.x с подсказкой",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_listen && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший синтаксис QnQ 1.x: ввод теперь \"Ask; ИМЯ\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_loop",
+  "point": "отказ 1.x с подсказкой",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_loop && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший синтаксис QnQ 1.x: цикл теперь \"Repeat <условие>; do\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_len",
+  "point": "отказ 1.x с подсказкой",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_len && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший синтаксис QnQ 1.x: длина теперь \"Length; ИМЯ\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_include",
+  "point": "отказ 1.x с подсказкой",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_include && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший синтаксис QnQ 1.x: подключение теперь \"Connect; \\\"файл.qnq\\\"\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_run_colon",
+  "point": "отказ 1.x с подсказкой",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_run_colon && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший синтаксис QnQ 1.x: вызов теперь \"Run; ИМЯ[...]\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_as_int",
+  "point": "отказ 1.x с подсказкой",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_as_int && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший тип вместо number/decimal/text/list: \"as int\" → \"as number\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_as_double",
+  "point": "отказ 1.x с подсказкой",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_as_double && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший тип вместо number/decimal/text/list: \"as double\" → \"as decimal\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_as_str",
+  "point": "отказ 1.x с подсказкой",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_as_str && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший тип вместо number/decimal/text/list: \"as str\" → \"as text\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_as_array",
+  "point": "отказ 1.x с подсказкой",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_as_array && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший тип вместо number/decimal/text/list: \"as Array\" → \"as list\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_run_in_expr",
+  "point": "отказ 1.x: Run: в выражении",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_run_in_expr && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший синтаксис QnQ 1.x: вызов теперь \"Run; ИМЯ[...]\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_len_in_expr",
+  "point": "отказ 1.x: Len; в выражении",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_len_in_expr && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: устаревший синтаксис QnQ 1.x: длина теперь \"Length; ИМЯ\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_line3",
+  "point": "отказ 1.x: номер строки 3",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_line3 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:3: ошибка: устаревший синтаксис QnQ 1.x: присваивание теперь \"SetTo; ИМЯ = значение\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_indented",
+  "point": "отказ 1.x: внутри блока, колонка 5",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_indented && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: устаревший синтаксис QnQ 1.x: цикл теперь \"Repeat <условие>; do\" (колонка 5)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_as_line3",
+  "point": "отказ 1.x: as int в строке 3",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_as_line3 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:3: ошибка: устаревший тип вместо number/decimal/text/list: \"as int\" → \"as number\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_old_second_segment",
+  "point": "отказ 1.x: во втором сегменте, колонка 11",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_old_second_segment && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: устаревший синтаксис QnQ 1.x: объявление теперь \"Set <выражение>; ИМЯ\" (колонка 11)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_multi",
+  "point": "\\: несколько инструкций",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_multi && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n5\n6\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_if",
+  "point": "\\: внутри If-блока",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_if && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\na\nb\n5\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_repeat",
+  "point": "\\: внутри Repeat-блока",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_repeat && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n0\n1\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_run",
+  "point": "\\: с Run; и Length;",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_run && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n3\n2\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_hang",
+  "point": "\\: висящий в конце строки",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_hang && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n2\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_hang_spaces",
+  "point": "\\: висящий с пробелами",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_hang_spaces && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n2\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_double",
+  "point": "\\: два подряд (пустой сегмент)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_double && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n2\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_leading",
+  "point": "\\: ведущий разделитель",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_leading && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_only",
+  "point": "\\: строка только из разделителей",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_only && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_trailing_semi",
+  "point": "\\: ; в каждом сегменте",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_trailing_semi && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n5\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_tab_indent",
+  "point": "\\: таб-отступ общий для сегментов",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_tab_indent && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\na\nb\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_comment_after",
+  "point": "\\: # после сегмента — до конца строки",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_comment_after && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n5\n9\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_comment_kills",
+  "point": "\\: # убивает остаток физической строки",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_comment_kills && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n3\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_hash_before",
+  "point": "\\: # до разделителя",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_hash_before && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_string_bslash",
+  "point": "\\: \\\\ в литерале — не разделитель",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_string_bslash && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\na\\b\nc\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_string_bslash_only",
+  "point": "\\: \\\\ в литерале",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_string_bslash_only && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\na\\b\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_string_space_literal",
+  "point": "\\: # внутри литерала",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_string_space_literal && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\na # b\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_err_second",
+  "point": "\\: ошибка 2-го сегмента — колонка 11",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_err_second && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: в объявлении Set ожидалась точка с запятой перед именем переменной (\"Set <выражение>; ИМЯ\") (колонка 11)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_err_third",
+  "point": "\\: ошибка 3-го сегмента — колонка 21",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_err_third && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: в объявлении Set ожидалась точка с запятой перед именем переменной (\"Set <выражение>; ИМЯ\") (колонка 21)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_err_block",
+  "point": "\\: ошибка в блоке — физическая строка 2",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_err_block && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: в объявлении Set ожидалась точка с запятой перед именем переменной (\"Set <выражение>; ИМЯ\") (колонка 15)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_err_analysis",
+  "point": "\\: ошибка анализа во 2-м сегменте",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_err_analysis && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: переменная \"Undeclared\" не объявлена\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_connect_segment",
+  "point": "B2: Connect; в сегменте — понятная ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_connect_segment && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: директива Connect; должна стоять отдельной строкой: её нельзя использовать в составе строки с разделителем \"\\\" (колонка 11)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_connect_leading",
+  "point": "B2: Connect; + \\ в начале строки — понятная ошибка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bsl_connect_leading && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: директива Connect; должна стоять отдельной строкой: её нельзя использовать в составе строки с разделителем \"\\\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_connect_normal_ok",
+  "point": "B2: обычный Connect; отдельной строкой работает",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_connect_normal_ok && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n120\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_non_utf8",
+  "point": "устойчивость: не-UTF-8 исходник",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=1\nstdout=''\nstderr=ошибка: файл \"main.qnq\" не является корректным UTF-8; сохраните исходник в UTF-8\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bsl_crlf",
+  "point": "устойчивость: CRLF + \\",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout='5\\n'\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_numbers_all",
+  "point": "числа: .5/5./0.5/5.0/123",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_numbers_all && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n0.500000\n5.000000\n0.500000\n5.000000\n123\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_Set",
+  "point": "резерв QnQ-имени Set",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_Set && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Set\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_SetTo",
+  "point": "резерв QnQ-имени SetTo",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_SetTo && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"SetTo\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_Tell",
+  "point": "резерв QnQ-имени Tell",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_Tell && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Tell\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_Ask",
+  "point": "резерв QnQ-имени Ask",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_Ask && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Ask\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_func",
+  "point": "резерв QnQ-имени func",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_func && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"func\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_Return",
+  "point": "резерв QnQ-имени Return",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_Return && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Return\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_Run",
+  "point": "резерв QnQ-имени Run",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_Run && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Run\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_Repeat",
+  "point": "резерв QnQ-имени Repeat",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_Repeat && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Repeat\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_If",
+  "point": "резерв QnQ-имени If",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_If && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"If\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_OrIf",
+  "point": "резерв QnQ-имени OrIf",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_OrIf && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"OrIf\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_Or",
+  "point": "резерв QnQ-имени Or",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_Or && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Or\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_Length",
+  "point": "резерв QnQ-имени Length",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_Length && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Length\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_Connect",
+  "point": "резерв QnQ-имени Connect",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_Connect && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Connect\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_as",
+  "point": "резерв QnQ-имени as",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_as && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"as\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_number",
+  "point": "резерв QnQ-имени number",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_number && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"number\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_decimal",
+  "point": "резерв QnQ-имени decimal",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_decimal && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"decimal\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_text",
+  "point": "резерв QnQ-имени text",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_text && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"text\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_list",
+  "point": "резерв QnQ-имени list",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_list && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"list\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_for",
+  "point": "резерв QnQ-имени for",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_for && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"for\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_var_do",
+  "point": "резерв QnQ-имени do",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_var_do && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"do\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_func_Set",
+  "point": "резерв имени функции Set",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_func_Set && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Set\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_func_Run",
+  "point": "резерв имени функции Run",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_func_Run && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Run\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_func_Length",
+  "point": "резерв имени функции Length",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_func_Length && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Length\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_func_Connect",
+  "point": "резерв имени функции Connect",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_func_Connect && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Connect\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_func_Repeat",
+  "point": "резерв имени функции Repeat",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_func_Repeat && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Repeat\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_func_Ask",
+  "point": "резерв имени функции Ask",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_func_Ask && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Ask\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_func_Tell",
+  "point": "резерв имени функции Tell",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_func_Tell && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"Tell\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_reserved_func_func",
+  "point": "резерв имени функции func",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_reserved_func_func && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: зарезервированное имя: \"func\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_warn_unannotated",
+  "point": "предупреждение о неаннотированном параметре",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_warn_unannotated && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\nmain.qnq:1: предупреждение: параметр \"a\" функции \"F\" не имеет аннотации типа и вызовов; принят тип number\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_truncation_warn",
+  "point": "предупреждение об обрезке строки",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_truncation_warn && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n255\n\nstderr:\nпредупреждение: строка \"S\" обрезана до 255 символов\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_quiet_ok",
+  "point": "-q: тихий успешный запуск",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_quiet_ok && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nok\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_quiet_stderr",
+  "point": "-q: stderr пуст",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout='ok\\n'\nstderr=''",
+  "suite": "v2"
+ },
+ {
+  "id": "V_div_zero_const",
+  "point": "деление на 0 (литерал)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_div_zero_const && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: деление на ноль\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_div_zero_rt",
+  "point": "деление на 0 (рантайм)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_div_zero_rt && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: деление на ноль\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_oob_const",
+  "point": "OOB const",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_oob_const && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:2: ошибка: индекс 10 за границами массива \"A\" (размер 3)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_oob_dyn",
+  "point": "OOB динамический",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_oob_dyn && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: индекс 5 за границами массива (размер 3)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_ask_bad_int",
+  "point": "рантайм: некорректный int",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_ask_bad_int && python qnq_compiler.py main.qnq --run -q (stdin='abc\\n')\nrc=1\nstdout:\n\nstderr:\nошибка: некорректный ввод: ожидалось целое число\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_ask_eof",
+  "point": "рантайм: EOF",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_ask_eof && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: не удалось прочитать целое число (конец ввода)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_ask_long_line",
+  "point": "рантайм: длинная строка обрезается и не ломает ввод",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_ask_long_line && python qnq_compiler.py main.qnq --run -q (stdin='yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\\nok\\n')\nrc=0\nstdout:\n255\nok\n\nstderr:\nпредупреждение: строка ввода обрезана до 255 символов\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_scope_leak",
+  "point": "области: утечка из блока",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_scope_leak && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:4: ошибка: переменная \"Inner\" не объявлена\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_shadow",
+  "point": "области: затенение",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_shadow && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n2\n1\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_func_recursion",
+  "point": "функции: рекурсия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_func_recursion && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n120\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_missing_return",
+  "point": "функции: не все пути Return",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_missing_return && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: функция \"F\" должна возвращать значение: не все пути заканчиваются Return;\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_wrong_argc",
+  "point": "функции: неверное число аргументов",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_wrong_argc && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:3: ошибка: функция \"F\" ожидает 1 аргумент, передано 2\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_unknown_func",
+  "point": "функции: неизвестная функция",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_unknown_func && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: функция \"Nope\" не объявлена\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_global_order",
+  "point": "глобалы: порядок инициализации (D2)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_global_order && python qnq_compiler.py main.qnq --run -q (stdin='42\\n')\nrc=0\nstdout:\nstart\n84\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_string_cmp",
+  "point": "строки: сравнение >",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_string_cmp && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\ngt\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_cyrillic",
+  "point": "строки: кириллица",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_cyrillic && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nпривет\nПривет, мир!\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_escape",
+  "point": "строки: escape",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_escape && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nx\ny\nsay \"hi\"\na\nb\nc:\\d\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_concat_numbers",
+  "point": "строки: конкатенация с числами",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_concat_numbers && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nN=5\nD=1.500000\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_setto_self_concat",
+  "point": "строки: самоконкатенация буфера",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_setto_self_concat && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nabcd\nabcdabcd\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_glob_array_expr",
+  "point": "глобальный массив с выражениями (D20)",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_glob_array_expr && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n2\n3\n6\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_string_compare_ops",
+  "point": "строки: >= и !=",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_string_compare_ops && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\nge\nne\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_sem_precedence",
+  "point": "выражения: приоритет и деление",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_sem_precedence && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n14\n20\n3\n1\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_empty_file",
+  "point": "устойчивость: пустой файл",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_empty_file && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_comments_only",
+  "point": "устойчивость: только комментарии",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_comments_only && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_unclosed_if",
+  "point": "устойчивость: незакрытый If в EOF",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_unclosed_if && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n1\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_broken_quote",
+  "point": "устойчивость: битая кавычка",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_broken_quote && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: незакрытая строка (пропущена закрывающая кавычка) (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_unknown_keyword",
+  "point": "устойчивость: неизвестная инструкция",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_unknown_keyword && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: неизвестная инструкция \"Foobar\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_bad_escape",
+  "point": "устойчивость: неизвестный escape",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_bad_escape && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: неизвестная escape-последовательность \"\\q\" (колонка 1)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_connect_escape2",
+  "point": "устойчивость: Connect; ../ из подкаталога",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_connect_escape2 && python qnq_compiler.py sub/main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nsub\\main.qnq:1: ошибка: Connect; \"../outside.qnq\" выходит за пределы каталога проекта\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_connect_abs",
+  "point": "устойчивость: Connect; абсолютный путь",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_connect_abs && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: Connect; с абсолютным путём запрещён: \"C:\\Windows\\win.ini\"; укажите путь относительно проекта\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_connect_missing",
+  "point": "Connect;: файл не найден",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_connect_missing && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nmain.qnq:1: ошибка: файл Connect; \"nope.qnq\" не найден (искали: \"nope.qnq\", \"C:\\VS_Projects\\QnQ\\nope.qnq\")\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_connect_cycle",
+  "point": "Connect;: цикл",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_connect_cycle && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nошибка: циклический Connect;: main.qnq -> cycle_a.qnq -> cycle_b.qnq -> cycle_a.qnq\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_connect_twice",
+  "point": "Connect;: include-once",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_connect_twice && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n3\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_connect_diamond",
+  "point": "Connect;: диамант",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_connect_diamond && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n22\n23\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_connect_line_numbers",
+  "point": "Connect;: номера строк после включения",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_connect_line_numbers && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=1\nstdout:\n\nstderr:\nlib_bad.qnq:3: ошибка: переменная \"Undeclared\" не объявлена\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_connect_nested2",
+  "point": "Connect;: относительный путь из подкаталога",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_connect_nested2 && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n2\n1\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_nest_200",
+  "point": "устойчивость: глубокая вложенность",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "depth=200\nrc=0\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_nest_1500",
+  "point": "устойчивость: глубокая вложенность",
+  "status": "PASS",
+  "detail": "понятная ошибка RecursionError",
+  "evidence": "depth=1500\nrc=1\nstderr=ошибка: исходник слишком сложный для разбора (глубокие выражения)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_long_expr",
+  "point": "устойчивость: длинное выражение",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=1\nstdout=''\nstderr=ошибка: исходник слишком сложный для разбора (глубокие выражения)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_cli_version",
+  "point": "CLI --version → QnQ 2.0",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout='QnQ 2.0\\n'\nstderr=''",
+  "suite": "v2"
+ },
+ {
+  "id": "V_cli_noargs",
+  "point": "CLI без аргументов",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=1\nошибка: не указан исходный файл (python qnq_compiler.py main.qnq)\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_cli_missing",
+  "point": "CLI: несуществующий файл",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=1\nошибка: исходный файл не найден: \"nope.qnq\"\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_cli_q",
+  "point": "CLI -q: без вывода C",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout=''\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_cli_o",
+  "point": "CLI -o",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_cli_compile",
+  "point": "CLI --compile",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_cli_exit",
+  "point": "CLI --run возвращает код программы",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=7\nstdout='before\\n'\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_build_hello.qnq",
+  "point": "сборка examples/hello.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/hello.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\ex_0.c\nrc=0\ngcc out=\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_build_arrays.qnq",
+  "point": "сборка examples/arrays.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/arrays.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\ex_1.c\nrc=0\ngcc out=\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_build_strings.qnq",
+  "point": "сборка examples/strings.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/strings.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\ex_2.c\nrc=0\ngcc out=\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_build_stdlib_demo.qnq",
+  "point": "сборка examples/stdlib_demo.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/stdlib_demo.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\ex_3.c\nrc=0\ngcc out=\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_build_calculator.qnq",
+  "point": "сборка examples/calculator.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py examples/calculator.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\ex_4.c\nrc=0\ngcc out=\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_build_calculator.qnq",
+  "point": "сборка calculator.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "python qnq_compiler.py calculator.qnq -q -o C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\ex_5.c\nrc=0\ngcc out=\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_run_hello.qnq",
+  "point": "запуск examples/hello.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout:\nПривет, мир!\nЭто QnQ 2.0 — язык, который компилируется в C.\n\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_run_arrays.qnq",
+  "point": "запуск examples/arrays.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout:\nЭлементов в массиве: 5\nGrades{0} = 10\nGrades{1} = 20\nGrades{2} = 30\nGrades{3} = 40\nGrades{4} = 50\nПервый элемент после SetTo;: 100\nСумма элементов: 240\n\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_run_strings.qnq",
+  "point": "запуск examples/strings.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout:\nЯзык QnQ 2.0\nСтроки: \tтабуляция, \"кавычки\", обратный слэш \\.\nДлина строки Title: 16 байт\nСравнение ==: строки совпадают\nСравнение <: apple идёт раньше banana\n\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_run_stdlib_demo.qnq",
+  "point": "запуск examples/stdlib_demo.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout:\n=== QnQ stdlib demo ===\nMax[3, 7] = 7\nMin[3, 7] = 3\nAbs[-42] = 42\nSquare[9] = 81\nCube[3] = 27\nFact[5] = 120\nPow[2, 10] = 1024\nGcd[48, 36] = 12\nIsEven[42] = 1\nIsOdd[7] = 1\nClamp[42, 0, 10] = 10\nSumTo[10] = 55\nMaxD[2.5, 1.5] = 2.500000\nMinD[2.5, 1.5] = 1.500000\nMax[Fact[4], Square[5]] = 25\n\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_run_calculator.qnq",
+  "point": "запуск examples/calculator.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout:\n==========================================\n         КАЛЬКУЛЯТОР НА ЯЗЫКЕ QnQ         \n==========================================\nДобро пожаловать в вычислительный модуль.\n \nВведите первое число:\nВведите второе число:\n------------------------------------------\nВыберите математическую операцию:\n1 - Сложить (+)\n2 - Вычесть (-)\n3 - Умножить (*)\n4 - Разделить (/)\n \n------------------------------------------\nРЕЗУЛЬТАТ ВЫЧИСЛЕНИЯ:\n21\n==========================================\nРасчёт успешно завершён на движке QnQ!\n\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_run_calculator.qnq",
+  "point": "запуск calculator.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "rc=0\nstdout:\n==========================================\n         КАЛЬКУЛЯТОР НА ЯЗЫКЕ QnQ         \n==========================================\nДобро пожаловать в вычислительный модуль.\n \nВведите первое число:\nВведите второе число:\n------------------------------------------\nВыберите математическую операцию:\n1 - Сложить (+)\n2 - Вычесть (-)\n3 - Умножить (*)\n4 - Разделить (/)\n \n------------------------------------------\nРЕЗУЛЬТАТ ВЫЧИСЛЕНИЯ:\n10\n==========================================\nРасчёт успешно завершён на движке QnQ!\n\nstderr=",
+  "suite": "v2"
+ },
+ {
+  "id": "V_calc_0",
+  "point": "calculator: сценарий",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "stdin='7\\n3\\n1\\n'\nrc=0\nstdout:\n==========================================\n         КАЛЬКУЛЯТОР НА ЯЗЫКЕ QnQ         \n==========================================\nДобро пожаловать в вычислительный модуль.\n \nВведите первое число:\nВведите второе число:\n------------------------------------------\nВыберите математическую операцию:\n1 - Сложить (+)\n2 - Вычесть (-)\n3 - Умножить (*)\n4 - Разделить (/)\n \n------------------------------------------\nРЕЗУЛЬТАТ ВЫЧИСЛЕНИЯ:\n10\n==========================================\nРасчёт успешно завершён на движке QnQ!\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_calc_1",
+  "point": "calculator: сценарий",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "stdin='7\\n3\\n3\\n'\nrc=0\nstdout:\n==========================================\n         КАЛЬКУЛЯТОР НА ЯЗЫКЕ QnQ         \n==========================================\nДобро пожаловать в вычислительный модуль.\n \nВведите первое число:\nВведите второе число:\n------------------------------------------\nВыберите математическую операцию:\n1 - Сложить (+)\n2 - Вычесть (-)\n3 - Умножить (*)\n4 - Разделить (/)\n \n------------------------------------------\nРЕЗУЛЬТАТ ВЫЧИСЛЕНИЯ:\n21\n==========================================\nРасчёт успешно завершён на движке QnQ!\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_calc_2",
+  "point": "calculator: сценарий",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "stdin='7\\n0\\n4\\n'\nrc=0\nstdout:\n==========================================\n         КАЛЬКУЛЯТОР НА ЯЗЫКЕ QnQ         \n==========================================\nДобро пожаловать в вычислительный модуль.\n \nВведите первое число:\nВведите второе число:\n------------------------------------------\nВыберите математическую операцию:\n1 - Сложить (+)\n2 - Вычесть (-)\n3 - Умножить (*)\n4 - Разделить (/)\n \n------------------------------------------\nРЕЗУЛЬТАТ ВЫЧИСЛЕНИЯ:\nОшибка: Деление на ноль невозможно!\n==========================================\nРасчёт успешно завершён на движке QnQ!\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_calc_3",
+  "point": "calculator: сценарий",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "stdin='7\\n3\\n99\\n'\nrc=0\nstdout:\n==========================================\n         КАЛЬКУЛЯТОР НА ЯЗЫКЕ QnQ         \n==========================================\nДобро пожаловать в вычислительный модуль.\n \nВведите первое число:\nВведите второе число:\n------------------------------------------\nВыберите математическую операцию:\n1 - Сложить (+)\n2 - Вычесть (-)\n3 - Умножить (*)\n4 - Разделить (/)\n \n------------------------------------------\nРЕЗУЛЬТАТ ВЫЧИСЛЕНИЯ:\nОшибка: Неверный номер операции!\n==========================================\nРасчёт успешно завершён на движке QnQ!\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_stdlib_all",
+  "point": "Connect; stdlib: все 14 функций",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_stdlib_all && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n7\n3\n42\n81\n27\n120\n1024\n12\n1\n1\n10\n55\n2.500000\n1.500000\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_calc_copy",
+  "point": "calculator.qnq — копия examples/calculator.qnq",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "hash equal = True",
+  "suite": "v2"
+ },
+ {
+  "id": "V_doc__version_QnQ_2_0",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "check: --version == QnQ 2.0 = True",
+  "suite": "v2"
+ },
+ {
+  "id": "V_doc__init_QNQ_VERSION_2_0",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "check: __init__ QNQ_VERSION = 2.0 = True",
+  "suite": "v2"
+ },
+ {
+  "id": "V_doc_README_v2_0",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "check: README: заголовок v2.0 = True",
+  "suite": "v2"
+ },
+ {
+  "id": "V_doc_README_QnQ_2_0",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "check: README: установка QnQ 2.0 = True",
+  "suite": "v2"
+ },
+ {
+  "id": "V_doc_CHANGELOG_2_0",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "check: CHANGELOG: раздел 2.0 = True",
+  "suite": "v2"
+ },
+ {
+  "id": "V_doc_CHANGELOG_",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "check: CHANGELOG: карта замен = True",
+  "suite": "v2"
+ },
+ {
+  "id": "V_doc_CLI_docstring_2_0",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "check: CLI docstring 2.0 = True",
+  "suite": "v2"
+ },
+ {
+  "id": "V_doc_README_1_x_2_0_",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "check: README: раздел «Миграция 1.x → 2.0» = True",
+  "suite": "v2"
+ },
+ {
+  "id": "V_doc_README_stdlib_14_",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "check: README: stdlib таблица 14 функций = True",
+  "suite": "v2"
+ },
+ {
+  "id": "V_doc_README_VS_Code_",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "check: README: честно про отсутствие VS Code-расширения = True",
+  "suite": "v2"
+ },
+ {
+  "id": "V_doc_README_256",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "check: README: ограничение буфера 256 = True",
+  "suite": "v2"
+ },
+ {
+  "id": "V_doc_README_Connect_B2_fix_",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "check: README: Connect; только отдельной строкой (B2 fix) = True",
+  "suite": "v2"
+ },
+ {
+  "id": "V_doc_CHANGELOG_Connect_B2_fix_",
+  "point": "документация/версия",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "check: CHANGELOG: ограничение Connect; задокументировано (B2 fix) = True",
+  "suite": "v2"
+ },
+ {
+  "id": "V_readme_no_old_syntax",
+  "point": "README: старый синтаксис только в разделе миграции",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "migration section lines 418-468; violations=[]",
+  "suite": "v2"
+ },
+ {
+  "id": "V_readme_quickstart",
+  "point": "README: пример быстрого старта работает",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "src:\n# main.qnq — первая программа на QnQ 2.0\nTell; \"Как тебя зовут?\"\nSet \"\"; Name\nAsk; Name\n\nSet \"Привет, \" + Name + \"!\"; Greeting\nTell; Greeting\n\nSet 0; Sum\nSet 1; I\nRepeat I <= 5; do\n    SetTo; Sum = Sum + I\n    SetTo; I = I + 1\nTell; \"Сумма чисел от 1 до 5: \" + Sum\n\nrc=0\nstdout:\nКак тебя зовут?\nПривет, Вася!\nСумма чисел от 1 до 5: 15\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_readme_backslash_demo",
+  "point": "README: пример с \\ работает",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_readme_backslash_demo && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n5\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_readme_connect_demo",
+  "point": "README: пример Connect; stdlib работает",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "cd C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_verify\\V_readme_connect_demo && python qnq_compiler.py main.qnq --run -q (stdin='')\nrc=0\nstdout:\n120\n\nstderr:\n",
+  "suite": "v2"
+ },
+ {
+  "id": "V_hygiene",
+  "point": "гигиена: нет .c/.exe в корне и examples/",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "найдено: []",
+  "suite": "v2"
+ },
+ {
+  "id": "V_src_no_old_syntax",
+  "point": "stdlib/calculator/examples без старого синтаксиса",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "[]",
+  "suite": "v2"
+ },
+ {
+  "id": "V_qa_suite",
+  "point": "qa-набор в копии проекта: 161/161 OK",
+  "status": "PASS",
+  "detail": "ok",
+  "evidence": "copy=C:\\Users\\Computer\\AppData\\Local\\Temp\\dsh-yZjJeF\\qnq_v2_qacopy\nrc=0\nafter_or_error\nOK 049_trailing_semicolon_allowed\nOK 050_double_semicolon_error\nOK 051_unclosed_if_eof\nOK 052_if_double_condition_error\nOK 053_if_str_condition_error\nOK 054_loop_non_int_condition_error\nOK 055_func_basic\nOK 056_func_call_before_decl\nOK 057_func_infer_params\nOK 058_func_double_annot\nOK 059_func_str_annot\nOK 060_func_void\nOK 061_func_return_string\nOK 062_func_nonvoid_as_stmt\nOK 063_func_array_param\nOK 064_func_len_param_error\nOK 065_func_wrong_argc_error\nOK 066_func_unknown_error\nOK 067_func_nested_error\nOK 068_func_missing_return_path_error\nOK 069_func_return_conflict_error\nOK 070_func_bare_return_in_nonvoid_error\nOK 071_func_listen_str_param_error\nOK 072_func_set_str_param_error\nOK 073_func_keyerror_regression\nOK 074_tell_void_error\nOK 075_arrays_basic\nOK 076_array_empty_error\nOK 077_array_mixed_types_error\nOK 078_array_const_oob_error\nOK 079_array_negative_oob_error\nOK 080_array_dynamic_oob_runtime\nOK 081_array_index_non_int_error\nOK 082_array_tell_without_index_error\nOK 083_array_listen_without_index_error\nOK 084_array_str_listen_error\nOK 085_array_listen_element_ok\nOK 086_listen_int_double_str\nOK 087_listen_empty_string\nOK 088_listen_undeclared_error\nOK 089_listen_int_param_error\nOK 090_include_basic\nOK 091_include_diamond\nOK 092_include_line_numbers\nOK 093_include_not_found_error\nOK 094_include_cycle_error\nOK 095_include_escape_error\nOK 096_include_stdlib\nOK 097_div_zero_const_error\nOK 098_div_zero_mod_const_error\nOK 099_div_zero_double_const_error\nOK 100_div_zero_runtime\nOK 101_inject_tell_system_error\nOK 102_inject_expression_breakout_error\nOK 103_inject_local_system_error\nOK 104_calculator_plus\nOK 105_calculator_mul\nOK 106_calculator_div_zero\nOK 107_calculator_bad_op\nOK 108_return_code\nOK 109_unclosed_paren_error\nOK 110_func_param_conflict_error\nOK 111_nested_run_expr\nOK 112_backslash_multiple_instructions\nOK 113_backslash_in_block\nOK 114_backslash_in_repeat_body\nOK 115_backslash_run_and_length\nOK 116_backslash_trailing\nOK 117_backslash_comment\nOK 118_backslash_empty_segments\nOK 119_backslash_in_string\nOK 120_backslash_old_syntax_segment\nOK 121_set_run_expression\nOK 122_set_length_declaration\nOK 123_setto_comparison\nOK 124_float_forms_v2\nOK 125_old_local_error\nOK 126_old_set_error\nOK 127_old_listen_error\nOK 128_old_loop_error\nOK 129_old_len_error\nOK 130_old_include_error\nOK 131_old_run_error\nOK 132_old_type_int_error\nOK 133_old_type_double_error\nOK 134_old_type_str_error\nOK 135_old_type_array_error\nOK 136_reserved_set\nOK 137_reserved_setto\nOK 138_reserved_tell\nOK 139_reserved_ask\nOK 140_reserved_func\nOK 141_reserved_return\nOK 142_reserved_run\nOK 143_reserved_repeat\nOK 144_reserved_if\nOK 145_reserved_orif\nOK 146_reserved_or\nOK 147_reserved_length\nOK 148_reserved_connect\nOK 149_reserved_as\nOK 150_reserved_number\nOK 151_reserved_decimal\nOK 152_reserved_text\nOK 153_reserved_list\nOK 154_reserved_for\nOK 155_reserved_do\nOK 156_reserved_func_name\nOK 157_list_param_mixed_elem_error\nOK 158_list_param_decimal_ok\n\nИТОГО: 161 OK, 0 FAIL\n",
+  "suite": "v2"
+ }
+]

@@ -1,0 +1,12 @@
+Set Tag[10, 20, 30]; A
+Tell; A{0}
+Tell; A{2}
+SetTo; A{1} = 77
+Tell; A{1}
+
+Set Tag[1.5, 2, 3]; B
+Tell; B{0}
+Tell; B{1}
+
+Set Tag["aa", "bb"]; S
+Tell; S{1}

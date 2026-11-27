@@ -1,14 +1,29 @@
 {
-    "$schema": "https://githubusercontent.com",
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
     "name": "QnQ",
     "scopeName": "source.qnq",
     "patterns": [
         { "name": "comment.line.number-sign.qnq", "match": "#.*$" },
-        { "name": "keyword.control.qnq", "match": "\\b(Local|for|Script|Tell|func|If|OrIf|Or|do|Loop|Set|Return|Include|Listen|Len|as|Array)\\b" },
-        { "name": "string.quoted.double.qnq", "match": "\"[^\"]*\"" },
-        { "name": "constant.numeric.qnq", "match": "\\b\\d+(\\.\\d+)?\\b" },
         {
-            "match": "\\b(Run:)\\s*([a-zA-Z_][a-zA-Z0-9_]*)",
+            "name": "keyword.control.qnq",
+            "match": "\\b(Set|SetTo|Tell|Ask|func|for|do|If|OrIf|Or|Repeat|Return|Connect|Length|Run|as|number|decimal|text|list)\\b"
+        },
+        {
+            "name": "string.quoted.double.qnq",
+            "match": "\"([^\"\\\\]|\\\\.)*\""
+        },
+        {
+            "name": "constant.numeric.qnq",
+            "match": "(?<![A-Za-z0-9_])(\\d+\\.\\d*|\\.\\d+|\\d+)(?![A-Za-z0-9_])"
+        },
+        {
+            "match": "\\b(SetTo|Length|Run);",
+            "captures": {
+                "1": { "name": "keyword.operator.qnq" }
+            }
+        },
+        {
+            "match": "\\b(Run);\\s*([a-zA-Z_][a-zA-Z0-9_]*)",
             "captures": {
                 "1": { "name": "keyword.operator.qnq" },
                 "2": { "name": "entity.name.function.qnq" }

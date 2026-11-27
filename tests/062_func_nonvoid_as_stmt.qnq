@@ -1,0 +1,5 @@
+func Get[]; for
+    Return; 7
+
+Run; Get[]
+Tell; "after"

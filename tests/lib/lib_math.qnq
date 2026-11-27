@@ -1,0 +1,4 @@
+func Triple[x as number]; for
+    Return; x * 3
+
+Set 5; LibGlobal

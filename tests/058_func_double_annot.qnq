@@ -1,0 +1,4 @@
+func Half[x as decimal]; for
+    Return; x / 2.0
+
+Tell; Run; Half[5.0]

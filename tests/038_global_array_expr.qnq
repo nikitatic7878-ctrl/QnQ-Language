@@ -1,0 +1,5 @@
+Set 2; N
+Set Tag[N, N + 1, N * 2]; A
+Tell; A{0}
+Tell; A{1}
+Tell; A{2}

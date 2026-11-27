@@ -1,0 +1,4 @@
+func Twice[x]; for
+    Return; x * 2
+
+Tell; Run; Twice[21]

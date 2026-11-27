@@ -1,0 +1,2 @@
+func F[arr as list]; for
+    Tell; Length; arr

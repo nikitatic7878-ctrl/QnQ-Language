@@ -1,0 +1,4 @@
+Set 1; X
+If X == 1; do
+        Tell; "a"
+      Tell; "b"

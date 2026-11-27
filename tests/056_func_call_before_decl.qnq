@@ -1,0 +1,4 @@
+Tell; Run; Double[21]
+
+func Double[x as number]; for
+    Return; x * 2

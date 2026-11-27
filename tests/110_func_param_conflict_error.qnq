@@ -1,0 +1,5 @@
+func P[x]; for
+    Return; x
+
+Tell; Run; P[1]
+Tell; Run; P["s"]

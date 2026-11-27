@@ -1,0 +1,5 @@
+func F[]; for
+    Return; 5
+
+Set Run; F[] + 1; X
+Tell; X

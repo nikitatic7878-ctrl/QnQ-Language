@@ -1,0 +1,3 @@
+Set "x"; S
+Ask; S
+Tell; "[" + S + "]"

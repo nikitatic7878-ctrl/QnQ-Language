@@ -1,0 +1,3 @@
+Set Tag[0, 0, 0]; A
+Ask; A{1}
+Tell; A{1}

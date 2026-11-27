@@ -1,0 +1,4 @@
+func Say[]; for
+    Tell; "void ok"
+
+Run; Say[]

@@ -1,0 +1,9 @@
+Set 0; I
+Set 0.0; D
+Set "x"; S
+Ask; I
+Ask; D
+Ask; S
+Tell; I
+Tell; D
+Tell; S

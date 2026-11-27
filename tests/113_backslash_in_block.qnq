@@ -1,0 +1,4 @@
+Set 3; X
+If X > 0; do
+    Tell; "a" \ Tell; "b" \ SetTo; X = X - 1
+Tell; X

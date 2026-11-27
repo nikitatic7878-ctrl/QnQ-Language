@@ -1,0 +1,5 @@
+func F[]; for
+    If 1 == 1; do
+        Return; 1
+    Or; do
+        Return; "s"

@@ -1,0 +1,5 @@
+func GetG[]; for
+    Return; G
+
+Set 10; G
+Tell; Run; GetG[]

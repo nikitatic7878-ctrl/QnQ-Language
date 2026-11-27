@@ -1,0 +1,5 @@
+Set "abc"; S
+SetTo; S = S + "def"
+Tell; S
+SetTo; S = "x" + S
+Tell; S

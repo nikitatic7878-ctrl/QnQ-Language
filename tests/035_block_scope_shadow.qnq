@@ -1,0 +1,5 @@
+Set 1; X
+If X == 1; do
+    Set 2; X
+    Tell; X
+Tell; X
