@@ -70,6 +70,25 @@ python qnq_compiler.py examples/hello.qnq --run
 
 Никакого `pip install` не требуется: компилятор — это пакет `qnq/` и CLI `qnq_compiler.py`.
 
+### Скачать готовый компилятор (без установки Python)
+
+В [релизах](https://github.com/nikitatic7878-ctrl/QnQ-Language/releases/latest) лежат готовые сборки:
+
+| Ассет | Что внутри | Что нужно |
+|---|---|---|
+| `qnq-compiler-2.0.0-win64.zip` | портативный компилятор для Windows x64: встроенный Python 3.11, `qnq.exe`, `qnq/`, `stdlib.qnq`, `examples/` | только `gcc` в `PATH` (для `--compile`/`--run`) |
+| `qnq-compiler-2.0.0.zip` | исходная сборка компилятора: `qnq_compiler.py`, `qnq/`, `stdlib.qnq`, `examples/`, `tests/`, `docs/` | Python 3.9+ и `gcc` |
+| `SHA256SUMS.txt` | контрольные суммы архивов | — |
+
+Запуск портативной версии:
+
+```bat
+qnq.exe --version
+qnq.exe examples\hello.qnq --run
+```
+
+Без `gcc` компилятор всё равно работает в режиме генерации C-кода (`qnq.exe main.qnq -q` → `main.c`), но не собирает `.exe`.
+
 ---
 
 ## 🚀 Быстрый старт
