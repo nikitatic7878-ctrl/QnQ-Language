@@ -1,0 +1,37 @@
+# Калькулятор на QnQ — компилируется self-hosted компилятором qnqc.qnq
+# Подмножество qnqc: Tell;, Set, SetTo;, Ask;, If/OrIf/Or.
+
+Tell; "=============================="
+Tell; "   КАЛЬКУЛЯТОР НА QnQ (qnqc)  "
+Tell; "=============================="
+
+Tell; "Введите первое число:"
+Set 0; A
+Ask; A
+
+Tell; "Введите второе число:"
+Set 0; B
+Ask; B
+
+Tell; "Операция: 1=+  2=-  3=*  4=/"
+Set 0; Op
+Ask; Op
+
+Tell; "-----------------------------"
+Tell; "Результат:"
+
+If Op == 1; do
+    Tell; A + B
+OrIf Op == 2; do
+    Tell; A - B
+OrIf Op == 3; do
+    Tell; A * B
+OrIf Op == 4; do
+    If B == 0; do
+        Tell; "Ошибка: деление на ноль!"
+    Or; do
+        Tell; A / B
+Or; do
+    Tell; "Ошибка: неизвестная операция!"
+
+Tell; "=============================="
