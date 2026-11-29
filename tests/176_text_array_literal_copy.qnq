@@ -1,0 +1,10 @@
+Set Tag["one", "two"]; A
+Set "XX"; X
+SetTo; A{1} = X
+SetTo; X = "YY"
+Tell; A{0}
+Tell; A{1}
+Tell; Length; A
+Tell; Length; A{1}
+If A{1} == "XX"; do
+    Tell; "copy ok"

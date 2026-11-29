@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Семантический анализ QnQ 2.0: области видимости, вывод и проверка типов.
+"""Семантический анализ QnQ 2.1: области видимости, вывод и проверка типов.
 
 Модуль реализует правила анализа QnQ (поведение §4/§7 спецификации v1.1
 не менялось в 2.0; изменились только ключевые слова и имена типов):
@@ -12,15 +12,27 @@
   проверяет все правила и бросает :class:`qnq.diagnostics.QnQError`;
 * проверка типов во всех конструкциях, константные индексы, запрет ``void``
   в выражениях, анализ всех путей возврата, зарезервированные имена
-  (включая ключевые слова QnQ 2.0), повторные объявления, предупреждения
-  о неоднозначностях;
+  (ключевые слова QnQ 2.0 и имена встроенных 2.1), повторные объявления,
+  предупреждения о неоднозначностях;
 * аннотации параметров QnQ 2.0 (``number``/``decimal``/``text``/``list``);
   сообщения пользователю используют имена типов QnQ 2.0 через
   :func:`qnq.types.type_name`; внутренние kind не менялись.
 
+Возможности QnQ 2.1 (:file:`docs/v2.1-spec.md`):
+
+* реестр встроенных функций (:data:`BUILTIN_NAMES`, :data:`_BUILTIN_SIGNATURES`)
+  с проверкой арности/типов; ``void``-встроенные — только как инструкция;
+* sized-объявления ``Set number|decimal|text ИМЯ[N];`` — массив заданного
+  размера (1..1_000_000), тип элемента по ключевому слову;
+* буферные ``text``-массивы (``Type.buffered=True``): литералы и sized,
+  ``SetTo;`` элемента копирует строку, ``Length; ИМЯ{idx}`` — длина строки,
+  запрет передачи ``text``-массива в параметр ``as list``;
+* массивы ``number``/``decimal`` в ``as list`` инвариантны по типу элемента.
+
 Контракт мутаций AST (§9): анализатор заполняет ``expr.type``,
-``Var.variable``, ``Index.variable``, ``Call.function``, ``Len.variable``,
-``Local.declared``, ``Set.variable``, ``Listen.variable``, ``RunStmt.function``,
+``Var.variable``, ``Index.variable``, ``Call.function`` (``None`` — для
+встроенной), ``Len.variable``, ``Local.declared``, ``Set.variable``,
+``Listen.variable``, ``RunStmt.function`` (``None`` — для встроенной),
 ``Binary.is_concat``/``Binary.str_compare``, ``Func.info`` и ``Func.c_name``.
 Генератор кода работает только с результатом строгой фазы.
 """
@@ -48,7 +60,7 @@ from .types import (
 )
 
 
-__all__ = ["FunctionInfo", "Analysis", "analyze"]
+__all__ = ["FunctionInfo", "Analysis", "analyze", "BUILTIN_NAMES"]
 
 
 # ---------------------------------------------------------------------------
@@ -120,16 +132,127 @@ _ANNOTATION_KINDS = {
     "Array": "array",
 }
 
+#: Ключевые слова для sized-объявлений QnQ 2.1: ``Set number A[10];``.
+#: Значение — внутренний kind; ``elem_keyword`` в Local может прийти как в
+#: пользовательском виде (``number``), так и нормализованным парсером.
+_ELEM_KEYWORD_KINDS = {
+    "number": "int",
+    "decimal": "double",
+    "text": "str",
+    "int": "int",
+    "double": "double",
+    "str": "str",
+}
+
+#: Допустимый диапазон размеров sized-массивов (§2 v2.1).
+_MIN_DECLARED_SIZE = 1
+_MAX_DECLARED_SIZE = 1_000_000
+
+#: Встроенные функции QnQ 2.1 (§1 v2.1): имя → (типы аргументов, результат).
+#: Аргументы проверяются по обычным правилам совместимости (number принимает
+#: int, decimal — int/double, text — только str). ``void``-встроенные
+#: допустимы только как инструкция ``Run; ...``.
+_BUILTIN_SIGNATURES = {
+    # -- строки (§1.1) --
+    "CharCode": ([STR, INT], INT),
+    "Chr": ([INT], STR),
+    "Substr": ([STR, INT, INT], STR),
+    "IndexOf": ([STR, STR], INT),
+    "ParseInt": ([STR], INT),
+    "ToText": ([INT], STR),
+    # -- файлы и стандартный вывод (§1.2) --
+    "OpenRead": ([STR], INT),
+    "OpenWrite": ([STR], INT),
+    "ReadLine": ([INT], STR),
+    "Eof": ([INT], INT),
+    "Write": ([INT, STR], VOID),
+    "WriteLine": ([INT, STR], VOID),
+    "Close": ([INT], VOID),
+    "WriteOut": ([STR], VOID),
+    "WriteOutLine": ([STR], VOID),
+    "Fail": ([STR], VOID),
+}
+
+#: Публичный список встроенных имён: codegen определяет встроенную по имени.
+BUILTIN_NAMES = frozenset(_BUILTIN_SIGNATURES)
+
 
 def _is_reserved(name: str) -> bool:
-    """Зарезервировано ли имя для переменной/функции (§4.3 v1.1 + §6 v2.0)."""
+    """Зарезервировано ли имя для переменной/функции.
+
+    §4.3 v1.1 + §6 v2.0 + §1 v2.1: ключевые слова QnQ/C11, ``main``, имена
+    C-функций, префикс ``qnq_`` и имена встроенных функций 2.1.
+    """
     if name in _RESERVED_EXTRA:
         return True
-    if name in _QNQ_KEYWORDS_2_0:
+    if name in _QNQ_KEYWORDS_2_0 or name in BUILTIN_NAMES:
         return True
     if name in _C_KEYWORDS or name in _C_LIBRARY:
         return True
     return name.startswith(_RESERVED_PREFIX)
+
+
+def _is_text_array(t: Type) -> bool:
+    """Является ли тип ``text``-массивом (буферным массивом строк, §2 v2.1)."""
+    return (t.kind == "array" and t.elem is not None
+            and t.elem.kind == "str")
+
+
+def _parse_declared_size(raw, node):
+    """Разобрать и проверить размер sized-объявления (§2 v2.1).
+
+    Возвращает целое число 1..1_000_000; при нарушении — QnQError с позицией.
+    ``raw`` может быть int (парсер уже разобрал) или str (сырой текст).
+    """
+    if isinstance(raw, bool):  # bool — подкласс int, отсекаем отдельно
+        raise _error("размер массива должен быть целым числом", node)
+    if isinstance(raw, int):
+        size = raw
+    elif isinstance(raw, str):
+        text = raw.strip()
+        try:
+            size = int(text, 10)
+        except ValueError:
+            raise _error(
+                f'размер массива должен быть целым числом, получено "{raw}"',
+                node,
+            )
+    else:
+        raise _error("размер массива должен быть целым числом", node)
+    if not (_MIN_DECLARED_SIZE <= size <= _MAX_DECLARED_SIZE):
+        raise _error(
+            f'размер массива должен быть от {_MIN_DECLARED_SIZE} до '
+            f'{_MAX_DECLARED_SIZE}, получено {size}',
+            node,
+        )
+    return size
+
+
+def _elem_type_for_keyword(keyword, node) -> Type:
+    """Тип элемента sized-объявления по ключевому слову (§2 v2.1)."""
+    kind = _ELEM_KEYWORD_KINDS.get(keyword)
+    if kind == "int":
+        return INT
+    if kind == "double":
+        return DOUBLE
+    if kind == "str":
+        return STR
+    raise _error(
+        f'неизвестный тип элемента массива "{keyword}": '
+        f'ожидается number, decimal или text',
+        node,
+    )
+
+
+def _local_sized_info(stmt):
+    """Вернуть (elem_keyword, declared_size) для sized-Local, иначе (None, None).
+
+    Поля ``elem_keyword``/``declared_size`` добавляет парсер 2.1 (§4 v2.1);
+    читаем защитно, чтобы анализатор работал и со старым AST.
+    """
+    elem_keyword = getattr(stmt, "elem_keyword", None)
+    declared_size = getattr(stmt, "declared_size", None)
+    return elem_keyword, declared_size
 
 
 def _validate_annotation(annotation: str, node) -> None:
@@ -484,6 +607,22 @@ class _LenientCollector:
                 observed[i].append(arg_type)
 
     def _local_type(self, stmt) -> Type:
+        elem_keyword, declared_size = _local_sized_info(stmt)
+        if elem_keyword is not None or declared_size is not None:
+            # Sized-объявление 2.1: в lenient-фазе не бросаем ошибок —
+            # некорректный размер/тип проверит строгая фаза.
+            kind = _ELEM_KEYWORD_KINDS.get(elem_keyword)
+            elem = {"int": INT, "double": DOUBLE, "str": STR}.get(kind)
+            if elem is None:
+                elem = UNKNOWN
+            size = None
+            try:
+                parsed = int(str(declared_size).strip(), 10)
+                if _MIN_DECLARED_SIZE <= parsed <= _MAX_DECLARED_SIZE:
+                    size = parsed
+            except (TypeError, ValueError):
+                size = None
+            return array_of(elem, size, buffered=(elem.kind == "str"))
         if stmt.expr is not None:
             var_type = self._expr(stmt.expr)
             return var_type if var_type.kind != "void" else UNKNOWN
@@ -491,7 +630,9 @@ class _LenientCollector:
             if not stmt.elements:
                 return array_of(INT, 0)
             elem_types = [self._expr(elem) for elem in stmt.elements]
-            return array_of(self._lenient_elem(elem_types), len(stmt.elements))
+            elem = self._lenient_elem(elem_types)
+            return array_of(elem, len(stmt.elements),
+                            buffered=(elem.kind == "str"))
         return UNKNOWN
 
     @staticmethod
@@ -533,12 +674,20 @@ class _LenientCollector:
             return UNKNOWN
         if isinstance(expr, ast.Call):
             arg_types = [self._expr(arg) for arg in expr.args]
+            if expr.name in _BUILTIN_SIGNATURES:
+                # Встроенные 2.1: результат известен из реестра, их вызовы
+                # не участвуют в выводе типов пользовательских параметров.
+                result = _BUILTIN_SIGNATURES[expr.name][1]
+                return result if result.kind != "void" else UNKNOWN
             self._record_call(expr.name, arg_types)
             return_type = self.ret_types.get(expr.name)
             if return_type is None or return_type.kind in ("void", "unknown"):
                 return UNKNOWN
             return return_type
         if isinstance(expr, ast.Len):
+            index = getattr(expr, "index", None)
+            if index is not None:
+                self._expr(index)
             return INT
         if isinstance(expr, ast.Binary):
             left = self._expr(expr.left)
@@ -689,7 +838,13 @@ class _Checker:
         name = stmt.name
         self._check_decl_name(name, stmt)
 
-        if stmt.expr is not None:
+        elem_keyword, declared_size = _local_sized_info(stmt)
+        if elem_keyword is not None or declared_size is not None:
+            # Sized-объявление 2.1: `Set number ИМЯ[1024];` (§2 v2.1).
+            elem = _elem_type_for_keyword(elem_keyword, stmt)
+            size = _parse_declared_size(declared_size, stmt)
+            var_type = array_of(elem, size, buffered=(elem.kind == "str"))
+        elif stmt.expr is not None:
             var_type = self._expr(stmt.expr)
             if var_type.kind == "array":
                 raise _error(
@@ -703,10 +858,10 @@ class _Checker:
             if not stmt.elements:
                 raise _error('пустой массив: нужен хотя бы один элемент', stmt)
             elem_types = [self._expr(elem) for elem in stmt.elements]
-            var_type = array_of(
-                self._common_elem_type(elem_types, stmt),
-                len(stmt.elements),
-            )
+            elem = self._common_elem_type(elem_types, stmt)
+            # Литералы text-массивов в 2.1 буферные: char A[N][256] (§2 v2.1).
+            var_type = array_of(elem, len(stmt.elements),
+                                buffered=(elem.kind == "str"))
         else:
             raise _error(f'для Set "{name}" не указано значение', stmt)
 
@@ -829,6 +984,11 @@ class _Checker:
         stmt.variable = var
 
     def _check_run_stmt(self, stmt) -> None:
+        if stmt.name in _BUILTIN_SIGNATURES:
+            self._check_builtin_args(stmt.name, stmt.args, stmt)
+            # Маркер встроенной по контракту с codegen (§4 v2.1).
+            stmt.function = None
+            return
         info = self.functions.get(stmt.name)
         if info is None:
             raise _error(f'функция "{stmt.name}" не объявлена', stmt)
@@ -936,6 +1096,13 @@ class _Checker:
             )
         for i, (arg, param) in enumerate(zip(args, info.params)):
             arg_type = self._expr(arg)
+            # text-массивы (буферные и литералы) нельзя передавать в параметр
+            # `as list` (§2 v2.1): передавайте элементы или number-массивы.
+            if _is_text_array(arg_type) and param.type.kind == "array":
+                raise _error(
+                    'text-массив нельзя передать в параметр as list',
+                    arg,
+                )
             if not self._arg_compatible(param.type, arg_type):
                 raise _error(
                     f'несовместимый тип аргумента {i + 1} функции "{name}": '
@@ -943,6 +1110,27 @@ class _Checker:
                     f'получено {type_name(arg_type)}',
                     arg,
                 )
+
+    def _check_builtin_args(self, name: str, args: List[object], node) -> Type:
+        """Проверить аргументы встроенной функции 2.1 и вернуть её результат."""
+        param_types, result = _BUILTIN_SIGNATURES[name]
+        if len(args) != len(param_types):
+            raise _error(
+                f'встроенная функция "{name}" ожидает '
+                f'{_arguments_word(len(param_types))}, '
+                f'передано {len(args)}',
+                node,
+            )
+        for i, (arg, param_type) in enumerate(zip(args, param_types)):
+            arg_type = self._expr(arg)
+            if not self._arg_compatible(param_type, arg_type):
+                raise _error(
+                    f'несовместимый тип аргумента {i + 1} встроенной '
+                    f'функции "{name}": ожидается {type_name(param_type)}, '
+                    f'получено {type_name(arg_type)}',
+                    arg,
+                )
+        return result
 
     @staticmethod
     def _arg_compatible(param: Type, arg: Type) -> bool:
@@ -1021,6 +1209,18 @@ class _Checker:
                 )
 
     def _check_call_expr(self, expr) -> Type:
+        if expr.name in _BUILTIN_SIGNATURES:
+            result = self._check_builtin_args(expr.name, expr.args, expr)
+            # Маркер встроенной по контракту с codegen (§4 v2.1).
+            expr.function = None
+            expr.type = result
+            if result.kind == "void":
+                raise _error(
+                    f'встроенная функция "{expr.name}" возвращает void и '
+                    f'не может использоваться в выражении',
+                    expr,
+                )
+            return result
         info = self.functions.get(expr.name)
         if info is None:
             raise _error(f'функция "{expr.name}" не объявлена', expr)
@@ -1047,6 +1247,27 @@ class _Checker:
 
     def _check_len(self, expr) -> Type:
         var = self._lookup(expr.name, expr)
+        index = getattr(expr, "index", None)
+        if index is not None:
+            # QnQ 2.1: `Length; ИМЯ{индекс}` — длина строки в элементе
+            # text-массива (§2 v2.1). Для number/decimal-массивов неприменимо.
+            if var.type.kind != "array":
+                raise _error(
+                    f'переменная "{var.name}" не является массивом: '
+                    f'Length; с индексом применим только к массиву',
+                    expr,
+                )
+            self._check_index(var, index)
+            if var.type.elem is None or var.type.elem.kind != "str":
+                raise _error(
+                    f'Length; по элементу применим только к '
+                    f'{type_name(STR)}-массиву, "{var.name}" имеет тип '
+                    f'{type_name(var.type)}',
+                    expr,
+                )
+            expr.variable = var
+            expr.type = INT
+            return INT
         if var.type.kind == "str":
             pass
         elif var.type.kind == "array":

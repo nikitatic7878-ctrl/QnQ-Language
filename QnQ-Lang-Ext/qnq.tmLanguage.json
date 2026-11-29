@@ -5,12 +5,26 @@
     "patterns": [
         { "name": "comment.line.number-sign.qnq", "match": "#.*$" },
         {
+            "name": "string.quoted.double.qnq",
+            "match": "\"([^\"\\\\]|\\\\.)*\""
+        },
+        {
             "name": "keyword.control.qnq",
             "match": "\\b(Set|SetTo|Tell|Ask|func|for|do|If|OrIf|Or|Repeat|Return|Connect|Length|Run|as|number|decimal|text|list)\\b"
         },
         {
-            "name": "string.quoted.double.qnq",
-            "match": "\"([^\"\\\\]|\\\\.)*\""
+            "comment": "Sized array declaration: Set number|decimal|text NAME[",
+            "match": "\\b(Set)\\s+(number|decimal|text)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\[)",
+            "captures": {
+                "1": { "name": "keyword.control.qnq" },
+                "2": { "name": "storage.type.qnq" },
+                "3": { "name": "variable.other.qnq" }
+            }
+        },
+        {
+            "comment": "Built-in functions of QnQ 2.1 (strings, files, stdout, Fail)",
+            "name": "support.function.builtin.qnq",
+            "match": "\\b(CharCode|Chr|Substr|IndexOf|ParseInt|ToText|OpenRead|OpenWrite|ReadLine|Eof|Write|WriteLine|Close|WriteOut|WriteOutLine|Fail)\\b"
         },
         {
             "name": "constant.numeric.qnq",
@@ -28,6 +42,11 @@
                 "1": { "name": "keyword.operator.qnq" },
                 "2": { "name": "entity.name.function.qnq" }
             }
+        },
+        {
+            "comment": "Instruction separator \\\\ (outside strings)",
+            "name": "keyword.operator.separator.qnq",
+            "match": "\\\\"
         }
     ]
 }

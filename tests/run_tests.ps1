@@ -1,4 +1,4 @@
-﻿# QnQ 2.0 - регрессионный раннер (PowerShell 5+, без внешних зависимостей)
+﻿# QnQ 2.1 - регрессионный раннер (PowerShell 5+, без внешних зависимостей)
 #
 # Запуск из любой папки:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1
@@ -27,6 +27,10 @@ $artifacts = Join-Path $artifactsRoot $runId
 $python = 'python'
 
 New-Item -ItemType Directory -Force -Path $artifacts | Out-Null
+# рабочий каталог для запуска программ: файловые тесты пишут/читают здесь,
+# а не в tests/ или корне проекта
+$workDir = Join-Path $artifacts 'work'
+New-Item -ItemType Directory -Force -Path $workDir | Out-Null
 
 $emptyIn = Join-Path $artifacts 'empty.stdin'
 [System.IO.File]::WriteAllBytes($emptyIn, [byte[]]@())
@@ -103,11 +107,11 @@ $verCode = Invoke-Cmd ('"' + $python + '" "' + $compiler + '" --version > "' + $
 $verStdout = Read-Text $verOut
 $verStderr = Read-Text $verErr
 Write-Host ("Компилятор: {0}" -f (Get-FirstLine ($verStdout + "`n" + $verStderr)))
-if ($verCode -eq 0 -and $verStdout.Contains('QnQ 2.0')) {
+if ($verCode -eq 0 -and $verStdout.Contains('QnQ 2.1')) {
     $ok++
     Write-Host 'OK cli_version'
 } else {
-    Add-Fail 'cli_version' ("--version не печатает QnQ 2.0 (exit {0})" -f $verCode) '' (Get-FirstLine ($verStdout + "`n" + $verStderr))
+    Add-Fail 'cli_version' ("--version не печатает QnQ 2.1 (exit {0})" -f $verCode) '' (Get-FirstLine ($verStdout + "`n" + $verStderr))
 }
 
 # 2) несуществующий файл: exit 1, без traceback
@@ -208,7 +212,7 @@ foreach ($qnq in $qnqFiles) {
                 if (-not (Test-Path -LiteralPath $stdinPath)) { $stdinPath = $emptyIn }
                 $runOut = Join-Path $artifacts ($name + '.run.out')
                 $runErr = Join-Path $artifacts ($name + '.run.err')
-                $runCmd = '"' + $exe + '" < "' + $stdinPath + '" > "' + $runOut + '" 2> "' + $runErr + '"'
+                $runCmd = 'cd /d "' + $workDir + '" && "' + $exe + '" < "' + $stdinPath + '" > "' + $runOut + '" 2> "' + $runErr + '"'
 
                 $expectRunErrorFile = $base + '.expect_run_error'
                 $expectExitFile = $base + '.expect_exit'

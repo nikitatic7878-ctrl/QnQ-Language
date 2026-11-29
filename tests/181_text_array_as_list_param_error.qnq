@@ -1,0 +1,5 @@
+func F[arr as list]; for
+    Return; arr{0}
+
+Set text T[3]
+Tell; Run; F[T]

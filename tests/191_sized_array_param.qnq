@@ -1,0 +1,13 @@
+func Sum[arr as list, n as number]; for
+    Set 0; S
+    Set 0; I
+    Repeat I < n; do
+        SetTo; S = S + arr{I}
+        SetTo; I = I + 1
+    Return; S
+
+Set number A[3]
+SetTo; A{0} = 1
+SetTo; A{1} = 2
+SetTo; A{2} = 3
+Tell; Run; Sum[A, 3]

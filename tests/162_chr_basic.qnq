@@ -1,0 +1,5 @@
+Tell; Run; Chr[65]
+Tell; Run; Chr[97]
+Set Run; Chr[66]; C
+Tell; C
+Tell; "x" + Run; Chr[67]

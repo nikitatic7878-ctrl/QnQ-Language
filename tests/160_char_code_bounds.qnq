@@ -1,0 +1,6 @@
+Set "abc"; S
+Tell; Run; CharCode[S, 3]
+Tell; Run; CharCode[S, 10]
+Tell; Run; CharCode[S, -1]
+Set ""; E
+Tell; Run; CharCode[E, 0]

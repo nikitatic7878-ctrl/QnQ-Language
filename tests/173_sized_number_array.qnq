@@ -1,0 +1,8 @@
+Set number A[5]
+Tell; A{0}
+SetTo; A{0} = 10
+SetTo; A{3} = 30
+Tell; A{0}
+Tell; A{3}
+Tell; A{4}
+Tell; Length; A

@@ -1,0 +1,4 @@
+Run; WriteOut["a"]
+Run; WriteOut["b"]
+Run; WriteOutLine[""]
+Run; WriteOutLine["c"]

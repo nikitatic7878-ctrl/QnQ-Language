@@ -1,8 +1,8 @@
 {
     "name": "qnq",
-    "displayName": "QnQ 2.0",
-    "description": "Подсветка синтаксиса языка QnQ 2.0 для VS Code",
-    "version": "2.0.0",
+    "displayName": "QnQ 2.1",
+    "description": "Подсветка синтаксиса языка QnQ 2.1 для VS Code",
+    "version": "2.1.0",
     "publisher": "neepKIT",
     "engines": { "vscode": "^1.60.0" },
     "repository": {

@@ -1,0 +1,6 @@
+Tell; Run; ToText[42]
+Tell; Run; ToText[-7]
+Tell; Run; ToText[0]
+Set Run; ToText[1234]; T
+Tell; T
+Tell; "n=" + Run; ToText[9]

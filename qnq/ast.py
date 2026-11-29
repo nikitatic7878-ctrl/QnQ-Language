@@ -1,8 +1,8 @@
-﻿# -*- coding: utf-8 -*-
-"""Абстрактное синтаксическое дерево QnQ 1.1.
+# -*- coding: utf-8 -*-
+"""Абстрактное синтаксическое дерево QnQ 2.1.
 
-Модуль содержит только датаклассы (без логики), ровно по контракту §9
-спецификации. Дерево строится парсером (:mod:`qnq.parser`) и затем
+Модуль содержит только датаклассы (без логики), по контракту §9
+спецификации v1.1 с дополнениями §4 спецификации v2.1. Дерево строится парсером (:mod:`qnq.parser`) и затем
 мутируется анализатором (:mod:`qnq.analyzer`), который добавляет к узлам
 вычисленные поля (``expr.type``, ``Var.variable``, ``Call.function`` и
 т.п.). Поэтому датаклассы не ``frozen`` и не используют ``__slots__``:
@@ -22,7 +22,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List, Optional
+from typing import List, Optional, Union
 
 __all__ = [
     "Module",
@@ -73,17 +73,23 @@ class Stmt:
 
 @dataclass
 class Local(Stmt):
-    """``Set <expr>; NAME`` или литерал массива.
+    """Объявление ``Set``: обычное, литерал массива или массив заданного размера.
 
     * обычное объявление: ``expr`` задано, ``elements is None``, ``tag is None``;
     * литерал массива: ``expr is None``, ``elements`` — элементы,
-      ``tag`` — идентификатор в квадратных скобках (игнорируется анализатором).
+      ``tag`` — идентификатор в квадратных скобках (игнорируется анализатором);
+    * объявление с размером (QnQ 2.1, ``Set number ИМЯ[N];``): ``expr is None``,
+      ``elements is None``, ``tag is None``, ``elem_keyword`` — ключевое слово
+      типа элемента (``'number'``/``'decimal'``/``'text'``), ``declared_size`` —
+      размер (целое > 0).
     """
 
     name: str
     expr: Optional["Expr"]
     elements: Optional[List["Expr"]]
     tag: Optional[str]
+    elem_keyword: Optional[str] = None
+    declared_size: Optional[Union[int, str]] = None
 
 
 @dataclass
@@ -237,9 +243,15 @@ class Call(Expr):
 
 @dataclass
 class Len(Expr):
-    """``Length; NAME`` — длина строки или размер массива."""
+    """``Length; NAME`` или ``Length; NAME{index}`` (QnQ 2.1).
+
+    ``index is None`` — длина строки или число элементов массива; иначе —
+    длина строки в элементе ``text``-массива (или иной покомпонентный смысл,
+    который проверяет анализатор).
+    """
 
     name: str
+    index: Optional["Expr"] = None
 
 
 @dataclass

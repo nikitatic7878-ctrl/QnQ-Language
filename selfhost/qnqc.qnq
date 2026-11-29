@@ -1,0 +1,363 @@
+# qnqc.qnq — прототип компилятора QnQ, написанный на QnQ 2.1
+# ------------------------------------------------------------
+# MVP: построчный транспилятор подмножества QnQ в C.
+#
+# Читает  input.qnq  из текущего каталога, пишет  output.c.
+# Поддерживает: комментарии/пустые строки, Tell; "литерал",
+# Tell; <number-выражение или известная number-переменная>,
+# Set <number-выражение>; Имя, Set "литерал"; Имя,
+# SetTo; Имя = <number-выражение> | <text-литерал/переменная>.
+# На остальном — понятная ошибка с номером строки (Run; Fail).
+#
+# Сборка:  python qnq_compiler.py selfhost/qnqc.qnq --compile
+# Запуск:  qnqc.exe   (в каталоге, где лежит input.qnq)
+# Потом:   gcc output.c -o demo.exe
+
+# ── глобальные таблицы и состояние ───────────────────────────
+Set text Names[256];       # имена переменных
+Set number Kinds[256];     # 0 = number, 1 = text
+Set 0; NameCount;          # сколько имён занято
+Set 0; InH;                # дескриптор input.qnq
+Set 0; OutH;               # дескриптор output.c
+Set 0; LineNo;             # текущая строка исходника
+Set ""; Line;              # прочитанная строка
+Set ""; Cmd;               # строка после Trim
+Set ""; Rest;              # хвост инструкции
+Set ""; Expr;              # выражение
+Set ""; NameBuf;           # имя переменной
+Set ""; Out;               # готовая C-строка
+Set ""; Err;               # текст ошибки
+Set ""; Head;              # первый токен после Set
+
+# ── элементарные проверки ────────────────────────────────────
+func IsSpace[c as number]; for
+    If c == 32; do
+        Return; 1
+    If c == 9; do
+        Return; 1
+    Return; 0
+
+func IsDigit[c as number]; for
+    If c >= 48; do
+        If c <= 57; do
+            Return; 1
+    Return; 0
+
+func IsLetter[c as number]; for
+    If c >= 65; do
+        If c <= 90; do
+            Return; 1
+    If c >= 97; do
+        If c <= 122; do
+            Return; 1
+    Return; 0
+
+func IsIdentStart[c as number]; for
+    If c == 95; do
+        Return; 1
+    Return; Run; IsLetter[c]
+
+func IsIdentChar[c as number]; for
+    If c == 95; do
+        Return; 1
+    If Run; IsDigit[c] == 1; do
+        Return; 1
+    Return; Run; IsLetter[c]
+
+# ── строковые помощники ──────────────────────────────────────
+func LTrimPos[s as text]; for
+    Set 0; I
+    Set 0; Code
+    Repeat I < Length; s; do
+        SetTo; Code = Run; CharCode[s, I]
+        If Run; IsSpace[Code] == 0; do
+            Return; I
+        SetTo; I = I + 1
+    Return; I
+
+func TrimEnd[s as text]; for
+    Set Length; s; I
+    Set 0; Code
+    Repeat I > 0; do
+        SetTo; Code = Run; CharCode[s, I - 1]
+        If Run; IsSpace[Code] == 0; do
+            Return; I
+        SetTo; I = I - 1
+    Return; 0
+
+func TrimText[s as text]; for
+    Set 0; A
+    Set 0; B
+    SetTo; A = Run; LTrimPos[s]
+    SetTo; B = Run; TrimEnd[s]
+    If B <= A; do
+        Return; ""
+    Return; Run; Substr[s, A, B - A]
+
+func StartsWith[s as text, Prefix as text]; for
+    Set 0; I
+    Set 0; A
+    Set 0; B
+    If Length; Prefix > Length; s; do
+        Return; 0
+    Repeat I < Length; Prefix; do
+        SetTo; A = Run; CharCode[s, I]
+        SetTo; B = Run; CharCode[Prefix, I]
+        If A != B; do
+            Return; 0
+        SetTo; I = I + 1
+    Return; 1
+
+func LastSemicolon[s as text]; for
+    Set -1; Pos
+    Set 0; I
+    Set 0; Code
+    Repeat I < Length; s; do
+        SetTo; Code = Run; CharCode[s, I]
+        If Code == 59; do
+            SetTo; Pos = I
+        SetTo; I = I + 1
+    Return; Pos
+
+func ValidName[s as text]; for
+    Set 0; I
+    Set 0; Code
+    If Length; s == 0; do
+        Return; 0
+    SetTo; Code = Run; CharCode[s, 0]
+    If Run; IsIdentStart[Code] == 0; do
+        Return; 0
+    SetTo; I = 1
+    Repeat I < Length; s; do
+        SetTo; Code = Run; CharCode[s, I]
+        If Run; IsIdentChar[Code] == 0; do
+            Return; 0
+        SetTo; I = I + 1
+    Return; 1
+
+func ValidExpr[s as text]; for
+    Set 0; I
+    Set 0; Code
+    If Length; s == 0; do
+        Return; 0
+    Repeat I < Length; s; do
+        SetTo; Code = Run; CharCode[s, I]
+        If Run; IsDigit[Code] == 1; do
+            SetTo; I = I + 1
+        OrIf Run; IsIdentChar[Code] == 1; do
+            SetTo; I = I + 1
+        OrIf Run; IsSpace[Code] == 1; do
+            SetTo; I = I + 1
+        OrIf Code == 43; do
+            SetTo; I = I + 1
+        OrIf Code == 45; do
+            SetTo; I = I + 1
+        OrIf Code == 42; do
+            SetTo; I = I + 1
+        OrIf Code == 47; do
+            SetTo; I = I + 1
+        OrIf Code == 37; do
+            SetTo; I = I + 1
+        OrIf Code == 40; do
+            SetTo; I = I + 1
+        OrIf Code == 41; do
+            SetTo; I = I + 1
+        OrIf Code == 46; do
+            SetTo; I = I + 1
+        Or; do
+            Return; 0
+    Return; 1
+
+# ── таблица символов ─────────────────────────────────────────
+func FindName[s as text]; for
+    Set 0; I
+    Repeat I < NameCount; do
+        If Names{I} == s; do
+            Return; I
+        SetTo; I = I + 1
+    Return; -1
+
+func AddName[s as text, Kind as number]; for
+    If NameCount >= 256; do
+        Run; Fail["qnqc: переполнение таблицы имён (256)"]
+    SetTo; Names{NameCount} = s
+    SetTo; Kinds{NameCount} = Kind
+    SetTo; NameCount = NameCount + 1
+
+# ── вывод C ─────────────────────────────────────────────────
+func Emit[s as text]; for
+    Run; WriteLine[OutH, s]
+
+func Unsupported[Why as text]; for
+    SetTo; Err = "input.qnq:" + Run; ToText[LineNo] + ": " + Why
+    Run; Fail[Err]
+
+# ── Tell; ────────────────────────────────────────────────────
+func CompileTell[Arg as text]; for
+    Set 0; Idx
+    Set 0; Code
+    If Length; Arg == 0; do
+        SetTo; Out = "    printf(\"\\n\");"
+        Run; Emit[Out]
+        Return;
+    SetTo; Code = Run; CharCode[Arg, 0]
+    If Code == 34; do
+        SetTo; Out = "    printf(\"%s\\n\", " + Arg + ");"
+        Run; Emit[Out]
+        Return;
+    If Run; ValidName[Arg] == 1; do
+        SetTo; Idx = Run; FindName[Arg]
+        If Idx < 0; do
+            Run; Unsupported["неизвестная переменная: " + Arg]
+            Return;
+        If Kinds{Idx} == 1; do
+            SetTo; Out = "    printf(\"%s\\n\", " + Arg + ");"
+            Run; Emit[Out]
+            Return;
+        SetTo; Out = "    printf(\"%d\\n\", " + Arg + ");"
+        Run; Emit[Out]
+        Return;
+    If Run; ValidExpr[Arg] == 1; do
+        SetTo; Out = "    printf(\"%d\\n\", " + Arg + ");"
+        Run; Emit[Out]
+        Return;
+    Run; Unsupported["Tell; ожидает строку или number-выражение: " + Arg]
+    Return;
+
+# ── Set ...; Имя ─────────────────────────────────────────────
+func CompileDecl[Arg as text]; for
+    Set 0; Pos
+    Set 0; Kind
+    Set 0; Eq
+    SetTo; Pos = Run; LastSemicolon[Arg]
+    If Pos < 0; do
+        Run; Unsupported["Set без завершающей ;"]
+        Return;
+    SetTo; Expr = Run; TrimText[Run; Substr[Arg, 0, Pos]]
+    SetTo; NameBuf = Run; TrimText[Run; Substr[Arg, Pos + 1, Length; Arg - Pos - 1]]
+    If Run; ValidName[NameBuf] == 0; do
+        Run; Unsupported["недопустимое имя переменной: " + NameBuf]
+        Return;
+    If Run; FindName[NameBuf] >= 0; do
+        Run; Unsupported["переменная уже объявлена: " + NameBuf]
+        Return;
+    If Length; Expr == 0; do
+        Run; Unsupported["пустое выражение в Set"]
+        Return;
+    SetTo; Kind = 0
+    SetTo; Eq = Run; CharCode[Expr, 0]
+    If Eq == 34; do
+        SetTo; Kind = 1
+        SetTo; Out = "    char " + NameBuf + "[256] = " + Expr + ";"
+        Run; Emit[Out]
+    Or; do
+        If Run; ValidExpr[Expr] == 0; do
+            Run; Unsupported["недопустимое выражение: " + Expr]
+            Return;
+        SetTo; Out = "    int " + NameBuf + " = " + Expr + ";"
+        Run; Emit[Out]
+    Run; AddName[NameBuf, Kind]
+    Return;
+
+# ── SetTo; Имя = ... ─────────────────────────────────────────
+func CompileAssign[Arg as text]; for
+    Set 0; Eq
+    Set 0; Idx
+    Set 0; Code
+    SetTo; Eq = Run; IndexOf[Arg, "="]
+    If Eq < 0; do
+        Run; Unsupported["SetTo; без знака ="]
+        Return;
+    SetTo; NameBuf = Run; TrimText[Run; Substr[Arg, 0, Eq]]
+    SetTo; Expr = Run; TrimText[Run; Substr[Arg, Eq + 1, Length; Arg - Eq - 1]]
+    SetTo; Idx = Run; FindName[NameBuf]
+    If Idx < 0; do
+        Run; Unsupported["неизвестная переменная: " + NameBuf]
+        Return;
+    If Length; Expr == 0; do
+        Run; Unsupported["пустое выражение в SetTo;"]
+        Return;
+    If Kinds{Idx} == 1; do
+        SetTo; Code = Run; CharCode[Expr, 0]
+        If Code == 34; do
+            SetTo; Out = "    snprintf(" + NameBuf + ", sizeof " + NameBuf + ", \"%s\", " + Expr + ");"
+            Run; Emit[Out]
+            Return;
+        If Run; ValidName[Expr] == 1; do
+            SetTo; Code = Run; FindName[Expr]
+            If Code >= 0; do
+                If Kinds{Code} == 1; do
+                    SetTo; Out = "    snprintf(" + NameBuf + ", sizeof " + NameBuf + ", \"%s\", " + Expr + ");"
+                    Run; Emit[Out]
+                    Return;
+        Run; Unsupported["text-переменной можно присвоить только text: " + Expr]
+        Return;
+    If Run; ValidExpr[Expr] == 0; do
+        Run; Unsupported["недопустимое number-выражение: " + Expr]
+        Return;
+    SetTo; Out = "    " + NameBuf + " = " + Expr + ";"
+    Run; Emit[Out]
+    Return;
+
+# ── одна строка исходника ────────────────────────────────────
+func CompileLine[]; for
+    Set 0; Code
+    SetTo; Cmd = Run; TrimText[Line]
+    If Length; Cmd == 0; do
+        Return;
+    SetTo; Code = Run; CharCode[Cmd, 0]
+    If Code == 35; do
+        Return;
+    If Run; StartsWith[Cmd, "Tell;"] == 1; do
+        SetTo; Rest = Run; TrimText[Run; Substr[Cmd, 5, Length; Cmd - 5]]
+        Run; CompileTell[Rest]
+        Return;
+    If Run; StartsWith[Cmd, "SetTo;"] == 1; do
+        SetTo; Rest = Run; TrimText[Run; Substr[Cmd, 6, Length; Cmd - 6]]
+        Run; CompileAssign[Rest]
+        Return;
+    If Run; StartsWith[Cmd, "Set "] == 1; do
+        SetTo; Rest = Run; Substr[Cmd, 4, Length; Cmd - 4]
+        SetTo; Head = Run; TrimText[Rest]
+        If Run; StartsWith[Head, "number "] == 1; do
+            Run; Unsupported["sized-массивы в qnqc MVP не поддерживаются"]
+            Return;
+        If Run; StartsWith[Head, "decimal "] == 1; do
+            Run; Unsupported["sized-массивы в qnqc MVP не поддерживаются"]
+            Return;
+        If Run; StartsWith[Head, "text "] == 1; do
+            Run; Unsupported["sized-массивы в qnqc MVP не поддерживаются"]
+            Return;
+        Run; CompileDecl[Rest]
+        Return;
+    Run; Unsupported["неподдерживаемая инструкция: " + Cmd]
+    Return;
+
+# ── программа ────────────────────────────────────────────────
+SetTo; InH = Run; OpenRead["input.qnq"]
+SetTo; OutH = Run; OpenWrite["output.c"]
+Run; Emit["#include <stdio.h>"]
+Run; Emit["#include <string.h>"]
+Run; Emit["#ifdef _WIN32"]
+Run; Emit["#include <windows.h>"]
+Run; Emit["#endif"]
+Run; Emit[""]
+Run; Emit["int main(void) {"]
+Run; Emit["#ifdef _WIN32"]
+Run; Emit["    SetConsoleOutputCP(CP_UTF8);"]
+Run; Emit["#endif"]
+SetTo; LineNo = 0
+Repeat Run; Eof[InH] == 0; do
+    SetTo; Line = Run; ReadLine[InH]
+    SetTo; LineNo = LineNo + 1
+    If LineNo == 1; do
+        # пропустить UTF-8 BOM в начале файла
+        If Run; CharCode[Line, 0] == 239; do
+            If Run; CharCode[Line, 1] == 187; do
+                If Run; CharCode[Line, 2] == 191; do
+                    SetTo; Line = Run; Substr[Line, 3, Length; Line - 3]
+    Run; CompileLine[]
+Run; Emit["    return 0;"]
+Run; Emit["}"]
+Run; Close[InH]
+Run; Close[OutH]

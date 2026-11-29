@@ -1,0 +1,8 @@
+Set 1; X
+If X == 1; do
+    Set number A[2]
+    SetTo; A{0} = 5
+    SetTo; A{1} = 6
+    Tell; A{0}
+    Tell; A{1}
+Tell; "done"

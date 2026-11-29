@@ -1,11 +1,19 @@
-"""C11-хелперы рантайма QnQ 1.1 (docs/v1.1-spec.md, §6 и §9).
+"""C11-хелперы рантайма QnQ 2.1 (docs/v2.1-spec.md, §4).
 
 ``RUNTIME_C`` — исходный текст C-хелперов. Он подключается в каждый
 сгенерированный файл после стандартных заголовков. Все хелперы имеют
 внутреннюю линковку (``static``) и префикс ``qnq_``; сообщения — по-русски
-(UTF-8). Если хелпер не используется сгенерированной программой, компилятор
-не должен выдавать предупреждение ``-Wunused-function``, поэтому каждый
-хелпер помечен ``QNQ_UNUSED``.
+(UTF-8). Чтобы неиспользуемые хелперы не давали ``-Wunused-function``,
+каждый помечен ``QNQ_UNUSED``.
+
+Особенности 2.1:
+
+* строковые встроенные (``Chr``, ``Substr``, ``ReadLine``, ``ToText``)
+  возвращают ``text`` через собственные статические буферы — результат
+  нельзя хранить и переиспользовать после следующего вызова того же
+  встроенного (ограничение документировано в README);
+* файлы: таблица на 16 одновременно открытых дескрипторов (0..15);
+* ``Fail`` — фатальная ошибка из QnQ-кода (``ошибка: <текст>`` + exit(1)).
 """
 
 __all__ = ["RUNTIME_C"]
@@ -17,6 +25,13 @@ RUNTIME_C = r"""
 #  define QNQ_UNUSED
 #endif
 
+#define QNQ_TEXT_SIZE 256
+#define QNQ_FILE_COUNT 16
+
+/* ------------------------------------------------------------------ */
+/* Диагностика                                                         */
+/* ------------------------------------------------------------------ */
+
 /* Фатальная ошибка времени выполнения: сообщение в stderr и exit(1). */
 static QNQ_UNUSED void qnq_error(const char *message)
 {
@@ -24,10 +39,278 @@ static QNQ_UNUSED void qnq_error(const char *message)
     exit(1);
 }
 
+/* Fail: единственный способ явно завершить программу с ошибкой из QnQ. */
+static QNQ_UNUSED void qnq_fail(const char *message)
+{
+    qnq_error(message);
+}
+
+/* ------------------------------------------------------------------ */
+/* Статические буферы строковых встроенных                             */
+/* ------------------------------------------------------------------ */
+
+static char qnq_text_chr[QNQ_TEXT_SIZE];
+static char qnq_text_substr[QNQ_TEXT_SIZE];
+static char qnq_text_readline[QNQ_TEXT_SIZE];
+static char qnq_text_totext[QNQ_TEXT_SIZE];
+
+/* ------------------------------------------------------------------ */
+/* Строковые встроенные                                                */
+/* ------------------------------------------------------------------ */
+
+/* CharCode: код UTF-8-байта строки по индексу; вне диапазона — 0. */
+static QNQ_UNUSED int qnq_char_code(const char *text, int index)
+{
+    size_t len = strlen(text);
+
+    if (index < 0 || (size_t)index >= len) {
+        return 0;
+    }
+    return (int)(unsigned char)text[index];
+}
+
+/* Chr: строка из одного байта с кодом 0..255. */
+static QNQ_UNUSED const char *qnq_chr(int code)
+{
+    if (code < 0 || code > 255) {
+        qnq_error("Chr: код байта вне диапазона 0..255");
+    }
+    qnq_text_chr[0] = (char)(unsigned char)code;
+    qnq_text_chr[1] = '\0';
+    return qnq_text_chr;
+}
+
+/* Substr: подстрока; start клампится в [0, len], длина — по остатку. */
+static QNQ_UNUSED const char *qnq_substr(const char *text, int start, int length)
+{
+    int len = (int)strlen(text);
+    int count = 0;
+
+    if (start < 0) {
+        start = 0;
+    }
+    if (start > len) {
+        start = len;
+    }
+    if (length < 0) {
+        length = 0;
+    }
+    if (length > len - start) {
+        length = len - start;
+    }
+    count = length;
+    if (count > QNQ_TEXT_SIZE - 1) {
+        count = QNQ_TEXT_SIZE - 1;
+    }
+    if (count > 0) {
+        memcpy(qnq_text_substr, text + start, (size_t)count);
+    }
+    qnq_text_substr[count] = '\0';
+    return qnq_text_substr;
+}
+
+/* IndexOf: позиция первого вхождения sub или -1. */
+static QNQ_UNUSED int qnq_index_of(const char *text, const char *sub)
+{
+    const char *found = strstr(text, sub);
+
+    if (found == NULL) {
+        return -1;
+    }
+    return (int)(found - text);
+}
+
+/* ParseInt: разбор целого (пробелы по краям, знак); не число — фатальная ошибка. */
+static QNQ_UNUSED int qnq_parse_int(const char *text)
+{
+    const char *begin = text;
+    char *end = NULL;
+    long long value = 0;
+
+    while (*begin == ' ' || *begin == '\t' || *begin == '\r' || *begin == '\n') {
+        begin++;
+    }
+    if (*begin == '\0') {
+        qnq_error("ParseInt: пустая строка вместо целого числа");
+    }
+    errno = 0;
+    value = strtoll(begin, &end, 10);
+    while (*end == ' ' || *end == '\t' || *end == '\r' || *end == '\n') {
+        end++;
+    }
+    if (end == begin || *end != '\0' || errno == ERANGE
+        || value < (long long)INT_MIN || value > (long long)INT_MAX) {
+        qnq_error("ParseInt: не удалось разобрать целое число");
+    }
+    return (int)value;
+}
+
+/* ToText: десятичное представление числа. */
+static QNQ_UNUSED const char *qnq_to_text(int value)
+{
+    snprintf(qnq_text_totext, sizeof(qnq_text_totext), "%d", value);
+    return qnq_text_totext;
+}
+
+/* ------------------------------------------------------------------ */
+/* Файлы и стандартный вывод                                           */
+/* ------------------------------------------------------------------ */
+
+static FILE *qnq_file_table[QNQ_FILE_COUNT];
+
+/* Проверка дескриптора: неверный/закрытый — фатальная ошибка. */
+static QNQ_UNUSED FILE *qnq_file(int fd, const char *operation)
+{
+    if (fd < 0 || fd >= QNQ_FILE_COUNT || qnq_file_table[fd] == NULL) {
+        fprintf(stderr, "ошибка: неверный дескриптор файла %d (%s)\n", fd, operation);
+        exit(1);
+    }
+    return qnq_file_table[fd];
+}
+
+/* Свободный слот таблицы файлов; нет места — фатальная ошибка. */
+static QNQ_UNUSED int qnq_file_slot(void)
+{
+    int slot = 0;
+
+    for (slot = 0; slot < QNQ_FILE_COUNT; slot++) {
+        if (qnq_file_table[slot] == NULL) {
+            return slot;
+        }
+    }
+    qnq_error("слишком много открытых файлов (максимум 16)");
+    return -1;
+}
+
+/* OpenRead: дескриптор файла для чтения. */
+static QNQ_UNUSED int qnq_open_read(const char *path)
+{
+    FILE *file = NULL;
+    int slot = qnq_file_slot();
+
+    file = fopen(path, "rb");
+    if (file == NULL) {
+        fprintf(stderr, "ошибка: не удалось открыть файл для чтения: \"%s\"\n", path);
+        exit(1);
+    }
+    qnq_file_table[slot] = file;
+    return slot;
+}
+
+/* OpenWrite: дескриптор файла для записи (перезапись). */
+static QNQ_UNUSED int qnq_open_write(const char *path)
+{
+    FILE *file = NULL;
+    int slot = qnq_file_slot();
+
+    file = fopen(path, "wb");
+    if (file == NULL) {
+        fprintf(stderr, "ошибка: не удалось открыть файл для записи: \"%s\"\n", path);
+        exit(1);
+    }
+    qnq_file_table[slot] = file;
+    return slot;
+}
+
+/* ReadLine: одна строка файла без \r\n; в конце файла — "". */
+static QNQ_UNUSED const char *qnq_read_line(int fd)
+{
+    FILE *file = qnq_file(fd, "ReadLine");
+    size_t len = 0;
+    int ch = 0;
+    int has_newline = 0;
+
+    qnq_text_readline[0] = '\0';
+    if (fgets(qnq_text_readline, QNQ_TEXT_SIZE, file) == NULL) {
+        return qnq_text_readline;
+    }
+    has_newline = (strchr(qnq_text_readline, '\n') != NULL);
+    if (!has_newline && !feof(file)) {
+        while ((ch = fgetc(file)) != '\n' && ch != EOF) {
+        }
+        fprintf(stderr, "предупреждение: строка \"ReadLine\" обрезана до %d символов\n",
+                QNQ_TEXT_SIZE - 1);
+    }
+    len = strlen(qnq_text_readline);
+    while (len > 0
+           && (qnq_text_readline[len - 1] == '\n' || qnq_text_readline[len - 1] == '\r')) {
+        qnq_text_readline[--len] = '\0';
+    }
+    return qnq_text_readline;
+}
+
+/* Eof: 1, если достигнут конец файла (с заглядыванием вперёд), иначе 0. */
+static QNQ_UNUSED int qnq_eof(int fd)
+{
+    FILE *file = qnq_file(fd, "Eof");
+    int ch = 0;
+
+    if (feof(file)) {
+        return 1;
+    }
+    ch = fgetc(file);
+    if (ch == EOF) {
+        return 1;
+    }
+    ungetc(ch, file);
+    return 0;
+}
+
+/* Write: записать строку без перевода строки. */
+static QNQ_UNUSED void qnq_write(int fd, const char *text)
+{
+    FILE *file = qnq_file(fd, "Write");
+
+    if (fputs(text, file) == EOF) {
+        qnq_error("не удалось записать в файл");
+    }
+}
+
+/* WriteLine: записать строку и \n. */
+static QNQ_UNUSED void qnq_write_line(int fd, const char *text)
+{
+    FILE *file = qnq_file(fd, "WriteLine");
+
+    if (fputs(text, file) == EOF || fputc('\n', file) == EOF) {
+        qnq_error("не удалось записать в файл");
+    }
+}
+
+/* Close: закрыть дескриптор (повторный/неверный — фатальная ошибка). */
+static QNQ_UNUSED void qnq_close(int fd)
+{
+    FILE *file = qnq_file(fd, "Close");
+
+    if (fclose(file) != 0) {
+        qnq_error("не удалось закрыть файл");
+    }
+    qnq_file_table[fd] = NULL;
+}
+
+/* WriteOut: stdout без перевода строки. */
+static QNQ_UNUSED void qnq_write_out(const char *text)
+{
+    if (fputs(text, stdout) == EOF) {
+        qnq_error("не удалось записать в стандартный вывод");
+    }
+}
+
+/* WriteOutLine: stdout с переводом строки. */
+static QNQ_UNUSED void qnq_write_out_line(const char *text)
+{
+    if (fputs(text, stdout) == EOF || fputc('\n', stdout) == EOF) {
+        qnq_error("не удалось записать в стандартный вывод");
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Ввод со стандартного ввода (Ask)                                    */
+/* ------------------------------------------------------------------ */
+
 /* Чтение одной строки ввода и разбор её как int (строка вычитывается целиком). */
 static QNQ_UNUSED void qnq_read_int(int *value)
 {
-    char line[256];
+    char line[QNQ_TEXT_SIZE];
     char *end = NULL;
     long long parsed = 0;
 
@@ -54,7 +337,7 @@ static QNQ_UNUSED void qnq_read_int(int *value)
 /* Чтение одной строки ввода и разбор её как double. */
 static QNQ_UNUSED void qnq_read_double(double *value)
 {
-    char line[256];
+    char line[QNQ_TEXT_SIZE];
     char *end = NULL;
     double parsed = 0.0;
 
@@ -78,8 +361,8 @@ static QNQ_UNUSED void qnq_read_double(double *value)
     *value = parsed;
 }
 
-/* Чтение строки целиком (без завершающих \r\n); пустая строка допустима. */
-static QNQ_UNUSED void qnq_read_line(char *dst, int dst_size)
+/* Чтение строки со stdin целиком (без завершающих \r\n); пустая строка допустима. */
+static QNQ_UNUSED void qnq_read_input_line(char *dst, int dst_size)
 {
     size_t len = 0;
     int ch = 0;
@@ -103,6 +386,10 @@ static QNQ_UNUSED void qnq_read_line(char *dst, int dst_size)
         dst[--len] = '\0';
     }
 }
+
+/* ------------------------------------------------------------------ */
+/* Строки-буферы, арифметика, индексы                                  */
+/* ------------------------------------------------------------------ */
 
 /* Форматирование строки в буфер с предупреждением при обрезке (не падение).
    name — человекочитаемое имя целевой переменной для диагностики. */

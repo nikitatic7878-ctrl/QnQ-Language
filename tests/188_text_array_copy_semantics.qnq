@@ -1,0 +1,11 @@
+Set text T[2]
+Set "aaa"; A
+SetTo; T{0} = A
+SetTo; T{1} = "bbb"
+SetTo; A = "zzz"
+Tell; T{0}
+Tell; T{1}
+If T{0} == "aaa"; do
+    Tell; "copy ok"
+If T{0} != T{1}; do
+    Tell; "compare ok"

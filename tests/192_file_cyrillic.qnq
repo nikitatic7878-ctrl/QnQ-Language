@@ -1,0 +1,9 @@
+Set Run; OpenWrite["qtest_192.txt"]; W
+Run; WriteLine[W, "привет, мир"]
+Run; Close[W]
+
+Set Run; OpenRead["qtest_192.txt"]; R
+Set Run; ReadLine[R]; L
+Tell; L
+Tell; Length; L
+Run; Close[R]

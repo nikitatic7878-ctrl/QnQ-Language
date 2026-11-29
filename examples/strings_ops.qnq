@@ -1,0 +1,48 @@
+# ============================================================
+#  strings_ops.qnq — строковые встроенные функции QnQ 2.1
+#  Демонстрирует: CharCode, Chr, Substr, IndexOf, ParseInt, ToText.
+#
+#  Важно: CharCode работает с БАЙТАМИ UTF-8, а не с символами.
+#  Для ASCII-текста (как здесь) байт и символ совпадают.
+#  Сборка и запуск:  python qnq_compiler.py examples/strings_ops.qnq --run
+# ============================================================
+
+Set "QnQ selfhost"; S
+Tell; "Строка: " + S
+Set Length; S; SLen
+Tell; "Длина в байтах: " + SLen
+
+# 1. CharCode — код байта по индексу (индекс вне строки даёт 0).
+Set Run; CharCode[S, 0]; First
+Tell; "CharCode[S, 0] = " + First + " (это код 'Q')"
+Set Run; CharCode[S, 100]; OutOfRange
+Tell; "CharCode[S, 100] = " + OutOfRange + " (индекс вне строки)"
+
+# 2. Chr — строка из одного байта по коду.
+Set Run; Chr[81]; Q
+Tell; "Chr[81] = " + Q
+Set Run; Chr[10]; NewLine
+Run; WriteOut["Chr[10] даёт перевод строки:" + NewLine]
+Run; WriteOutLine["...и эта строка началась заново."]
+
+# 3. Substr — подстрока: начало клампится в [0, len], длина — по остатку.
+Set Run; Substr[S, 4, 8]; Word
+Tell; "Substr[S, 4, 8] = " + Word
+Set Run; Substr[S, 100, 5]; Tail
+Tell; "Substr[S, 100, 5] = [" + Tail + "] (пустая строка)"
+
+# 4. IndexOf — первое вхождение подстроки или -1.
+Set Run; IndexOf[S, "self"]; Pos
+Tell; "IndexOf[S, \"self\"] = " + Pos
+Set Run; IndexOf[S, "nope"]; Missing
+Tell; "IndexOf[S, \"nope\"] = " + Missing
+
+# 5. ParseInt — разбор целого числа из строки (пробелы по краям и знак).
+Set Run; ParseInt["  -42 "]; Parsed
+Tell; "ParseInt[\"  -42 \"] = " + Parsed
+
+# 6. ToText — десятичное представление числа.
+Set Run; ToText[2025]; Year
+Tell; "ToText[2025] = " + Year
+Set Run; ToText[-7]; Neg
+Tell; "ToText[-7] = " + Neg

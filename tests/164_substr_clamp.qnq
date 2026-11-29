@@ -1,0 +1,5 @@
+Set "abcdef"; S
+Tell; "[" + Run; Substr[S, 10, 2] + "]"
+Tell; "[" + Run; Substr[S, -5, 3] + "]"
+Tell; "[" + Run; Substr[S, 4, 100] + "]"
+Tell; "[" + Run; Substr[S, 2, 0] + "]"

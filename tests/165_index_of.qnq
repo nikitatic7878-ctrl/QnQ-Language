@@ -1,0 +1,8 @@
+Set "hello world"; S
+Tell; Run; IndexOf[S, "hello"]
+Tell; Run; IndexOf[S, "world"]
+Tell; Run; IndexOf[S, "xyz"]
+Set "abab"; A
+Tell; Run; IndexOf[A, "ba"]
+Set "привет"; P
+Tell; Run; IndexOf[P, "вет"]

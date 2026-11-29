@@ -1,0 +1,3 @@
+Tell; "before"
+Run; Fail["тест провален"]
+Tell; "after"

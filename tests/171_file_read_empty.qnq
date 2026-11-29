@@ -1,0 +1,9 @@
+Set Run; OpenWrite["qtest_171.txt"]; W
+Run; Close[W]
+
+Set Run; OpenRead["qtest_171.txt"]; R
+Set Run; ReadLine[R]; L
+Tell; "[" + L + "]"
+Set Run; Eof[R]; E
+Tell; E
+Run; Close[R]

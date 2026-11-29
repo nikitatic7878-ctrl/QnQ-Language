@@ -1,0 +1,47 @@
+# ============================================================
+#  files.qnq — файловый ввод-вывод QnQ 2.1
+#  Демонстрирует: OpenWrite/WriteLine/Close, OpenRead/ReadLine/Eof,
+#  WriteOut/WriteOutLine и Length; для строки.
+#
+#  Программа создаёт файл qnq_demo.txt в ТЕКУЩЕМ каталоге и читает
+#  его обратно. Запускайте из временного каталога, если не хотите
+#  мусорить в проекте:
+#      cd %TEMP%
+#      python qnq_compiler.py files.qnq --run
+# ============================================================
+
+Set "qnq_demo.txt"; Path
+
+# ------------------------------------------------------------
+# 1. Запись нескольких строк в файл.
+# ------------------------------------------------------------
+Run; WriteOut["Пишем файл " + Path + "... "]
+Set Run; OpenWrite[Path]; Out
+Run; WriteLine[Out, "Первая строка файла"]
+Run; WriteLine[Out, "Вторая строка файла"]
+Run; WriteLine[Out, "Третья строка файла"]
+Run; Close[Out]
+Run; WriteOutLine["готово"]
+
+Tell; "Файл записан: " + Path
+
+# ------------------------------------------------------------
+# 2. Чтение файла обратно: построчно до конца файла (Eof).
+#    ReadLine возвращает строку без \r\n, в конце файла — "".
+# ------------------------------------------------------------
+Set Run; OpenRead[Path]; In
+Set 0; Lines
+Set 0; EofFlag
+Set ""; Line
+
+Repeat EofFlag == 0; do
+    SetTo; Line = Run; ReadLine[In]
+    SetTo; EofFlag = Run; Eof[In]
+    Set Length; Line; LineLen
+    If LineLen > 0; do
+        SetTo; Lines = Lines + 1
+        Tell; "Прочитано: " + Line
+Run; Close[In]
+
+Tell; "Всего непустых строк: " + Lines
+Tell; "Готово. Файл " + Path + " можно удалить вручную."

@@ -1,7 +1,8 @@
 # ============================================================
-#  arrays.qnq — массивы (тип list) в QnQ 2.0
+#  arrays.qnq — массивы (тип list) в QnQ 2.1
 #  Демонстрирует: литерал массива, индексы {}, Length;, изменение
-#  элемента, обход в Repeat и суммирование.
+#  элемента, обход в Repeat и суммирование; массивы заданного
+#  размера (number/decimal/text) и буферные text-массивы.
 #  Сборка и запуск:  python qnq_compiler.py examples/arrays.qnq --run
 # ============================================================
 
@@ -30,3 +31,30 @@ Repeat I < Count; do
     SetTo; Sum = Sum + Grades{I}
     SetTo; I = I + 1
 Tell; "Сумма элементов: " + Sum
+
+# ------------------------------------------------------------
+#  6. Массивы заданного размера (QnQ 2.1):
+#     Set number|decimal|text ИМЯ[размер];
+#     элементы инициализируются нулями / 0.0 / "".
+# ------------------------------------------------------------
+Set number Numbers[8];
+SetTo; I = 0
+Repeat I < 8; do
+    SetTo; Numbers{I} = I * I
+    SetTo; I = I + 1
+Set Length; Numbers; NSize
+Tell; "Numbers: элементов " + NSize + ", Numbers{5} = " + Numbers{5}
+
+Set decimal Deltas[3];
+SetTo; Deltas{0} = 0.5
+Tell; "Deltas{0} = " + Deltas{0}
+
+# text-массив — это N независимых буферов char[256]:
+# запись SetTo; копирует строку, а Length; ИМЯ{индекс} даёт длину.
+Set text Words[4];
+SetTo; Words{0} = "alpha"
+SetTo; Words{1} = "beta"
+Tell; "Words{0} = " + Words{0} + ", Words{1} = " + Words{1}
+Set Length; Words; WCount
+Set Length; Words{1}; WLen
+Tell; "Слов: " + WCount + ", длина Words{1} = " + WLen + " байт"

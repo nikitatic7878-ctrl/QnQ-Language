@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Модель типов QnQ 2.0 и записи таблицы символов.
+"""Модель типов QnQ 2.1 и записи таблицы символов.
 
 Внутренние имена типов остаются прежними (``int``/``double``/``str``/
 ``array``/``void``) — на них завязаны codegen и анализатор. Пользователю
@@ -10,6 +10,10 @@
     str    → text
     array  → number[3], decimal[], text[2]
     void   → void
+
+QnQ 2.1 добавляет в `Type` флаг ``buffered``: для ``text``-массивов он
+означает, что элементы — независимые буферы ``char[256]`` (а не указатели),
+поэтому запись элемента копирует строку (см. ``docs/v2.1-spec.md`` §2).
 
 Единственный источник пользовательских имён типов — :func:`type_name`;
 все диагностические сообщения обязаны использовать именно его, чтобы не
@@ -43,6 +47,7 @@ class Type:
     kind: str                              # 'int'|'double'|'str'|'void'|'array'|'unknown' (внутренние)
     elem: Optional["Type"] = None          # тип элемента для array
     size: Optional[int] = None             # размер массива (None — неизвестен)
+    buffered: bool = False                 # text-массив: элементы — char[256] (2.1)
 
     def is_array(self) -> bool:
         return self.kind == "array"
@@ -58,9 +63,14 @@ VOID = Type("void")
 UNKNOWN = Type("unknown")
 
 
-def array_of(elem: Type, size: Optional[int] = None) -> Type:
-    """Тип массива с заданным типом элемента и (необязательно) размером."""
-    return Type("array", elem=elem, size=size)
+def array_of(elem: Type, size: Optional[int] = None,
+             buffered: bool = False) -> Type:
+    """Тип массива: элемент, (необязательно) размер и признак буферных элементов.
+
+    ``buffered=True`` используется для ``text``-массивов QnQ 2.1: каждый
+    элемент — отдельный буфер ``char[256]``, запись копирует строку.
+    """
+    return Type("array", elem=elem, size=size, buffered=buffered)
 
 
 def is_numeric(t: Type) -> bool:

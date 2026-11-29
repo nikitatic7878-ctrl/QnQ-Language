@@ -1,0 +1,3 @@
+Set "not a number"; S
+Tell; "before"
+Tell; Run; ParseInt[S]

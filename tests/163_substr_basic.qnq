@@ -1,0 +1,7 @@
+Set "abcdef"; S
+Tell; Run; Substr[S, 2, 3]
+Tell; Run; Substr[S, 0, 6]
+Set Run; Substr[S, 1, 2]; T
+Tell; T
+Set "привет"; P
+Tell; Run; Substr[P, 0, 4]

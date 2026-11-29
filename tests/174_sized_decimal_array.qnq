@@ -1,0 +1,5 @@
+Set decimal D[3]
+Tell; D{0}
+SetTo; D{1} = 2.5
+Tell; D{1}
+Tell; Length; D

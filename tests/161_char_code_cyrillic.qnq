@@ -1,0 +1,7 @@
+Set "Ё"; S
+Tell; Run; CharCode[S, 0]
+Tell; Run; CharCode[S, 1]
+Set "привет"; P
+Tell; Run; CharCode[P, 0]
+Tell; Run; CharCode[P, 1]
+Tell; Length; S

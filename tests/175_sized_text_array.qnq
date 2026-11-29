@@ -1,0 +1,8 @@
+Set text S[3]
+Tell; "[" + S{0} + "]"
+SetTo; S{0} = "hello"
+SetTo; S{2} = "world"
+Tell; S{0}
+Tell; S{2}
+Tell; Length; S
+Tell; Length; S{2}

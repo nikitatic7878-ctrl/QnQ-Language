@@ -16,7 +16,7 @@
 Публичный интерфейс: ``QNQ_VERSION``.
 """
 
-QNQ_VERSION = "2.0"
+QNQ_VERSION = "2.1"
 QNQ_NAME = "QnQ"
 
 __all__ = ["QNQ_VERSION", "QNQ_NAME"]

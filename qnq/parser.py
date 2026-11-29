@@ -7,10 +7,11 @@
 ``Loop`` для цикла, ``Len`` для длины), поэтому анализатор и генератор
 кода работают без изменений.
 
-Грамматика уровня строк QnQ 2.0::
+Грамматика уровня строк QnQ 2.0 (QnQ 2.1 добавляет формы ниже)::
 
     Set <выражение>; ИМЯ
     Set ТЕГ[эл1, эл2, ...]; ИМЯ
+    Set number|decimal|text ИМЯ[<размер>]     # QnQ 2.1: массив заданного размера
     SetTo; ИМЯ = <выражение>
     SetTo; ИМЯ {<индекс>} = <выражение>
     Tell; <выражение>
@@ -25,9 +26,17 @@
     Repeat <условие>; do
     Connect; "файл.qnq"            # сюда не доходит: обрабатывается load()
 
+В QnQ 2.1 дополнительно ``Length; ИМЯ{индекс}`` (длина строки в элементе
+массива) и встроенные функции (``CharCode``, ``Substr``, ``WriteLine`` и
+др.) — последние парсятся как обычные ``Call``/``RunStmt``, их разрешает
+анализатор.
+
 Объявление ``Set`` отделяет имя от выражения **последней** точкой с
 запятой верхнего уровня (вне строк и ``()``/``[]``/``{}``). В конце
-инструкции допускается ещё одна ``;``. Аннотации типов — ``number``,
+инструкции допускается ещё одна ``;``. Массив заданного размера
+распознаётся по первому слову после ``Set``: ``number``, ``decimal`` или
+``text`` (тогда дальше обязательны ``ИМЯ[размер]``); иначе — литерал
+массива/обычное выражение. Аннотации типов — ``number``,
 ``decimal``, ``text``, ``list``; во внутреннем AST они хранятся как
 ``int``/``double``/``str``/``Array`` по контракту §9 v1.1.
 
@@ -168,6 +177,13 @@ _LEGACY_LEN_EXPR = ('устаревший синтаксис QnQ 1.x: длина
 _ARRAY_LITERAL_RE = re.compile(
     r"^([A-Za-z_][A-Za-z0-9_]*)\s*\[(.*)\]\s*$", re.DOTALL
 )
+
+# QnQ 2.1: массив заданного размера — первое слово после Set это имя типа.
+_SIZED_DECL_RE = re.compile(
+    r"^(number|decimal|text)\s+([A-Za-z_][A-Za-z0-9_]*)\s*\[\s*(.*?)\s*\]$"
+)
+_SIZED_START_RE = re.compile(r"^(number|decimal|text)\b")
+_SIZE_LITERAL_RE = re.compile(r"^[0-9]+$")
 
 _PARAM_RE = re.compile(
     r"^([A-Za-z_][A-Za-z0-9_]*)(?:\s+as\s+([A-Za-z_][A-Za-z0-9_]*))?$"
@@ -551,12 +567,27 @@ def _parse_primary(st: _TokenStream) -> Expr:
         if token.value == "Run" and next_token.kind == OP \
                 and next_token.value == ":":
             raise QnQError(_LEGACY_RUN_EXPR, token.file, token.line)
-        # Length; ИМЯ — длина строки/массива (2.0).
+        # Length; ИМЯ — длина строки/массива (2.0); Length; ИМЯ{индекс} — 2.1.
         if token.value == "Length" and next_token.kind == OP \
                 and next_token.value == ";":
             st.advance()
             name_token = st.expect(NAME, 'после "Length;" ожидалось имя переменной')
-            return Len(name=name_token.value, file=token.file, line=token.line)
+            index: Optional[Expr] = None
+            if st.peek().kind == LBRACE:
+                st.advance()
+                if st.peek().kind == RBRACE:
+                    brace_token = st.peek()
+                    raise QnQError("пустой индекс массива",
+                                   brace_token.file, brace_token.line)
+                index = _parse_expression(st)
+                st.expect(RBRACE, 'ожидалась закрывающая "}" индекса')
+                if st.peek().kind == LBRACE:
+                    extra = st.peek()
+                    raise QnQError(
+                        "индексация допускается только на одну глубину",
+                        extra.file, extra.line)
+            return Len(name=name_token.value, index=index,
+                       file=token.file, line=token.line)
         # Устаревшая длина QnQ 1.x: Len; ИМЯ
         if token.value == "Len" and next_token.kind == OP \
                 and next_token.value == ";":
@@ -637,12 +668,51 @@ def _require_expression(text: str, file: str, line: int, keyword: str) -> Expr:
     return parse_expression(stripped, file, line)
 
 
+def _parse_sized_decl(match: re.Match, file: str, line: int) -> Local:
+    """Разобрать ``Set number|decimal|text ИМЯ[<размер>]`` (QnQ 2.1)."""
+
+    elem_keyword = match.group(1)
+    name = match.group(2)
+    size_text = match.group(3).strip()
+    if not size_text:
+        raise QnQError(
+            "в объявлении массива с размером не указан размер: "
+            'ожидается "Set number|decimal|text ИМЯ[размер]"',
+            file, line,
+        )
+    if not _SIZE_LITERAL_RE.match(size_text):
+        raise QnQError(
+            f'размер массива должен быть целым числом > 0, получено "{size_text}"',
+            file, line,
+        )
+    declared_size = int(size_text)
+    if declared_size <= 0:
+        raise QnQError(
+            "размер массива должен быть целым числом > 0 (получено 0)",
+            file, line,
+        )
+    return Local(name=name, expr=None, elements=None, tag=None,
+                 elem_keyword=elem_keyword, declared_size=declared_size,
+                 file=file, line=line)
+
+
 def _parse_set_decl(match: re.Match, file: str, line: int) -> Local:
-    """Разобрать ``Set <выражение>; ИМЯ`` или ``Set ТЕГ[...]; ИМЯ``."""
+    """Разобрать объявление ``Set`` (2.0) или массив размера (2.1)."""
 
     body = match.group(1).strip()
     if not body:
         raise QnQError("в объявлении Set отсутствует выражение", file, line)
+
+    # QnQ 2.1: первое слово после Set — имя типа => массив заданного размера.
+    sized_match = _SIZED_DECL_RE.match(body)
+    if sized_match is not None:
+        return _parse_sized_decl(sized_match, file, line)
+    if _SIZED_START_RE.match(body):
+        raise QnQError(
+            "в объявлении массива с размером ожидалась форма "
+            '"Set number|decimal|text ИМЯ[размер]"',
+            file, line,
+        )
 
     semi = _find_last_top_level_semicolon(body)
     if semi < 0:

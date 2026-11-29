@@ -1,0 +1,8 @@
+Set "42"; S
+Tell; Run; ParseInt[S]
+Set "  -17  "; N
+Tell; Run; ParseInt[N]
+Set "+5"; P
+Tell; Run; ParseInt[P]
+Set "\t 8 "; T
+Tell; Run; ParseInt[T]

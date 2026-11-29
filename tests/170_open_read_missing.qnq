@@ -1,0 +1,2 @@
+Set Run; OpenRead["qtest_170_missing.txt"]; R
+Tell; R

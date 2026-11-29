@@ -1,0 +1,15 @@
+# демонстрационная программа для selfhost/qnqc.qnq
+# Поддерживаемое подмножество: Tell;, Set ...; Имя, SetTo; Имя = ...
+# (number-выражения и text-литералы/переменные).
+
+Tell; "Привет из self-hosted QnQ!"
+Set 5; X
+SetTo; X = X * 2 + 1
+Tell; X
+
+Set "текстовая строка"; S
+Tell; S
+
+Set 40 + 2; Answer
+Tell; Answer
+Tell; 6 * 7
