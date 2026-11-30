@@ -923,6 +923,12 @@ python perfix/build.py perfix/examples/report.qnq --name Report --gui --zig <п�
 
 Результат — каталог `build/perfix/<id>/` с `App.elf`, `APP.MANIFEST` и `icon.bmp`, который копируется на диск Perfix в `/apps/<id>/`.
 
+В комплекте — **QnQ Versyx One**, оконный редактор исходников QnQ для PDesk: набор текста, навигация, сохранение в UTF-8, `Ctrl+S`/`Ctrl+R`/`Ctrl+Q`, автоматическое создание `/apps/versyx`:
+
+```bash
+python perfix/build.py --editor --zig <путь-к-zig>
+```
+
 > ⚠️ **Это прототип, а не часть релиза QnQ 2.1.** Приложение **не запускалось в живой Perfix** (в окружении разработки нет возможности загрузить ОС): проверена структурная валидность ELF по правилам загрузчика `kernel/src/exec.rs` и рантайм на host-моках; интеграция на реальной машине — впереди. Ограничения, отладка и FAQ — в [`perfix/README.md`](perfix/README.md).
 
 ---
