@@ -8,6 +8,12 @@ __pycache__/
 /examples/*.c
 /tests/_artifacts/
 
+# Perfix: локальный checkout, скачанный Zig и результаты сборки приложений
+/_perfix_ref/
+/_artifacts/
+/build/
+/perfix/tests/_work/
+
 # Редакторы
 .vscode/
 .idea/

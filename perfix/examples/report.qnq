@@ -1,0 +1,40 @@
+# ============================================================
+#  report.qnq — GUI-приложение PDesk
+#
+#  Сборка:  python perfix/build.py perfix/examples/report.qnq --name Report --gui
+#  Запуск:  иконка Report в доке PDesk (после перезагрузки PDesk)
+#
+#  Как это работает: порт QnQ забирает stdout программы и после
+#  завершения main() рисует текст в окне PDesk (шрифт 8x16, CP866).
+#  Ask; в GUI-режиме пока не поддерживается — вводу нужна консоль.
+# ============================================================
+
+Tell; "QnQ на Perfix — демонстрационный отчёт"
+Tell; "=========================================="
+Tell; ""
+Tell; "Таблица квадратов:"
+
+Set 1; I
+Repeat I <= 12; do
+    Tell; I + " x " + I + " = " + I * I
+    SetTo; I = I + 1
+
+Tell; ""
+Tell; "Чётные числа таблицы:"
+Set 1; J
+Repeat J <= 12; do
+    If J % 2 == 0; do
+        Tell; "  чётное: " + J
+    SetTo; J = J + 1
+
+Tell; ""
+Tell; "Арифметика с decimal:"
+Set 2.5; Price
+Set 4; Amount
+Tell; "  цена:   " + Price
+Tell; "  штук:   " + Amount
+Tell; "  итого:  " + Price * Amount
+Tell; ""
+Tell; "Отчёт построен программой на QnQ 2.1,"
+Tell; "скомпилированной в i686 ELF для Perfix."
+Tell; "Закройте окно или нажмите Esc."

@@ -23,8 +23,9 @@
 9. [Ограничения](#-ограничения)
 10. [Структура проекта](#-структура-проекта)
 11. [VS Code и Code Runner](#-vs-code-и-code-runner)
-12. [Диагностика](#-диагностика)
-13. [План развития](#-план-развития)
+12. [Perfix: экспериментальный порт](#-perfix-экспериментальный-порт)
+13. [Диагностика](#-диагностика)
+14. [План развития](#-план-развития)
 
 ---
 
@@ -857,6 +858,12 @@ QnQ/
 │   ├── build_and_run.ps1  # автосборка + прогон + gcc + запуск демо
 │   └── README.md          # подмножество MVP, ограничения, bootstrap-план
 ├── QnQ-Lang-Ext/          # локальное расширение VS Code (подсветка, 2.1.0)
+├── perfix/                # экспериментальный target-порт QnQ → Perfix (не в релизе)
+│   ├── README.md          # как устроен порт, быстрый старт, ограничения, отладка
+│   ├── build.py           # сборка QnQ → i686 freestanding ELF + пакет /apps/<id>/
+│   ├── qnq_perfix.c       # freestanding-рантайм: syscalls, malloc, PDesk, UTF-8→CP866
+│   ├── qnq_perfix_gui.c   # GUI-режим PDesk: Tell; → текст в окне
+│   └── examples/          # hello.qnq (консоль), calculator.qnq (консоль), report.qnq (GUI)
 ├── tests/                 # регрессионные тесты + run_tests.ps1
 ├── docs/
 │   ├── v2.0-spec.md       # спецификация синтаксиса 2.0
@@ -895,6 +902,28 @@ QnQ/
 ```
 
 3. Откройте любой `.qnq`-файл и нажмите **▶ (Run Code)** в правом верхнем углу.
+
+---
+
+## 🧪 Perfix: экспериментальный порт
+
+В [`perfix/`](perfix) лежит **экспериментальный target-порт QnQ → [Perfix](https://github.com/SypherOne-WAIC/perfix)** — учебной ОС на Rust. Тот же язык QnQ 2.1 и тот же компилятор, но сборка идёт не в `gcc`-бинарник, а в **статический i686 freestanding ELF** через `zig cc`; собственный рантайм переводит `printf`/`write`/`malloc` и т.п. в системные вызовы Perfix и PDesk. Язык при этом не менялся.
+
+Два режима:
+
+* **консоль** — `Tell;` и `Ask;` работают через stdin/stdout Perfix (pterm/оболочка);
+* **GUI PDesk** — текст, напечатанный через `Tell;`, показывается в настоящем окне PDesk (ввод в GUI недоступен).
+
+Сборка консольного и GUI-примера (нужны Python 3.9+, Zig 0.17.x и исходники Perfix — `plibc/include` + `plibc/csrc/libc.c`):
+
+```bash
+python perfix/build.py perfix/examples/hello.qnq --name Hello --zig <путь-к-zig>
+python perfix/build.py perfix/examples/report.qnq --name Report --gui --zig <путь-к-zig>
+```
+
+Результат — каталог `build/perfix/<id>/` с `App.elf`, `APP.MANIFEST` и `icon.bmp`, который копируется на диск Perfix в `/apps/<id>/`.
+
+> ⚠️ **Это прототип, а не часть релиза QnQ 2.1.** Приложение **не запускалось в живой Perfix** (в окружении разработки нет возможности загрузить ОС): проверена структурная валидность ELF по правилам загрузчика `kernel/src/exec.rs` и рантайм на host-моках; интеграция на реальной машине — впереди. Ограничения, отладка и FAQ — в [`perfix/README.md`](perfix/README.md).
 
 ---
 
