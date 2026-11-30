@@ -19,10 +19,11 @@
 4. [Быстрый старт](#-быстрый-старт)
 5. [Соответствие возможностей QnQ и Perfix](#-соответствие-возможностей-qnq-и-perfix)
 6. [QnQ Versyx One — редактор QnQ](#-qnq-versyx-one--редактор-qnq-для-perfix)
-7. [Ограничения](#-ограничения)
-8. [Отладка](#-отладка)
-9. [FAQ](#-faq)
-10. [Ссылки](#-ссылки)
+7. [Готовый диск с QnQ](#-готовый-диск-с-qnq)
+8. [Ограничения](#-ограничения)
+9. [Отладка](#-отладка)
+10. [FAQ](#-faq)
+11. [Ссылки](#-ссылки)
 
 ---
 
@@ -293,6 +294,47 @@ VersyxOne /apps/hello/hello.qnq
 Ограничения редактора: нет подсветки синтаксиса, поиска, файлового диалога
 и буфера обмена, одна вкладка, 32 КБ на файл; расширенные символы вне
 ASCII/кириллицы сохраняются как `?` (так же, как в консольном выводе порта).
+
+---
+
+## 💾 Готовый диск с QnQ
+
+Чтобы не собирать всё руками, в [`perfix/disk/`](disk) лежит готовый
+ext4-образ [`qnq-apps.img.zip`](disk/qnq-apps.img.zip) (64 МБ, ~265 КБ в zip):
+MBR + ext4-раздел, внутри `/apps/{hello,calculator,report,versyx}` с уже
+собранными ELF, манифестами и иконками. Контрольная сумма —
+[`perfix/disk/SHA256SUMS.txt`](disk/SHA256SUMS.txt).
+
+```bash
+unzip perfix/disk/qnq-apps.img.zip
+qemu-system-i386 -m 128 -cdrom perfix-min.iso \
+  -drive file=qnq-apps.img,format=raw,if=ide,index=0 -boot order=d
+```
+
+В Perfix — **сначала раздел, потом PDesk**, иначе иконок не будет:
+
+```
+exit
+cdpart a1
+guinit
+```
+
+В доке появятся иконки `Q` (Hello), `Report`, `Calculator` и оранжевая **`V`**
+(QnQ Versyx One). Консольные программы запускаются только с префиксом
+`/dsk/a1/`:
+
+```
+exec /dsk/a1/apps/hello/Hello.elf
+exec /dsk/a1/apps/calculator/Calculator.elf
+```
+
+Путь `/apps/...` в `exec` не работает (оболочка ищет файл на системном
+разделе), хотя `ls /apps`, `cat` и `cp` с ним работают.
+
+Готовые лаунчеры: [`perfix/run-perfix.sh`](run-perfix.sh) и
+[`perfix/run-perfix.cmd`](run-perfix.cmd) — кладут ISO и образ рядом с собой.
+Пересобрать образ: `bash perfix/disk/build-disk.sh` (нужны `parted`,
+`e2fsprogs`, loop-устройство). Подробности — [`perfix/disk/README.md`](disk/README.md).
 
 ---
 
