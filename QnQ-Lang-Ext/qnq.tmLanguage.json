@@ -10,7 +10,11 @@
         },
         {
             "name": "keyword.control.qnq",
-            "match": "\\b(Set|SetTo|Tell|Ask|func|for|do|If|OrIf|Or|Repeat|Return|Connect|Length|Run|as|number|decimal|text|list)\\b"
+            "match": "\\b(Set|SetTo|Tell|Ask|func|for|do|If|OrIf|Or|Repeat|Break|Continue|Return|Connect|Length|Run|as|number|decimal|text|list)\\b"
+        },
+        {
+            "name": "keyword.operator.logical.qnq",
+            "match": "&&|\\|\\||!(?!=)"
         },
         {
             "comment": "Sized array declaration: Set number|decimal|text NAME[",
@@ -22,9 +26,9 @@
             }
         },
         {
-            "comment": "Built-in functions of QnQ 2.1 (strings, files, stdout, Fail)",
+            "comment": "Built-in functions of QnQ 2.1/2.2 (strings, files, args, stdout, Fail)",
             "name": "support.function.builtin.qnq",
-            "match": "\\b(CharCode|Chr|Substr|IndexOf|ParseInt|ToText|OpenRead|OpenWrite|ReadLine|Eof|Write|WriteLine|Close|WriteOut|WriteOutLine|Fail)\\b"
+            "match": "\\b(CharCode|Chr|Substr|IndexOf|ParseInt|ToText|Trim|Replace|StartsWith|EndsWith|ToLower|ToUpper|ParseDecimal|OpenRead|OpenWrite|OpenAppend|ReadLine|ReadAll|Eof|Seek|FileSize|Exists|Write|WriteLine|Close|WriteOut|WriteOutLine|Fail|ArgCount|Arg|Exit)\\b"
         },
         {
             "name": "constant.numeric.qnq",

@@ -1,0 +1,9 @@
+Tell; !0
+Tell; !5
+Tell; !(1 == 2)
+Tell; !(1 == 1)
+Tell; !!7
+Set 0; X
+Tell; !X
+Set 3; Y
+Tell; !Y

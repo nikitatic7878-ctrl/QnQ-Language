@@ -20,8 +20,9 @@
 #ifndef QNQ_PERFIX_H
 #define QNQ_PERFIX_H
 
-/* C entry point of the QnQ program (generated file). */
-int main(void);
+/* C entry point of the QnQ program (generated file).  QnQ 2.2 programs use
+ * argc/argv (ArgCount/Arg); plain C tools may still define main(void). */
+int main(int argc, char **argv);
 
 #ifdef QNQ_PERFIX_GUI
 void qnq_gui_init(void);

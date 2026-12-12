@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""QnQ 2.1 — компилятор языка QnQ в C.
+"""QnQ 2.2 — компилятор языка QnQ в C.
 
 Запуск:
 
@@ -53,7 +53,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=os.path.basename(__file__),
         description=(
-            "QnQ 2.1 — облегчённый статически типизируемый язык, "
+            "QnQ 2.2 — облегчённый статически типизируемый язык, "
             "транслируемый в C. Читает .qnq, генерирует .c и по флагам "
             "собирает .exe."
         ),

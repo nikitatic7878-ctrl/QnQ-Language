@@ -1,0 +1,6 @@
+Set " 3.5 "; S
+Tell; Run; ParseDecimal[S]
+Set "-2.25"; N
+Tell; Run; ParseDecimal[N]
+Set "4"; I
+Tell; Run; ParseDecimal[I]

@@ -1,0 +1,16 @@
+Set Run; OpenWrite["qtest_224.txt"]; W
+Run; WriteLine[W, "one"]
+Run; Close[W]
+
+Set Run; OpenAppend["qtest_224.txt"]; A
+Run; WriteLine[A, "two"]
+Run; Close[A]
+
+Set Run; OpenRead["qtest_224.txt"]; R
+Set Run; ReadLine[R]; L1
+Set Run; ReadLine[R]; L2
+Set Run; ReadLine[R]; L3
+Run; Close[R]
+Tell; L1
+Tell; L2
+Tell; "[" + L3 + "]"

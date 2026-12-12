@@ -1,0 +1,6 @@
+Set 0; I
+Repeat I < 10; do
+    If I == 3; do
+        Break;
+    Tell; I
+    SetTo; I = I + 1

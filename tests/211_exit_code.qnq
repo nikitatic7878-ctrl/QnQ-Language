@@ -1,0 +1,3 @@
+Tell; "before"
+Run; Exit[7]
+Tell; "after"

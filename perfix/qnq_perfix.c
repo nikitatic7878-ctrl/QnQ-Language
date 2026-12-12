@@ -560,15 +560,26 @@ int pdesk_screen_height(void)
 /* Entry point                                                        */
 /* ------------------------------------------------------------------ */
 
+/* Command line, available to QnQ 2.2 programs (ArgCount/Arg) and to plain-C
+ * tools built with this runtime. */
+int qnq_argc;
+char **qnq_argv;
+
+#ifndef QNQ_PERFIX_HOST
 void _start(void)
 {
+    unsigned int stack;
     int code;
+
+    __asm__ volatile ("movl %%esp, %0" : "=r"(stack));
+    qnq_argc = *(int *)stack;
+    qnq_argv = (char **)(stack + 4);
 
 #ifdef QNQ_PERFIX_GUI
     qnq_gui_init();
 #endif
 
-    code = main();
+    code = main(qnq_argc, qnq_argv);
 
 #ifdef QNQ_PERFIX_GUI
     code = qnq_gui_finish(code);
@@ -576,3 +587,4 @@ void _start(void)
 
     _exit(code);
 }
+#endif

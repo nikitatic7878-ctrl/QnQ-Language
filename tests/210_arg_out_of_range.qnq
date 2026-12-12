@@ -1,0 +1,5 @@
+Set Run; Arg[0]; P
+Set Length; P; N
+If N > 0; do
+    Tell; "arg0 ok"
+Tell; "[" + Run; Arg[9] + "]"

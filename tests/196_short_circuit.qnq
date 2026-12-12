@@ -1,0 +1,13 @@
+Set 0; G
+func Bump[]; for
+    SetTo; G = G + 1
+    Return; 1
+
+Tell; 0 && Run; Bump[]
+Tell; G
+Tell; 1 || Run; Bump[]
+Tell; G
+Tell; 1 && Run; Bump[]
+Tell; G
+Tell; 0 || Run; Bump[]
+Tell; G

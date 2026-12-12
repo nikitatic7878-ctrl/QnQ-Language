@@ -1,0 +1,4 @@
+Tell; Run; Exists["qtest_226_missing.txt"]
+Set Run; OpenWrite["qtest_226.txt"]; W
+Run; Close[W]
+Tell; Run; Exists["qtest_226.txt"]

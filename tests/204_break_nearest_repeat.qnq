@@ -1,0 +1,11 @@
+Set 0; I
+Set 0; Hits
+Repeat I < 3; do
+    SetTo; I = I + 1
+    Set 0; J
+    Repeat J < 5; do
+        SetTo; J = J + 1
+        If J == 2; do
+            Break;
+        SetTo; Hits = Hits + 1
+    Tell; Hits

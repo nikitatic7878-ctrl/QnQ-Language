@@ -1,4 +1,4 @@
-﻿# QnQ 2.1 - регрессионный раннер (PowerShell 5+, без внешних зависимостей)
+﻿# QnQ 2.2 - регрессионный раннер (PowerShell 5+, без внешних зависимостей)
 #
 # Запуск из любой папки:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1
@@ -11,7 +11,8 @@
 #   <имя>.expect_run_error- программа обязана упасть (exit != 0), в stderr - все подстроки;
 #   <имя>.expect_warn     - в stderr компилятора ИЛИ программы должны быть эти подстроки;
 #   <имя>.expect_exit     - ожидаемый код возврата программы (для .expected-тестов);
-#   <имя>.stdin           - stdin программы (иначе пустой ввод).
+#   <имя>.stdin           - stdin программы (иначе пустой ввод);
+#   <имя>.args            - аргументы программы, по одному на строку.
 # Артефакты (.c/.exe/логи) складываются в tests\_artifacts (игнорируется).
 
 $ErrorActionPreference = 'Continue'
@@ -107,11 +108,11 @@ $verCode = Invoke-Cmd ('"' + $python + '" "' + $compiler + '" --version > "' + $
 $verStdout = Read-Text $verOut
 $verStderr = Read-Text $verErr
 Write-Host ("Компилятор: {0}" -f (Get-FirstLine ($verStdout + "`n" + $verStderr)))
-if ($verCode -eq 0 -and $verStdout.Contains('QnQ 2.1')) {
+if ($verCode -eq 0 -and $verStdout.Contains('QnQ 2.2')) {
     $ok++
     Write-Host 'OK cli_version'
 } else {
-    Add-Fail 'cli_version' ("--version не печатает QnQ 2.1 (exit {0})" -f $verCode) '' (Get-FirstLine ($verStdout + "`n" + $verStderr))
+    Add-Fail 'cli_version' ("--version не печатает QnQ 2.2 (exit {0})" -f $verCode) '' (Get-FirstLine ($verStdout + "`n" + $verStderr))
 }
 
 # 2) несуществующий файл: exit 1, без traceback
@@ -212,7 +213,16 @@ foreach ($qnq in $qnqFiles) {
                 if (-not (Test-Path -LiteralPath $stdinPath)) { $stdinPath = $emptyIn }
                 $runOut = Join-Path $artifacts ($name + '.run.out')
                 $runErr = Join-Path $artifacts ($name + '.run.err')
-                $runCmd = 'cd /d "' + $workDir + '" && "' + $exe + '" < "' + $stdinPath + '" > "' + $runOut + '" 2> "' + $runErr + '"'
+                # Аргументы программы: по одному на строку в <имя>.args
+                $argText = ''
+                $argsFile = $base + '.args'
+                if (Test-Path -LiteralPath $argsFile) {
+                    foreach ($argLine in @(Get-Content -LiteralPath $argsFile -Encoding UTF8)) {
+                        if ([string]::IsNullOrEmpty($argLine)) { continue }
+                        $argText += ' "' + ($argLine -replace '"', '\"') + '"'
+                    }
+                }
+                $runCmd = 'cd /d "' + $workDir + '" && "' + $exe + '"' + $argText + ' < "' + $stdinPath + '" > "' + $runOut + '" 2> "' + $runErr + '"'
 
                 $expectRunErrorFile = $base + '.expect_run_error'
                 $expectExitFile = $base + '.expect_exit'

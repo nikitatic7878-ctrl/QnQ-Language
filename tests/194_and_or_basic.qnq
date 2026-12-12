@@ -1,0 +1,7 @@
+Tell; 1 && 1
+Tell; 1 && 0
+Tell; 0 && 1
+Tell; 0 || 1
+Tell; 0 || 0
+Tell; 5 && 7
+Tell; 5 || 7

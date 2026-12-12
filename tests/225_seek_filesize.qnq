@@ -1,0 +1,11 @@
+Set Run; OpenWrite["qtest_225.txt"]; W
+Run; Write[W, "0123456789"]
+Run; Close[W]
+
+Set Run; OpenRead["qtest_225.txt"]; R
+Tell; Run; FileSize[R]
+Tell; Run; Seek[R, 5]
+Set Run; ReadLine[R]; L
+Tell; L
+Tell; Run; FileSize[R]
+Run; Close[R]

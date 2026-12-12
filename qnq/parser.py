@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Парсер QnQ 2.0: облегчённый синтаксис, блоки по отступам, AST.
+"""Парсер QnQ 2.2: синтаксис 2.0/2.1, блоки по отступам, AST.
 
 Внутренние контракты §9 спецификации v1.1 не меняются: парсер по-прежнему
 строит те же узлы :mod:`qnq.ast` (``Local`` для объявления, ``Set`` для
@@ -24,7 +24,17 @@
     OrIf <условие>; do
     Or; do
     Repeat <условие>; do
+    Break;                         # QnQ 2.2: только внутри Repeat
+    Continue;                      # QnQ 2.2: только внутри Repeat
     Connect; "файл.qnq"            # сюда не доходит: обрабатывается load()
+
+В QnQ 2.2 добавлены логические операторы. Приоритет (слабее → сильнее)::
+
+    ||   &&   !   сравнения   + -   * / %   унарные + -   индексы/вызовы
+
+Унарное ``!`` применяется к сравнению целиком: ``!A == B`` — это
+``!(A == B)``. ``Break;``/``Continue;`` — инструкции без выражения;
+допустимость (только в теле ``Repeat``) проверяет анализатор.
 
 В QnQ 2.1 дополнительно ``Length; ИМЯ{индекс}`` (длина строки в элементе
 массива) и встроенные функции (``CharCode``, ``Substr``, ``WriteLine`` и
@@ -65,7 +75,9 @@ except ImportError:  # pragma: no cover - запуск файла как отд�
 
 from .ast import (
     Binary,
+    Break,
     Call,
+    Continue,
     DoubleLit,
     Expr,
     Func,
@@ -111,10 +123,13 @@ __all__ = ["parse", "parse_expression"]
 # Один таб = 4 пробела (§2 v1.1).
 _TAB_WIDTH = 4
 
-# Приоритеты/наборы операторов (§3 v1.1).
+# Приоритеты/наборы операторов (§3 v1.1, §1 v2.2).
 _CMP_OPS = ("==", "!=", "<", "<=", ">", ">=")
 _ADD_OPS = ("+", "-")
 _MUL_OPS = ("*", "/", "%")
+_AND_OPS = ("&&",)
+_OR_OPS = ("||",)
+_NOT_OPS = ("!",)
 
 # Аннотации 2.0 -> внутренние имена типов (контракт ast §9 v1.1).
 _ANNOTATIONS = {
@@ -145,6 +160,8 @@ _SETTO_RE = re.compile(r"^SetTo\s*;\s*(.*)$")
 _TELL_RE = re.compile(r"^Tell\s*;\s*(.*)$")
 _ASK_RE = re.compile(r"^Ask\s*;\s*(.*)$")
 _RETURN_RE = re.compile(r"^Return\s*;\s*(.*)$")
+_BREAK_RE = re.compile(r"^Break\s*;$")
+_CONTINUE_RE = re.compile(r"^Continue\s*;$")
 _RUN_STMT_RE = re.compile(r"^Run\s*;\s*(.*)$")
 _CONNECT_RE = re.compile(r"^Connect\s*;\s*(.*)$")
 
@@ -201,14 +218,16 @@ _KEYWORDS = {
     "Tell",
     "Ask",
     "Return",
+    "Break",
+    "Continue",
     "Run",
     "Connect",
     "Length",
 }
 
-# Особый случай: «Return;» — форма, которая сама кончается на «;» и не
-# должна терять её при снятии необязательной завершающей «;».
-_BARE_RETURN_RE = re.compile(r"^Return\s*;$")
+# Формы, которые сами кончаются на «;» и не должны терять её при снятии
+# необязательной завершающей «;» (§2 v2.2: Break;/Continue; — части формы).
+_BARE_STMT_RE = re.compile(r"^(?:Return|Break|Continue)\s*;$")
 
 # Порядок важен: SetTo; раньше Set; OrIf раньше Or.
 _CLASSIFIERS = (
@@ -222,6 +241,8 @@ _CLASSIFIERS = (
     ("tell", _TELL_RE),
     ("ask", _ASK_RE),
     ("return", _RETURN_RE),
+    ("break", _BREAK_RE),
+    ("continue", _CONTINUE_RE),
     ("run", _RUN_STMT_RE),
     ("connect", _CONNECT_RE),
 )
@@ -280,15 +301,15 @@ def _classify(content: str, file: str, line: int) -> Tuple[str, Optional[re.Matc
 def _strip_line_trailing_semicolon(content: str) -> str:
     """Снять одну необязательную завершающую «;» (§2 v1.1, §4 v2.0).
 
-    Исключение — ``Return;``: эта форма сама оканчивается на «;», иначе
-    она потеряла бы синтаксический разделитель. Двойная «;;» не должна
-    становиться валидной: снимается ровно один символ.
+    Исключения — ``Return;``, ``Break;``, ``Continue;``: эти формы сами
+    оканчиваются на «;», иначе они потеряли бы синтаксический разделитель.
+    Двойная «;;» не должна становиться валидной: снимается ровно один символ.
     """
 
     stripped = content.rstrip()
     if not stripped.endswith(";"):
         return stripped
-    if not stripped.endswith(";;") and _BARE_RETURN_RE.match(stripped):
+    if not stripped.endswith(";;") and _BARE_STMT_RE.match(stripped):
         return stripped
     return stripped[:-1].rstrip()
 
@@ -428,7 +449,7 @@ def _describe_token(token: Token) -> str:
 
 
 def _parse_expression(st: _TokenStream) -> Expr:
-    return _parse_comparison(st)
+    return _parse_or(st)
 
 
 def _parse_comparison(st: _TokenStream) -> Expr:
@@ -447,6 +468,48 @@ def _parse_comparison(st: _TokenStream) -> Expr:
         return Binary(op=op, left=left, right=right,
                       file=token.file, line=token.line)
     return left
+
+
+def _parse_not(st: _TokenStream) -> Expr:
+    """``!`` (QnQ 2.2): слабее сравнений, сильнее ``&&``.
+
+    ``!`` связывает сравнение целиком: ``!A == B`` → ``!(A == B)``.
+    Допускается цепочка ``!!X``.
+    """
+
+    token = st.peek()
+    if token.kind == OP and token.value in _NOT_OPS:
+        st.advance()
+        operand = _parse_not(st)
+        return Unary(op="!", operand=operand,
+                     file=token.file, line=token.line)
+    return _parse_comparison(st)
+
+
+def _parse_and(st: _TokenStream) -> Expr:
+    left = _parse_not(st)
+    while True:
+        token = st.peek()
+        if token.kind == OP and token.value in _AND_OPS:
+            op = st.advance().value
+            right = _parse_not(st)
+            left = Binary(op=op, left=left, right=right,
+                          file=token.file, line=token.line)
+        else:
+            return left
+
+
+def _parse_or(st: _TokenStream) -> Expr:
+    left = _parse_and(st)
+    while True:
+        token = st.peek()
+        if token.kind == OP and token.value in _OR_OPS:
+            op = st.advance().value
+            right = _parse_and(st)
+            left = Binary(op=op, left=left, right=right,
+                          file=token.file, line=token.line)
+        else:
+            return left
 
 
 def _parse_add(st: _TokenStream) -> Expr:
@@ -966,6 +1029,10 @@ def _process_segment(
         rest = match.group(1).strip()
         expr = parse_expression(rest, file, line) if rest else None
         target.append(Return(expr=expr, file=file, line=line))
+    elif kind == "break":
+        target.append(Break(file=file, line=line))
+    elif kind == "continue":
+        target.append(Continue(file=file, line=line))
     elif kind == "run":
         target.append(_parse_run_stmt(match, file, line))
     elif kind == "connect":  # pragma: no cover - включается load()

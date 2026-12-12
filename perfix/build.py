@@ -241,13 +241,16 @@ def validate_elf(path: str) -> list[str]:
 # Packaging
 # ----------------------------------------------------------------------
 
-def write_manifest(directory: str, name: str, gui: bool, app_id: str) -> None:
+def write_manifest(directory: str, name: str, gui: bool, app_id: str,
+                   elf_name: str | None = None) -> None:
+    folder = app_id.split(".")[-1]
+    executable = elf_name or f"{name}.elf"
     lines = [
         f"AppName: {name}",
         f"AppID: {app_id}",
         "Version: 1.0.0",
-        f"Executable: /apps/{app_id.split('.')[-1]}/{name}.elf",
-        f"Icon: /apps/{app_id.split('.')[-1]}/icon.bmp",
+        f"Executable: /apps/{folder}/{executable}",
+        f"Icon: /apps/{folder}/icon.bmp",
         "Category: Utility",
         "ShowInDock: true",
         "ShowInPerforator: true",
@@ -259,18 +262,31 @@ def write_manifest(directory: str, name: str, gui: bool, app_id: str) -> None:
         handle.write("\n".join(lines) + "\n")
 
 
-def write_icon(path: str, size: int = 48) -> None:
-    """48x48 24-bit BMP: dark tile with a bright Q."""
-    glyph = [
-        "01110",
-        "10001",
-        "10001",
-        "10001",
-        "10001",
-        "10101",
-        "01110",
-        "00011",
-    ]
+def write_icon(path: str, size: int = 48, letter: str = "Q") -> None:
+    """48x48 24-bit BMP: dark tile with a bright letter."""
+    glyphs = {
+        "Q": [
+            "01110",
+            "10001",
+            "10001",
+            "10001",
+            "10001",
+            "10101",
+            "01110",
+            "00011",
+        ],
+        "V": [
+            "10001",
+            "10001",
+            "10001",
+            "10001",
+            "10001",
+            "01010",
+            "01010",
+            "00100",
+        ],
+    }
+    glyph = glyphs.get(letter, glyphs["Q"])
     background = (14, 26, 40)
     accent = (78, 193, 255)
     pixels = []
@@ -300,7 +316,9 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="build.py",
         description="Сборка QnQ-программы в приложение Perfix (i686 ELF + APP.MANIFEST)")
-    parser.add_argument("source", help="исходный файл QnQ")
+    parser.add_argument("source", nargs="?", help="исходный файл QnQ")
+    parser.add_argument("--editor", action="store_true",
+                        help="собрать редактор QnQ Versyx One вместо QnQ-программы")
     parser.add_argument("--name", help="имя приложения (по умолчанию — имя файла)")
     parser.add_argument("--app-id", help="AppID манифеста (по умолчанию qnq.<name>)")
     parser.add_argument("--gui", action="store_true",
@@ -313,15 +331,31 @@ def main(argv=None) -> int:
                         help="сохранить сгенерированный C в пакете")
     args = parser.parse_args(argv)
 
-    source = os.path.abspath(args.source)
-    if not os.path.isfile(source):
-        fail(f"нет файла {source}")
+    if args.editor:
+        source = os.path.join(HERE, "versyx", "versyx_one.c")
+        name = "QnQ Versyx One"
+        app_id = args.app_id or "qnq.versyx"
+        elf_name = "VersyxOne.elf"
+        logo = "V"
+        gui = False          # редактор рисует сам, вывод QnQ не перехватывается
+        manifest_gui = True  # без Console: приложение окна, не консольное
+        title = name
+    else:
+        if not args.source:
+            parser.error("нужен исходный файл QnQ или флаг --editor")
+        source = os.path.abspath(args.source)
+        if not os.path.isfile(source):
+            fail(f"нет файла {source}")
 
-    name = args.name or os.path.splitext(os.path.basename(source))[0]
-    if not name.replace("_", "").replace("-", "").isalnum():
-        fail("имя приложения должно состоять из букв, цифр, '-' и '_'")
-    app_id = args.app_id or f"qnq.{name.lower()}"
-    title = name
+        name = args.name or os.path.splitext(os.path.basename(source))[0]
+        if not name.replace("_", "").replace("-", "").isalnum():
+            fail("имя приложения должно состоять из букв, цифр, '-' и '_'")
+        app_id = args.app_id or f"qnq.{name.lower()}"
+        elf_name = f"{name}.elf"
+        logo = "Q"
+        gui = args.gui
+        manifest_gui = args.gui
+        title = name
 
     zig = find_zig(args.zig)
     if not zig:
@@ -340,13 +374,20 @@ def main(argv=None) -> int:
     os.environ.setdefault("ZIG_GLOBAL_CACHE_DIR", cache)
     os.environ.setdefault("ZIG_LOCAL_CACHE_DIR", cache)
 
-    log(f"[1/5] QnQ -> C: {os.path.relpath(source, ROOT)}")
+    if args.editor:
+        log(f"[1/5] редактор: {os.path.relpath(source, ROOT)}")
+    else:
+        log(f"[1/5] QnQ -> C: {os.path.relpath(source, ROOT)}")
+
     with tempfile.TemporaryDirectory(prefix="qnq-perfix-") as workdir:
-        app_c = os.path.join(workdir, "app.c")
-        generate_c(source, app_c, args.gui)
+        if args.editor:
+            app_c = source
+        else:
+            app_c = os.path.join(workdir, "app.c")
+            generate_c(source, app_c, args.gui)
 
         log(f"[2/5] i686 freestanding: zig cc ({os.path.basename(zig)})")
-        objects = compile_objects(zig, perfix, workdir, app_c, args.gui, title)
+        objects = compile_objects(zig, perfix, workdir, app_c, gui, title)
 
         log("[3/5] компоновка ELF")
         elf = link_elf(zig, workdir, objects)
@@ -355,19 +396,20 @@ def main(argv=None) -> int:
         for note in validate_elf(elf):
             log("      " + note)
 
-        target_elf = os.path.join(package, f"{name}.elf")
+        target_elf = os.path.join(package, elf_name)
         shutil.copyfile(elf, target_elf)
         if args.keep_c:
             shutil.copyfile(app_c, os.path.join(package, "app.c"))
 
     log("[5/5] пакет /apps/" + app_id.split(".")[-1])
-    write_manifest(package, name, args.gui, app_id)
-    write_icon(os.path.join(package, "icon.bmp"))
-    shutil.copyfile(source, os.path.join(package, os.path.basename(source)))
+    write_manifest(package, name, manifest_gui, app_id, elf_name)
+    write_icon(os.path.join(package, "icon.bmp"), letter=logo)
+    if not args.editor:
+        shutil.copyfile(source, os.path.join(package, os.path.basename(source)))
 
     size = os.path.getsize(target_elf)
     log(f"готово: {os.path.relpath(package, ROOT)}")
-    log(f"        {name}.elf  {size} байт")
+    log(f"        {elf_name}  {size} байт")
     log(f"        APP.MANIFEST, icon.bmp")
     log("установка: скопировать каталог в /apps/ на диске Perfix и перезагрузить PDesk")
     return 0

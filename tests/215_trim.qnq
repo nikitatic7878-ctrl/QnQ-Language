@@ -1,0 +1,6 @@
+Set "  hello \t"; S
+Tell; "[" + Run; Trim[S] + "]"
+Set "\r\n world \r\n"; T
+Tell; "[" + Run; Trim[T] + "]"
+Set ""; E
+Tell; "[" + Run; Trim[E] + "]"

@@ -1,0 +1,6 @@
+Set 0; I
+Repeat I < 5; do
+    SetTo; I = I + 1
+    If I == 2; do
+        Continue;
+    Tell; I

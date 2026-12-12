@@ -456,4 +456,274 @@ static QNQ_UNUSED int qnq_check_index(int index, int size)
     }
     return index;
 }
+
+/* ------------------------------------------------------------------ */
+/* QnQ 2.2: аргументы командной строки                                 */
+/* ------------------------------------------------------------------ */
+
+/* argc/argv сохраняются в main до выполнения тела программы (статики,
+   чтобы не конфликтовать с qnq_argc/qnq_argv рантайма Perfix). */
+static int qnq_main_argc = 0;
+static char **qnq_main_argv = NULL;
+static char qnq_text_arg[QNQ_TEXT_SIZE];
+
+/* ArgCount: количество аргументов (argc), включая имя программы. */
+static QNQ_UNUSED int qnq_arg_count(void)
+{
+    return qnq_main_argc;
+}
+
+/* Arg: N-й аргумент (0-based); вне диапазона — пустая строка. */
+static QNQ_UNUSED const char *qnq_arg_text(int index)
+{
+    qnq_text_arg[0] = '\0';
+    if (index < 0 || index >= qnq_main_argc || qnq_main_argv == NULL
+        || qnq_main_argv[index] == NULL) {
+        return qnq_text_arg;
+    }
+    snprintf(qnq_text_arg, sizeof(qnq_text_arg), "%s", qnq_main_argv[index]);
+    return qnq_text_arg;
+}
+
+/* ------------------------------------------------------------------ */
+/* QnQ 2.2: строковые встроенные                                       */
+/* ------------------------------------------------------------------ */
+
+static char qnq_text_trim[QNQ_TEXT_SIZE];
+static char qnq_text_lower[QNQ_TEXT_SIZE];
+static char qnq_text_upper[QNQ_TEXT_SIZE];
+static char qnq_text_replace[QNQ_TEXT_SIZE];
+static char qnq_text_readall[QNQ_TEXT_SIZE];
+
+/* Trim: убрать пробелы/табы/\r\n по краям. */
+static QNQ_UNUSED const char *qnq_trim(const char *text)
+{
+    size_t begin = 0;
+    size_t end = strlen(text);
+    size_t length = 0;
+
+    while (begin < end
+           && (text[begin] == ' ' || text[begin] == '\t'
+               || text[begin] == '\r' || text[begin] == '\n')) {
+        begin++;
+    }
+    while (end > begin
+           && (text[end - 1] == ' ' || text[end - 1] == '\t'
+               || text[end - 1] == '\r' || text[end - 1] == '\n')) {
+        end--;
+    }
+    length = end - begin;
+    if (length > QNQ_TEXT_SIZE - 1) {
+        length = QNQ_TEXT_SIZE - 1;
+    }
+    if (length > 0) {
+        memcpy(qnq_text_trim, text + begin, length);
+    }
+    qnq_text_trim[length] = '\0';
+    return qnq_text_trim;
+}
+
+/* ToLower: ASCII-нижний регистр. */
+static QNQ_UNUSED const char *qnq_to_lower(const char *text)
+{
+    size_t index = 0;
+    size_t len = strlen(text);
+
+    if (len > QNQ_TEXT_SIZE - 1) {
+        len = QNQ_TEXT_SIZE - 1;
+    }
+    for (index = 0; index < len; index++) {
+        char ch = text[index];
+        if (ch >= 'A' && ch <= 'Z') {
+            ch = (char)(ch - 'A' + 'a');
+        }
+        qnq_text_lower[index] = ch;
+    }
+    qnq_text_lower[len] = '\0';
+    return qnq_text_lower;
+}
+
+/* ToUpper: ASCII-верхний регистр. */
+static QNQ_UNUSED const char *qnq_to_upper(const char *text)
+{
+    size_t index = 0;
+    size_t len = strlen(text);
+
+    if (len > QNQ_TEXT_SIZE - 1) {
+        len = QNQ_TEXT_SIZE - 1;
+    }
+    for (index = 0; index < len; index++) {
+        char ch = text[index];
+        if (ch >= 'a' && ch <= 'z') {
+            ch = (char)(ch - 'a' + 'A');
+        }
+        qnq_text_upper[index] = ch;
+    }
+    qnq_text_upper[len] = '\0';
+    return qnq_text_upper;
+}
+
+/* StartsWith: 1, если text начинается с prefix, иначе 0. */
+static QNQ_UNUSED int qnq_starts_with(const char *text, const char *prefix)
+{
+    size_t prefix_len = strlen(prefix);
+
+    if (strncmp(text, prefix, prefix_len) == 0) {
+        return 1;
+    }
+    return 0;
+}
+
+/* EndsWith: 1, если text заканчивается на suffix, иначе 0. */
+static QNQ_UNUSED int qnq_ends_with(const char *text, const char *suffix)
+{
+    size_t text_len = strlen(text);
+    size_t suffix_len = strlen(suffix);
+
+    if (suffix_len > text_len) {
+        return 0;
+    }
+    if (strcmp(text + text_len - suffix_len, suffix) == 0) {
+        return 1;
+    }
+    return 0;
+}
+
+/* Replace: заменить все вхождения from на to (результат ≤255 байт). */
+static QNQ_UNUSED const char *qnq_replace(const char *text, const char *from,
+                                          const char *to)
+{
+    size_t from_len = strlen(from);
+    size_t to_len = strlen(to);
+    size_t pos = 0;
+    size_t out = 0;
+
+    if (from_len == 0) {
+        snprintf(qnq_text_replace, sizeof(qnq_text_replace), "%s", text);
+        return qnq_text_replace;
+    }
+    while (text[pos] != '\0' && out < QNQ_TEXT_SIZE - 1) {
+        if (strncmp(text + pos, from, from_len) == 0) {
+            size_t index = 0;
+            for (index = 0; index < to_len && out < QNQ_TEXT_SIZE - 1; index++) {
+                qnq_text_replace[out++] = to[index];
+            }
+            pos += from_len;
+        } else {
+            qnq_text_replace[out++] = text[pos++];
+        }
+    }
+    qnq_text_replace[out] = '\0';
+    return qnq_text_replace;
+}
+
+/* ParseDecimal: разбор decimal (пробелы по краям, знак, точка). */
+static QNQ_UNUSED double qnq_parse_decimal(const char *text)
+{
+    const char *begin = text;
+    char *end = NULL;
+    double value = 0.0;
+
+    while (*begin == ' ' || *begin == '\t' || *begin == '\r' || *begin == '\n') {
+        begin++;
+    }
+    if (*begin == '\0') {
+        qnq_error("ParseDecimal: пустая строка вместо числа");
+    }
+    errno = 0;
+    value = strtod(begin, &end);
+    while (*end == ' ' || *end == '\t' || *end == '\r' || *end == '\n') {
+        end++;
+    }
+    if (end == begin || *end != '\0' || errno == ERANGE) {
+        qnq_error("ParseDecimal: не удалось разобрать число");
+    }
+    return value;
+}
+
+/* ------------------------------------------------------------------ */
+/* QnQ 2.2: файловые встроенные                                        */
+/* ------------------------------------------------------------------ */
+
+/* OpenAppend: дескриптор файла для дозаписи (создаёт файл при отсутствии). */
+static QNQ_UNUSED int qnq_open_append(const char *path)
+{
+    FILE *file = NULL;
+    int slot = qnq_file_slot();
+
+    file = fopen(path, "ab");
+    if (file == NULL) {
+        fprintf(stderr, "ошибка: не удалось открыть файл для дозаписи: \"%s\"\n", path);
+        exit(1);
+    }
+    qnq_file_table[slot] = file;
+    return slot;
+}
+
+/* Seek: смещение от начала файла; 0 — успех, -1 — ошибка. */
+static QNQ_UNUSED int qnq_seek(int fd, int offset)
+{
+    FILE *file = qnq_file(fd, "Seek");
+
+    if (fseek(file, (long)offset, SEEK_SET) != 0) {
+        return -1;
+    }
+    return 0;
+}
+
+/* FileSize: размер файла в байтах или -1 при ошибке. */
+static QNQ_UNUSED int qnq_file_size(int fd)
+{
+    FILE *file = qnq_file(fd, "FileSize");
+    long current = 0;
+    long size = 0;
+
+    current = ftell(file);
+    if (current < 0) {
+        return -1;
+    }
+    if (fseek(file, 0L, SEEK_END) != 0) {
+        return -1;
+    }
+    size = ftell(file);
+    if (fseek(file, current, SEEK_SET) != 0) {
+        return -1;
+    }
+    if (size < 0 || size > (long)INT_MAX) {
+        return -1;
+    }
+    return (int)size;
+}
+
+/* Exists: 1, если файл или каталог существует, иначе 0. */
+static QNQ_UNUSED int qnq_exists(const char *path)
+{
+    struct stat info;
+
+    if (stat(path, &info) == 0) {
+        return 1;
+    }
+    return 0;
+}
+
+/* ReadAll: прочитать весь файл (до 255 байт, как строки QnQ). */
+static QNQ_UNUSED const char *qnq_read_all(int fd)
+{
+    FILE *file = qnq_file(fd, "ReadAll");
+    size_t count = 0;
+
+    count = fread(qnq_text_readall, 1, QNQ_TEXT_SIZE - 1, file);
+    qnq_text_readall[count] = '\0';
+    return qnq_text_readall;
+}
+
+/* ------------------------------------------------------------------ */
+/* QnQ 2.2: выход                                                      */
+/* ------------------------------------------------------------------ */
+
+/* Exit: завершить программу с заданным кодом. */
+static QNQ_UNUSED void qnq_exit(int code)
+{
+    exit(code);
+}
 """

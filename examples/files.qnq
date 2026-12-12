@@ -1,5 +1,5 @@
 # ============================================================
-#  files.qnq — файловый ввод-вывод QnQ 2.1
+#  files.qnq — файловый ввод-вывод QnQ 2.2
 #  Демонстрирует: OpenWrite/WriteLine/Close, OpenRead/ReadLine/Eof,
 #  WriteOut/WriteOutLine и Length; для строки.
 #

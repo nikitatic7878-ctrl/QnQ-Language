@@ -1,0 +1,5 @@
+Set "hello world"; S
+Tell; Run; StartsWith[S, "hello"]
+Tell; Run; StartsWith[S, "world"]
+Tell; Run; EndsWith[S, "world"]
+Tell; Run; EndsWith[S, "hello"]

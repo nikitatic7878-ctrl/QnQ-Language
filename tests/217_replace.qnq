@@ -1,0 +1,5 @@
+Set "a-b-c"; S
+Tell; Run; Replace[S, "-", "+"]
+Tell; Run; Replace[S, "x", "+"]
+Set "abc"; T
+Tell; Run; Replace[T, "b", ""]

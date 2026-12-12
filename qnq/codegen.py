@@ -30,13 +30,14 @@ __all__ = ["generate"]
 
 STR_BUFFER_SIZE = 256
 
-_HEADER = r"""/* Сгенерировано компилятором QnQ 2.1 — не редактируйте вручную. */
+_HEADER = r"""/* Сгенерировано компилятором QnQ 2.2 — не редактируйте вручную. */
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 #include <errno.h>
 #include <limits.h>
 #include <stdarg.h>
+#include <sys/stat.h>
 
 #ifdef _WIN32
 #  include <windows.h>
@@ -44,15 +45,19 @@ _HEADER = r"""/* Сгенерировано компилятором QnQ 2.1 —
 """
 
 _CMP_OPS = ("==", "!=", "<", "<=", ">", ">=")
+_LOGIC_OPS = ("&&", "||")
 
-# Встроенные функции QnQ 2.1 (docs/v2.1-spec.md, §1): имя QnQ -> C-хелпер.
+# Встроенные функции QnQ (2.1–2.2, docs/v2.1-spec.md §1–§2, v2.2-spec.md §3–§6):
+# имя QnQ -> C-хелпер.
 _BUILTIN_HELPERS = {
+    # 2.1: строки
     "CharCode": "qnq_char_code",
     "Chr": "qnq_chr",
     "Substr": "qnq_substr",
     "IndexOf": "qnq_index_of",
     "ParseInt": "qnq_parse_int",
     "ToText": "qnq_to_text",
+    # 2.1: файлы и вывод
     "OpenRead": "qnq_open_read",
     "OpenWrite": "qnq_open_write",
     "ReadLine": "qnq_read_line",
@@ -63,6 +68,25 @@ _BUILTIN_HELPERS = {
     "WriteOut": "qnq_write_out",
     "WriteOutLine": "qnq_write_out_line",
     "Fail": "qnq_fail",
+    # 2.2: аргументы командной строки
+    "ArgCount": "qnq_arg_count",
+    "Arg": "qnq_arg_text",
+    # 2.2: строки
+    "Trim": "qnq_trim",
+    "Replace": "qnq_replace",
+    "StartsWith": "qnq_starts_with",
+    "EndsWith": "qnq_ends_with",
+    "ToLower": "qnq_to_lower",
+    "ToUpper": "qnq_to_upper",
+    "ParseDecimal": "qnq_parse_decimal",
+    # 2.2: файлы
+    "OpenAppend": "qnq_open_append",
+    "Seek": "qnq_seek",
+    "FileSize": "qnq_file_size",
+    "Exists": "qnq_exists",
+    "ReadAll": "qnq_read_all",
+    # 2.2: выход
+    "Exit": "qnq_exit",
 }
 
 
@@ -413,9 +437,12 @@ class _Generator:
             self._line("return 0;")
 
         body, tmp_used = self._render_body(emit)
-        lines = ["int main(void)", "{"]
+        lines = ["int main(int qnq_cli_argc, char **qnq_cli_argv)", "{"]
         for index in range(tmp_used):
             lines.append("    char qnq_tmp_%d[%d];" % (index, STR_BUFFER_SIZE))
+        # Аргументы командной строки (2.2, §3): сохраняем до тела программы.
+        lines.append("    qnq_main_argc = qnq_cli_argc;")
+        lines.append("    qnq_main_argv = qnq_cli_argv;")
         lines.append("#ifdef _WIN32")
         lines.append("    SetConsoleOutputCP(CP_UTF8);")
         lines.append("#endif")
@@ -436,6 +463,14 @@ class _Generator:
 
     # -- инструкции --------------------------------------------------------
     def _emit_stmt(self, stmt) -> None:
+        break_cls = getattr(qast, "Break", None)
+        if break_cls is not None and isinstance(stmt, break_cls):
+            self._line("break;")
+            return
+        continue_cls = getattr(qast, "Continue", None)
+        if continue_cls is not None and isinstance(stmt, continue_cls):
+            self._line("continue;")
+            return
         if isinstance(stmt, qast.Local):
             self._emit_local(stmt)
         elif isinstance(stmt, qast.Set):
@@ -747,6 +782,8 @@ class _Generator:
             return self._call_expr_from(expr.function, expr.args)
         if isinstance(expr, qast.Unary):
             operand = self._expr(expr.operand)
+            if expr.op == "!":
+                return "(!%s)" % operand
             if expr.op == "-":
                 return "(-%s)" % operand
             return "(+%s)" % operand
@@ -767,6 +804,17 @@ class _Generator:
             return "(strcmp(%s, %s) %s 0)" % (left, right, op)
         if getattr(expr, "is_concat", False):
             return self._str_expr(expr)
+        if op in _LOGIC_OPS:
+            # C && и || сами гарантируют short-circuit; если правый операнд
+            # требует временных буферов (конкатенация в сравнении), вставляем
+            # вычисления через оператор запятая внутрь правой части.
+            left = self._expr(expr.left)
+            right_lines, right = self._capture(self._expr, expr.right)
+            if right_lines:
+                prefix = ", ".join(
+                    line.strip().rstrip(";") for line in right_lines if line.strip())
+                right = "(%s, %s)" % (prefix, right)
+            return "(%s %s %s)" % (left, op, right)
         if op in _CMP_OPS:
             left = self._expr(expr.left)
             right = self._expr(expr.right)

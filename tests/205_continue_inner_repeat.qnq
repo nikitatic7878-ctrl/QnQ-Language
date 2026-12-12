@@ -1,0 +1,11 @@
+Set 0; I
+Repeat I < 2; do
+    SetTo; I = I + 1
+    Set 0; J
+    Set 0; Inner
+    Repeat J < 4; do
+        SetTo; J = J + 1
+        If J == 2; do
+            Continue;
+        SetTo; Inner = Inner + 1
+    Tell; Inner

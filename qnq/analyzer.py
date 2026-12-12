@@ -29,6 +29,19 @@
   запрет передачи ``text``-массива в параметр ``as list``;
 * массивы ``number``/``decimal`` в ``as list`` инвариантны по типу элемента.
 
+Возможности QnQ 2.2 (:file:`docs/v2.2-spec.md`):
+
+* логические операторы ``&&``/``||`` (оба операнда и результат — ``number``,
+  short-circuit на стороне codegen) и унарный ``!`` (операнд/результат
+  ``number``);
+* ``Break;``/``Continue;`` — только внутри тела ``Repeat`` (счётчик
+  :attr:`_Checker.loop_depth`, на любой глубине вложенных ``If``);
+* новые встроенные: аргументы командной строки (``ArgCount``/``Arg``),
+  файлы (``OpenAppend``/``Seek``/``FileSize``/``Exists``/``ReadAll``),
+  строки (``Trim``/``Replace``/``StartsWith``/``EndsWith``/``ToLower``/
+  ``ToUpper``/``ParseDecimal``) и ``Exit`` (только как инструкция);
+  их имена — в резерве.
+
 Контракт мутаций AST (§9): анализатор заполняет ``expr.type``,
 ``Var.variable``, ``Index.variable``, ``Call.function`` (``None`` — для
 встроенной), ``Len.variable``, ``Local.declared``, ``Set.variable``,
@@ -113,6 +126,9 @@ _QNQ_KEYWORDS_2_0 = frozenset(
     """.split()
 )
 
+#: Ключевые слова QnQ 2.2 (§2 v2.2): управляющие инструкции внутри Repeat.
+_QNQ_KEYWORDS_2_2 = frozenset({"Break", "Continue"})
+
 #: Аннотации типов параметров (§9 v1.1 сохраняется в 2.0): пользовательские
 #: имена QnQ 2.0 и внутренние имена AST → внутренний kind. ``list``/``Array``
 #: — массив, тип элемента выводится по вызовам.
@@ -171,6 +187,25 @@ _BUILTIN_SIGNATURES = {
     "WriteOut": ([STR], VOID),
     "WriteOutLine": ([STR], VOID),
     "Fail": ([STR], VOID),
+    # -- QnQ 2.2: аргументы командной строки (§3) --
+    "ArgCount": ([], INT),
+    "Arg": ([INT], STR),
+    # -- QnQ 2.2: файловый ввод-вывод (§4) --
+    "OpenAppend": ([STR], INT),
+    "Seek": ([INT, INT], INT),
+    "FileSize": ([INT], INT),
+    "Exists": ([STR], INT),
+    "ReadAll": ([INT], STR),
+    # -- QnQ 2.2: строки (§5) --
+    "Trim": ([STR], STR),
+    "Replace": ([STR, STR, STR], STR),
+    "StartsWith": ([STR, STR], INT),
+    "EndsWith": ([STR, STR], INT),
+    "ToLower": ([STR], STR),
+    "ToUpper": ([STR], STR),
+    "ParseDecimal": ([STR], DOUBLE),
+    # -- QnQ 2.2: выход (§6) --
+    "Exit": ([INT], VOID),
 }
 
 #: Публичный список встроенных имён: codegen определяет встроенную по имени.
@@ -180,12 +215,14 @@ BUILTIN_NAMES = frozenset(_BUILTIN_SIGNATURES)
 def _is_reserved(name: str) -> bool:
     """Зарезервировано ли имя для переменной/функции.
 
-    §4.3 v1.1 + §6 v2.0 + §1 v2.1: ключевые слова QnQ/C11, ``main``, имена
-    C-функций, префикс ``qnq_`` и имена встроенных функций 2.1.
+    §4.3 v1.1 + §6 v2.0 + §1 v2.1 + §2 v2.2: ключевые слова QnQ/C11,
+    ``main``, имена C-функций, префикс ``qnq_`` и имена встроенных функций.
     """
     if name in _RESERVED_EXTRA:
         return True
-    if name in _QNQ_KEYWORDS_2_0 or name in BUILTIN_NAMES:
+    if name in _QNQ_KEYWORDS_2_0 or name in _QNQ_KEYWORDS_2_2:
+        return True
+    if name in BUILTIN_NAMES:
         return True
     if name in _C_KEYWORDS or name in _C_LIBRARY:
         return True
@@ -253,6 +290,27 @@ def _local_sized_info(stmt):
     elem_keyword = getattr(stmt, "elem_keyword", None)
     declared_size = getattr(stmt, "declared_size", None)
     return elem_keyword, declared_size
+
+
+def _is_break_stmt(node) -> bool:
+    """Является ли узел инструкцией ``Break;`` (§2 v2.2).
+
+    Класс ``ast.Break`` появляется в AST вместе с парсером 2.2; читаем его
+    защитно через ``getattr``, чтобы модуль работал и до этой правки.
+    """
+    break_class = getattr(ast, "Break", None)
+    return break_class is not None and isinstance(node, break_class)
+
+
+def _is_continue_stmt(node) -> bool:
+    """Является ли узел инструкцией ``Continue;`` (§2 v2.2)."""
+    continue_class = getattr(ast, "Continue", None)
+    return continue_class is not None and isinstance(node, continue_class)
+
+
+def _is_jump_stmt(node) -> bool:
+    """``Break;`` или ``Continue;`` (обе инструкции без выражения)."""
+    return _is_break_stmt(node) or _is_continue_stmt(node)
 
 
 def _validate_annotation(annotation: str, node) -> None:
@@ -694,6 +752,9 @@ class _LenientCollector:
             right = self._expr(expr.right)
             if expr.op in ("==", "!=", "<", "<=", ">", ">="):
                 return INT
+            if expr.op in ("&&", "||"):
+                # Логика QnQ 2.2 (§1): результат number 0/1.
+                return INT
             if expr.op == "%":
                 return INT
             if expr.op == "+" and (left.kind == "str" or right.kind == "str"):
@@ -709,6 +770,9 @@ class _LenientCollector:
             return UNKNOWN
         if isinstance(expr, ast.Unary):
             operand = self._expr(expr.operand)
+            if expr.op == "!":
+                # Логическое НЕ QnQ 2.2 (§1): результат number 0/1.
+                return INT
             return operand if operand.kind != "void" else UNKNOWN
         return UNKNOWN
 
@@ -737,6 +801,9 @@ class _Checker:
         # ниже по исходнику, чей тип возврата не вывелся из-за ошибки в её
         # теле. Так настоящая ошибка (в теле) сообщается раньше (§4.1).
         self.deferred: List[QnQError] = []
+        # Глубина вложенности в Repeat: Break;/Continue; допустимы только
+        # внутри тела цикла (§2 v2.2).
+        self.loop_depth = 0
 
     # -- инфраструктура -------------------------------------------------
 
@@ -831,6 +898,10 @@ class _Checker:
             self._check_if(stmt)
         elif isinstance(stmt, ast.Loop):
             self._check_loop(stmt)
+        elif _is_break_stmt(stmt):
+            self._check_break(stmt)
+        elif _is_continue_stmt(stmt):
+            self._check_continue(stmt)
         else:  # pragma: no cover - защита от неизвестного узла
             raise _error('внутренняя ошибка анализатора: неизвестная инструкция', stmt)
 
@@ -1079,9 +1150,23 @@ class _Checker:
                 stmt.cond,
             )
         self.scopes.append({})
-        for inner in stmt.body:
-            self._stmt(inner, top=False)
+        self.loop_depth += 1
+        try:
+            for inner in stmt.body:
+                self._stmt(inner, top=False)
+        finally:
+            self.loop_depth -= 1
         self.scopes.pop()
+
+    def _check_break(self, stmt) -> None:
+        """``Break;`` допустим только внутри тела Repeat (§2 v2.2)."""
+        if self.loop_depth == 0:
+            raise _error('Break; вне Repeat', stmt)
+
+    def _check_continue(self, stmt) -> None:
+        """``Continue;`` допустим только внутри тела Repeat (§2 v2.2)."""
+        if self.loop_depth == 0:
+            raise _error('Continue; вне Repeat', stmt)
 
     # -- вызовы ---------------------------------------------------------
 
@@ -1215,6 +1300,11 @@ class _Checker:
             expr.function = None
             expr.type = result
             if result.kind == "void":
+                if expr.name == "Exit":
+                    # §6/§8 v2.2: Exit допустим только как инструкция.
+                    raise _error(
+                        'Exit[...] допускается только как инструкция', expr
+                    )
                 raise _error(
                     f'встроенная функция "{expr.name}" возвращает void и '
                     f'не может использоваться в выражении',
@@ -1295,6 +1385,20 @@ class _Checker:
         op = expr.op
         is_comparison = op in ("==", "!=", "<", "<=", ">", ">=")
 
+        if op in ("&&", "||"):
+            # Логические операторы QnQ 2.2 (§1): оба операнда — number
+            # (сравнение уже даёт number 0/1), результат number 0/1.
+            # Short-circuit обеспечивает codegen через C && / ||.
+            for operand in (left, right):
+                if operand.kind != "int":
+                    raise _error(
+                        f'оператор "{op}" требует {type_name(INT)}, '
+                        f'получен {type_name(operand)}',
+                        expr,
+                    )
+            expr.type = INT
+            return INT
+
         if left.kind == "array" or right.kind == "array":
             raise _error(
                 'использование массива без индекса в выражении', expr
@@ -1368,6 +1472,16 @@ class _Checker:
 
     def _check_unary(self, expr) -> Type:
         operand_type = self._expr(expr.operand)
+        if expr.op == "!":
+            # Логическое НЕ QnQ 2.2 (§1): операнд number, результат number 0/1.
+            if operand_type.kind != "int":
+                raise _error(
+                    f'оператор "!" требует {type_name(INT)}, '
+                    f'получен {type_name(operand_type)}',
+                    expr,
+                )
+            expr.type = INT
+            return INT
         if operand_type.kind == "array":
             raise _error(
                 'использование массива без индекса в выражении', expr

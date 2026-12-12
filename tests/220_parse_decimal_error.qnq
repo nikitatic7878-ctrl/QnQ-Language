@@ -1,0 +1,3 @@
+Set "not a decimal"; S
+Tell; "before"
+Tell; Run; ParseDecimal[S]

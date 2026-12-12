@@ -1,0 +1,3 @@
+Set "HeLLo QnQ 123"; S
+Tell; Run; ToLower[S]
+Tell; Run; ToUpper[S]

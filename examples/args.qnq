@@ -1,0 +1,43 @@
+# ============================================================
+#  args.qnq — аргументы командной строки (QnQ 2.2)
+#  Демонстрирует: ArgCount[], Arg[N] и Exit.
+#
+#  ВАЖНО: `python qnq_compiler.py examples/args.qnq --run` НЕ передаёт
+#  аргументы программе. Соберите .exe и запустите его с аргументами:
+#
+#      python qnq_compiler.py examples/args.qnq --compile -q
+#      examples\args.exe hello 42 "three words"
+#
+#  Не-ASCII аргументы в Windows могут приходить в системной кодировке
+#  (не UTF-8) — для надёжности используйте ASCII-аргументы.
+#  ArgCount[] включает имя программы (как argc); Arg[0] — имя программы,
+#  Arg[1] — первый пользовательский аргумент; вне диапазона — пустая строка.
+# ============================================================
+
+Set Run; ArgCount[]; Count
+Tell; "Аргументов (включая имя программы): " + Count
+
+Tell; "Все аргументы:"
+Set 0; I
+Repeat I < Count; do
+    Set Run; Arg[I]; Current
+    Tell; "  [" + I + "] " + Current
+    SetTo; I = I + 1
+
+If Count > 1; do
+    Set Run; Arg[1]; First
+    Tell; "Первый пользовательский аргумент: " + First
+Or; do
+    Tell; "Пользовательских аргументов нет."
+
+# Вне диапазона Arg[N] возвращает пустую строку (без ошибки).
+Set Run; Arg[999]; Missing
+Set Length; Missing; MissingLen
+If MissingLen == 0; do
+    Tell; "Arg[999] вне диапазона — пустая строка, длина 0"
+
+# Exit завершает программу с указанным кодом; допустим только как инструкция.
+If Count > 10; do
+    Tell; "Слишком много аргументов — выходим с кодом 2"
+    Run; Exit[2]
+Tell; "Завершено нормально."
