@@ -102,20 +102,6 @@ func TrimText[s as text]; for
         Return; ""
     Return; Run; Substr[s, A, B - A]
 
-func StartsWith[s as text, Prefix as text]; for
-    Set 0; I
-    Set 0; A
-    Set 0; B
-    If Length; Prefix > Length; s; do
-        Return; 0
-    Repeat I < Length; Prefix; do
-        SetTo; A = Run; CharCode[s, I]
-        SetTo; B = Run; CharCode[Prefix, I]
-        If A != B; do
-            Return; 0
-        SetTo; I = I + 1
-    Return; 1
-
 func LastSemicolon[s as text]; for
     Set -1; Pos
     Set 0; I
@@ -261,48 +247,48 @@ func HeaderCond[s as text]; for
     Return; Run; TrimText[Run; Substr[s, 0, Pos]]
 
 # ── Tell; ────────────────────────────────────────────────────
-func CompileTell[Arg as text]; for
+func CompileTell[Item as text]; for
     Set 0; Idx
     Set 0; Code
-    If Length; Arg == 0; do
+    If Length; Item == 0; do
         SetTo; Out = "    printf(\"\\n\");"
         Run; Emit[Out]
         Return;
-    SetTo; Code = Run; CharCode[Arg, 0]
+    SetTo; Code = Run; CharCode[Item, 0]
     If Code == 34; do
-        SetTo; Out = "    printf(\"%s\\n\", " + Arg + ");"
+        SetTo; Out = "    printf(\"%s\\n\", " + Item + ");"
         Run; Emit[Out]
         Return;
-    If Run; ValidName[Arg] == 1; do
-        SetTo; Idx = Run; FindName[Arg]
+    If Run; ValidName[Item] == 1; do
+        SetTo; Idx = Run; FindName[Item]
         If Idx < 0; do
-            Run; Unsupported["неизвестная переменная: " + Arg]
+            Run; Unsupported["неизвестная переменная: " + Item]
             Return;
         If Kinds{Idx} == 1; do
-            SetTo; Out = "    printf(\"%s\\n\", " + Arg + ");"
+            SetTo; Out = "    printf(\"%s\\n\", " + Item + ");"
             Run; Emit[Out]
             Return;
-        SetTo; Out = "    printf(\"%d\\n\", " + Arg + ");"
+        SetTo; Out = "    printf(\"%d\\n\", " + Item + ");"
         Run; Emit[Out]
         Return;
-    If Run; ValidExpr[Arg] == 1; do
-        SetTo; Out = "    printf(\"%d\\n\", " + Arg + ");"
+    If Run; ValidExpr[Item] == 1; do
+        SetTo; Out = "    printf(\"%d\\n\", " + Item + ");"
         Run; Emit[Out]
         Return;
-    Run; Unsupported["Tell; ожидает строку или number-выражение: " + Arg]
+    Run; Unsupported["Tell; ожидает строку или number-выражение: " + Item]
     Return;
 
 # ── Set ...; Имя ─────────────────────────────────────────────
-func CompileDecl[Arg as text]; for
+func CompileDecl[Item as text]; for
     Set 0; Pos
     Set 0; Kind
     Set 0; Code
-    SetTo; Pos = Run; LastSemicolon[Arg]
+    SetTo; Pos = Run; LastSemicolon[Item]
     If Pos < 0; do
         Run; Unsupported["Set без завершающей ;"]
         Return;
-    SetTo; Expr = Run; TrimText[Run; Substr[Arg, 0, Pos]]
-    SetTo; NameBuf = Run; TrimText[Run; Substr[Arg, Pos + 1, Length; Arg - Pos - 1]]
+    SetTo; Expr = Run; TrimText[Run; Substr[Item, 0, Pos]]
+    SetTo; NameBuf = Run; TrimText[Run; Substr[Item, Pos + 1, Length; Item - Pos - 1]]
     If Run; ValidName[NameBuf] == 0; do
         Run; Unsupported["недопустимое имя переменной: " + NameBuf]
         Return;
@@ -328,16 +314,16 @@ func CompileDecl[Arg as text]; for
     Return;
 
 # ── SetTo; Имя = ... ─────────────────────────────────────────
-func CompileAssign[Arg as text]; for
+func CompileAssign[Item as text]; for
     Set 0; Pos
     Set 0; Idx
     Set 0; Code
-    SetTo; Pos = Run; IndexOf[Arg, "="]
+    SetTo; Pos = Run; IndexOf[Item, "="]
     If Pos < 0; do
         Run; Unsupported["SetTo; без знака ="]
         Return;
-    SetTo; NameBuf = Run; TrimText[Run; Substr[Arg, 0, Pos]]
-    SetTo; Expr = Run; TrimText[Run; Substr[Arg, Pos + 1, Length; Arg - Pos - 1]]
+    SetTo; NameBuf = Run; TrimText[Run; Substr[Item, 0, Pos]]
+    SetTo; Expr = Run; TrimText[Run; Substr[Item, Pos + 1, Length; Item - Pos - 1]]
     SetTo; Idx = Run; FindName[NameBuf]
     If Idx < 0; do
         Run; Unsupported["неизвестная переменная: " + NameBuf]
@@ -368,9 +354,9 @@ func CompileAssign[Arg as text]; for
     Return;
 
 # ── Ask; ────────────────────────────────────────────────────
-func CompileAsk[Arg as text]; for
+func CompileAsk[Item as text]; for
     Set 0; Idx
-    SetTo; NameBuf = Run; TrimText[Arg]
+    SetTo; NameBuf = Run; TrimText[Item]
     SetTo; Idx = Run; FindName[NameBuf]
     If Idx < 0; do
         Run; Unsupported["Ask; по неизвестной переменной: " + NameBuf]
