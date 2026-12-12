@@ -23,7 +23,6 @@
 9. [Ограничения](#-ограничения)
 10. [Структура проекта](#-структура-проекта)
 11. [VS Code и Code Runner](#-vs-code-и-code-runner)
-12. [Perfix: экспериментальный порт](#-perfix-экспериментальный-порт)
 13. [Диагностика](#-диагностика)
 14. [План развития](#-план-развития)
 
@@ -787,7 +786,7 @@ Tell; "Текст: " + Run; ToText[2025]
 | `Arg` | `number` | `text` | N-й аргумент, 0-based; вне диапазона — пустая строка |
 | `Exit` | `number` | `void` | завершить программу с кодом; **только как инструкция** `Run; Exit[код]` |
 
-Сгенерированный `main` получает `argc/argv` (`Arg[0]` — имя программы, `Arg[1]` — первый пользовательский аргумент). На Perfix порт передаёт те же значения из `_start`. `qnq_compiler.py --run` аргументы программе не передаёт — соберите `.exe` и запустите его с аргументами вручную.
+Сгенерированный `main` получает `argc/argv` (`Arg[0]` — имя программы, `Arg[1]` — первый пользовательский аргумент). `qnq_compiler.py --run` аргументы программе не передаёт — соберите `.exe` и запустите его с аргументами вручную.
 
 ```python
 Set Run; ArgCount[]; Count
@@ -1030,12 +1029,6 @@ QnQ/
 │   ├── build_and_run.ps1  # автосборка + прогон + gcc + запуск демо
 │   └── README.md          # подмножество MVP, ограничения, bootstrap-план
 ├── QnQ-Lang-Ext/          # локальное расширение VS Code (подсветка, 2.2.0)
-├── perfix/                # экспериментальный target-порт QnQ → Perfix (не в релизе)
-│   ├── README.md          # как устроен порт, быстрый старт, ограничения, отладка
-│   ├── build.py           # сборка QnQ → i686 freestanding ELF + пакет /apps/<id>/
-│   ├── qnq_perfix.c       # freestanding-рантайм: syscalls, malloc, PDesk, UTF-8→CP866
-│   ├── qnq_perfix_gui.c   # GUI-режим PDesk: Tell; → текст в окне
-│   └── examples/          # hello.qnq (консоль), calculator.qnq (консоль), report.qnq (GUI)
 ├── tests/                 # регрессионные тесты + run_tests.ps1
 ├── docs/
 │   ├── v2.0-spec.md       # спецификация синтаксиса 2.0
@@ -1075,51 +1068,6 @@ QnQ/
 ```
 
 3. Откройте любой `.qnq`-файл и нажмите **▶ (Run Code)** в правом верхнем углу.
-
----
-
-## 🧪 Perfix: экспериментальный порт
-
-В [`perfix/`](perfix) лежит **экспериментальный target-порт QnQ → [Perfix](https://github.com/SypherOne-WAIC/perfix)** — учебной ОС на Rust. Тот же язык QnQ 2.2 и тот же компилятор, но сборка идёт не в `gcc`-бинарник, а в **статический i686 freestanding ELF** через `zig cc`; собственный рантайм переводит `printf`/`write`/`malloc` и т.п. в системные вызовы Perfix и PDesk. Язык при этом не менялся.
-
-Два режима:
-
-* **консоль** — `Tell;` и `Ask;` работают через stdin/stdout Perfix (pterm/оболочка);
-* **GUI PDesk** — текст, напечатанный через `Tell;`, показывается в настоящем окне PDesk (ввод в GUI недоступен).
-
-Сборка консольного и GUI-примера (нужны Python 3.9+, Zig 0.17.x и исходники Perfix — `plibc/include` + `plibc/csrc/libc.c`):
-
-```bash
-python perfix/build.py perfix/examples/hello.qnq --name Hello --zig <путь-к-zig>
-python perfix/build.py perfix/examples/report.qnq --name Report --gui --zig <путь-к-zig>
-```
-
-Результат — каталог `build/perfix/<id>/` с `App.elf`, `APP.MANIFEST` и `icon.bmp`, который копируется на диск Perfix в `/apps/<id>/`.
-
-В комплекте — **QnQ Versyx One**, оконный редактор исходников QnQ для PDesk: набор текста, навигация, сохранение в UTF-8, `Ctrl+S`/`Ctrl+R`/`Ctrl+Q`, автоматическое создание `/apps/versyx`:
-
-```bash
-python perfix/build.py --editor --zig <путь-к-zig>
-```
-
-Готовый образ диска с приложениями (Hello, Calculator, Report, Versyx One) —
-[`perfix/disk/qnq-apps.img.zip`](perfix/disk/qnq-apps.img.zip): распаковать,
-подключить к `perfix-min.iso` как `-drive file=qnq-apps.img,format=raw,if=ide,index=0`,
-в Perfix выполнить `exit`, `cdpart a1`, `guinit` — в доке появится **V**
-(QnQ Versyx One). Консольные программы: `exec /dsk/a1/apps/hello/Hello.elf`.
-В образе также компилятор QnQ (`QnQCompiler.elf`) и TCC — QnQ можно
-компилировать прямо в Perfix:
-
-```
-exec /dsk/a1/apps/qnqcompiler/QnQCompiler.elf
-exec /dsk/a1/usr/bin/tcc -static -o app output.c
-exec /dsk/a1/apps/qnqcompiler/app
-```
-
-Подробности — [`perfix/disk/README.md`](perfix/disk/README.md) и
-[`perfix/compiler/README.md`](perfix/compiler/README.md).
-
-> ⚠️ **Экспериментальный порт, не часть стабильного API QnQ.** Порт проверен в живой Perfix в объёме готового образа диска: `exec` консольных программ, иконки в PDesk, редактор Versyx One, а также QnQCompiler + TCC (QnQ → C → приложение прямо в Perfix). Полноценной регрессии на всех конфигурациях и железе нет, API порта и раскладка пакета могут меняться. Ограничения, отладка и FAQ — в [`perfix/README.md`](perfix/README.md).
 
 ---
 
