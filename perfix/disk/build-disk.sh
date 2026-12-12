@@ -42,6 +42,15 @@ sudo mount "${LOOP}p1" /mnt
 MOUNTED=1
 sudo mkdir -p /mnt/apps
 sudo cp -r "$STAGE/apps/." /mnt/apps/
+
+# Необязательно: TCC и заголовки для компиляции QnQ внутри Perfix.
+# Распакуйте пакет tcc в perfix/compiler/usr (см. perfix/compiler/README.md).
+if [ -d perfix/compiler/usr ]; then
+    sudo mkdir -p /mnt/usr
+    sudo cp -r perfix/compiler/usr/. /mnt/usr/
+    sudo chmod 755 /mnt/usr/bin/tcc
+fi
+
 sudo chmod 755 /mnt/apps/*/*.elf
 sudo sync
 sudo umount /mnt

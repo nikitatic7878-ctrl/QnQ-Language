@@ -934,7 +934,17 @@ python perfix/build.py --editor --zig <путь-к-zig>
 подключить к `perfix-min.iso` как `-drive file=qnq-apps.img,format=raw,if=ide,index=0`,
 в Perfix выполнить `exit`, `cdpart a1`, `guinit` — в доке появится **V**
 (QnQ Versyx One). Консольные программы: `exec /dsk/a1/apps/hello/Hello.elf`.
-Подробности — [`perfix/disk/README.md`](perfix/disk/README.md).
+В образе также компилятор QnQ (`QnQCompiler.elf`) и TCC — QnQ можно
+компилировать прямо в Perfix:
+
+```
+exec /dsk/a1/apps/qnqcompiler/QnQCompiler.elf
+exec /dsk/a1/usr/bin/tcc -static -o app output.c
+exec /dsk/a1/apps/qnqcompiler/app
+```
+
+Подробности — [`perfix/disk/README.md`](perfix/disk/README.md) и
+[`perfix/compiler/README.md`](perfix/compiler/README.md).
 
 > ⚠️ **Это прототип, а не часть релиза QnQ 2.1.** Приложение **не запускалось в живой Perfix** (в окружении разработки нет возможности загрузить ОС): проверена структурная валидность ELF по правилам загрузчика `kernel/src/exec.rs` и рантайм на host-моках; интеграция на реальной машине — впереди. Ограничения, отладка и FAQ — в [`perfix/README.md`](perfix/README.md).
 

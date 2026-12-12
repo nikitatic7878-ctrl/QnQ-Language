@@ -20,10 +20,11 @@
 5. [Соответствие возможностей QnQ и Perfix](#-соответствие-возможностей-qnq-и-perfix)
 6. [QnQ Versyx One — редактор QnQ](#-qnq-versyx-one--редактор-qnq-для-perfix)
 7. [Готовый диск с QnQ](#-готовый-диск-с-qnq)
-8. [Ограничения](#-ограничения)
-9. [Отладка](#-отладка)
-10. [FAQ](#-faq)
-11. [Ссылки](#-ссылки)
+8. [Компилятор QnQ прямо в Perfix](#-компилятор-qnq-прямо-в-perfix)
+9. [Ограничения](#-ограничения)
+10. [Отладка](#-отладка)
+11. [FAQ](#-faq)
+12. [Ссылки](#-ссылки)
 
 ---
 
@@ -335,6 +336,35 @@ exec /dsk/a1/apps/calculator/Calculator.elf
 [`perfix/run-perfix.cmd`](run-perfix.cmd) — кладут ISO и образ рядом с собой.
 Пересобрать образ: `bash perfix/disk/build-disk.sh` (нужны `parted`,
 `e2fsprogs`, loop-устройство). Подробности — [`perfix/disk/README.md`](disk/README.md).
+
+---
+
+## 🧰 Компилятор QnQ прямо в Perfix
+
+В образе [`perfix/disk/qnq-apps.img.zip`](disk/qnq-apps.img.zip) лежит
+`QnQCompiler.elf` — self-hosted компилятор `selfhost/qnqc.qnq` (QnQ → C), а
+также TCC 0.9.28rc для Perfix (`/usr/bin/tcc`). Полный цикл работает без
+компьютера:
+
+```
+exit
+cdpart a1
+cd /apps/qnqcompiler
+write input.qnq Tell; "Hello from QnQ compiler!"
+exec /dsk/a1/apps/qnqcompiler/QnQCompiler.elf
+exec /dsk/a1/usr/bin/tcc -static -o app output.c
+exec /dsk/a1/apps/qnqcompiler/app
+```
+
+Последняя строка печатает `Hello from QnQ compiler!` — проверено в живой
+Perfix. `tcc -static` обязателен: загрузчик Perfix не принимает PIE и
+динамические ELF.
+
+Компилятор поддерживает подмножество: `Tell;`, `Set`/`SetTo;`, `Ask;`,
+переменные, арифметику/сравнения, `If/OrIf/Or`, `Repeat`, отступы, `#`.
+`func`, массивы, `Length;`, `Connect;` и встроенные строковые/файловые
+функции — только полным компилятором QnQ 2.1 на компьютере. Подробности —
+[`perfix/compiler/README.md`](compiler/README.md).
 
 ---
 

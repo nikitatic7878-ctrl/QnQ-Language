@@ -3,15 +3,19 @@
 В каталоге лежит `qnq-apps.img.zip` — ext4-образ диска (64 МБ), который можно
 подключить к Perfix вторым диском и сразу запускать QnQ-приложения.
 
-SHA256: `5cbfc698bf0379e2f2942fceb826cf3194d7cd40e2801d7e213b7ffa2c55eeef`.
+SHA256: `5a9b9297ab8372ccd57a5cc12c7f91c4fd6d7bbbb1340d45b105c4514f496427`.
 
 ```
 qnq-apps.img
-└── apps/
-    ├── calculator/   Calculator.elf, APP.MANIFEST, icon.bmp, calculator.qnq
-    ├── hello/        Hello.elf, APP.MANIFEST, icon.bmp, hello.qnq
-    ├── report/       Report.elf, APP.MANIFEST, icon.bmp, report.qnq
-    └── versyx/       VersyxOne.elf, APP.MANIFEST, icon.bmp   (QnQ Versyx One)
+├── apps/
+│   ├── calculator/   Calculator.elf, APP.MANIFEST, icon.bmp, calculator.qnq
+│   ├── hello/        Hello.elf, APP.MANIFEST, icon.bmp, hello.qnq
+│   ├── report/       Report.elf, APP.MANIFEST, icon.bmp, report.qnq
+│   ├── versyx/       VersyxOne.elf, APP.MANIFEST, icon.bmp   (QnQ Versyx One)
+│   └── qnqcompiler/  QnQCompiler.elf, APP.MANIFEST, icon.bmp (QnQ -> C)
+└── usr/
+    ├── bin/tcc       Tiny C Compiler 0.9.28rc для Perfix
+    └── lib/tcc/      include/, libc.a, libtcc1.a, crt*.o
 ```
 
 Образ содержит MBR и один раздел ext4, размеченный под требования загрузчика
@@ -87,6 +91,25 @@ bash perfix/disk/build-disk.sh          # создаст perfix-disk.img из bu
 
 Скрипт создаёт MBR, ext4 с совместимыми функциями и копирует `build/perfix/*`
 в `/apps`.
+
+## Компилятор QnQ прямо в Perfix
+
+В образе есть `QnQCompiler.elf` (QnQ → C) и TCC. Полный цикл (проверено):
+
+```
+exit
+cdpart a1
+cd /apps/qnqcompiler
+write input.qnq Tell; "Hello from QnQ compiler!"
+exec /dsk/a1/apps/qnqcompiler/QnQCompiler.elf
+exec /dsk/a1/usr/bin/tcc -static -o app output.c
+exec /dsk/a1/apps/qnqcompiler/app
+```
+
+Последняя команда печатает `Hello from QnQ compiler!`. Флаг `-static` у TCC
+обязателен: Perfix не грузит PIE/динамические ELF.
+
+Подробности и ограничения — [`perfix/compiler/README.md`](../compiler/README.md).
 
 ## Проверено
 
